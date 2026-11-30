@@ -324,6 +324,18 @@ DESCRIPTION:Fecha límite para carga de evidencias de Acción Tutorial en Drive 
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:ceb54-2627-final-futbol-tv-20261204@ceb54.edu.mx
+DTSTAMP:20261130T133500Z
+DTSTART:20261204T135000
+DTEND:20261204T144000
+SUMMARY:⚽ Gran Final Torneo Interno de Fútbol · Turno Vespertino
+DESCRIPTION:De 13:50 a 14:40 h en canchas de fútbol del plantel. Se invita a toda la comunidad educativa a participar y a las y los docentes a acompañar a sus grupos en las gradas o espacios cercanos.
+LOCATION:Canchas de Fútbol · Plantel CEB 5/4
+CATEGORIES:⚽ DEPORTE,COMUNIDAD,TURNO VESPERTINO
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 UID:ceb54-2627-p3eval@ceb54.edu.mx
 DTSTAMP:20261030T150000Z
 DTSTART;VALUE=DATE:20261210

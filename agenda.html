@@ -2671,11 +2671,11 @@
         <div class="week-header-info">
           <div>
             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
-              <span class="badge badge-wine" id="activeWeekTag">SEMANA 13 (ACTIVA)</span>
-              <span class="badge badge-gold" id="activeWeekDates">23 AL 27 DE NOVIEMBRE DE 2026</span>
+              <span class="badge badge-wine" id="activeWeekTag">SEMANA 14 (ACTIVA)</span>
+              <span class="badge badge-gold" id="activeWeekDates">30 NOV AL 04 DE DICIEMBRE DE 2026</span>
             </div>
-            <h2 id="activeWeekTitle">📍 Semana 13: Comité de Paz, Viaje PEC 5°, 25N, Capacitación SAGYC y Feria de Salud</h2>
-            <p id="activeWeekSub">Lun 23 Becas / CIJ / Comité de Paz · Mar 24 Viaje PEC 5° y CIJ TV · Mié 25 Naranja (25N) y Webinarios · Jue 26 Conf. TV · Vie 27 SAGYC y Feria Salud</p>
+            <h2 id="activeWeekTitle">📍 Semana 14: SIPINNA «Hablemos para entendernos», Encuesta 1° (Informática), PEC y Viaje 3° TV</h2>
+            <p id="activeWeekSub">Lun 30 Encuestas Trayectorias 1° y SIPINNA · Mié 02 Viaje PEC 3° TV · Jue 03 Día Discapacidad · Producción PEC</p>
           </div>
         </div>
 
@@ -2743,7 +2743,7 @@
       </div>
     </section>
 
-    <!-- TAB PANE 5: AUDITORÍA DE CORREOS Y OFICIOS (32) -->
+    <!-- TAB PANE 5: AUDITORÍA DE CORREOS Y OFICIOS (33) -->
 <section class="tab-pane" id="pane-audit">
       <div class="audit-container" id="auditEmailsContainer">
         <!-- Inyectado por JS -->
@@ -3017,6 +3017,16 @@
   <script>
     // Inyección de Datos Extraídos
     const AUDIT_EMAILS = [
+      {
+        id: 33,
+        date: "30 de Noviembre de 2026",
+        sender: "Subdirección Académica (CEB 5/4)",
+        title: "📌 Nota Informativa | Semana 14 (30 de Noviembre al 04 de Diciembre)",
+        req: "1. Lun 30 Nov: Inicia ciclo 'Hablemos para entendernos' conforme a programación; Aplicación de Encuestas de Trayectorias en Transición a estudiantes de 1er semestre (guía Orientación Educativa, apoyo docentes de Informática). 2. Mié 02 Dic: Viaje escolar PEC, 3er semestre, turno vespertino. 3. Jue 03 Dic: Día Internacional de las Personas con Discapacidad.",
+        delivery: "Personal Escolar, Docentes de Informática y Orientación Educativa",
+        status: "En curso (Semana Activa)",
+        ref: "Circular Oficial Semana 14"
+      },
       {
         id: 32,
         date: "27 de Noviembre de 2026 (11:47 hrs)",
@@ -3485,7 +3495,7 @@
         ]
       },
       {
-        num: "Semana 13", dates: "23 al 27 de Noviembre 2026", title: "📍 SEMANA ACTIVA: Comité de Paz, Viaje PEC 5°, 25N, Capacitación SAGYC y Feria de Salud", block: "🔴 Bloque III: Tercer Parcial y Muestra PEC (16 Nov – 17 Dic 2026)", isPast: false, isCurrent: true,
+        num: "Semana 13", dates: "23 al 27 de Noviembre 2026", title: "Comité de Paz, Viaje PEC 5°, 25N, Capacitación SAGYC y Feria de Salud", block: "🔴 Bloque III: Tercer Parcial y Muestra PEC (16 Nov – 17 Dic 2026)", isPast: true, isCurrent: false,
         events: [
           { date: "Lun 23 Nov", text: "💳 Entrega de Tarjetas de Becas (TM: Suspensión clases únicamente 1.er semestre / TV: Normal)", cat: "normal", shift: "1er Semestre TM", ref: "Subdirección" },
           { date: "Lun 23 Nov (08:30 / 13:30 h)", text: "🤝 Reunión Consejo Estudiantil y Líderes Colegiado (Dar facilidades a jefes de grupo)", cat: "union", shift: "ALL", ref: "Nota S13" },
@@ -3504,9 +3514,12 @@
         ]
       },
       {
-        num: "Semana 14", dates: "30 Nov al 04 Dic 2026", title: "Producción y Difusión PEC (Cultura Digital I) y Cierre Socioemocional", block: "🔴 Bloque III: Tercer Parcial y Muestra PEC (16 Nov – 17 Dic 2026)", isPast: false,
+        num: "Semana 14", dates: "30 Nov al 04 Dic 2026", title: "📍 SEMANA ACTIVA: SIPINNA «Hablemos para entendernos», Encuesta 1° (Informática), PEC y Viaje 3° TV", block: "🔴 Bloque III: Tercer Parcial y Muestra PEC (16 Nov – 17 Dic 2026)", isPast: false, isCurrent: true,
         events: [
+          { date: "Lun 30 Nov", text: "💬 Inicia Ciclo «Hablemos para entendernos» (SIPINNA Entornos Seguros) · 📊 Encuestas Trayectorias en Transición 1er Semestre (OE + Apoyo Informática)", cat: "normal", shift: "ALL", ref: "Nota S14" },
           { date: "30 Nov–04 Dic", text: "📣 Producción y Difusión PEC: TM campaña en redes (flyers + croquis Profr. Alfonso) · TV edición en laboratorio «Raíces que permanecen» (3–5 min, cortinilla CEB 5/4, audio, reflexión «Lo que permanece» y créditos)", cat: "normal", shift: "101–111", ref: "PEC / PAEC" },
+          { date: "Mié 02 Dic", text: "🚌 Viaje escolar PEC · 3er Semestre Turno Vespertino", cat: "normal", shift: "TV", ref: "Nota S14" },
+          { date: "Jue 03 Dic", text: "♿ Día Internacional de las Personas con Discapacidad", cat: "normal", shift: "ALL", ref: "Efeméride / Nota S14" },
           { date: "Vie 04 Dic", text: "💚 Cierre de carpeta de evidencias de «El ABC de las Emociones»", cat: "normal", shift: "ALL", ref: "Acción Tutorial" }
         ]
       },
@@ -3681,12 +3694,19 @@
     { label: "🩺 Feria de la Salud (Ambos Turnos)", cat: "normal", desc: "Feria Institucional de la Salud con participación de ambos turnos. Responsable: Mtro. Gabriel." }
   ],
   "2026-11-30": [
-    { label: "🛡️ SIPINNA: M101-M102 (07:00) / V110-V111 (17:00)", cat: "parents", desc: "Inicio Ciclo SIPINNA «Entornos Escolares Seguros» (Sala Audiovisual) + Psicoterapia Padres/Estudiantes y firma de acuerdo: TM M101-M102 (07:00–08:30 h) · TV V110-V111 (17:00–18:30 h)." },
+    { label: "📊 Encuestas Trayectorias 1° (Informática)", cat: "normal", desc: "Aplicación de Encuestas de Trayectorias en Transición a estudiantes de 1er semestre (guía Orientación Educativa, con apoyo de docentes de Informática)." },
+    { label: "🛡️ SIPINNA: M101-M102 (07:00) / V110-V111 (17:00)", cat: "parents", desc: "Inicia ciclo 'Hablemos para entendernos' / Entornos Escolares Seguros (Sala Audiovisual): TM M101-M102 (07:00–08:30 h) · TV V110-V111 (17:00–18:30 h)." },
     { label: "🎬 Producción y Difusión PEC", cat: "normal", desc: "Semana 14 (30 Nov–04 Dic): TM campaña en redes sociales (flyers Canva + croquis Profr. Alfonso) · TV edición en laboratorio cortometraje 'Raíces que permanecen' (3-5 min, cortinilla CEB 5/4, audio, reflexión 'Lo que permanece' y créditos)." }
   ],
   "2026-12-01": [{ label: "🛡️ SIPINNA: M103-M104 (07:00–08:30 h)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» y Psicoterapia Padres/Estudiantes en Sala Audiovisual: TM M103-M104 (07:00–08:30 h)." }],
-  "2026-12-02": [{ label: "🛡️ SIPINNA: V107-V109 (17:00–18:30 h)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» y Psicoterapia Padres/Estudiantes en Sala Audiovisual: TV V107-V109 (17:00–18:30 h)." }],
-  "2026-12-03": [{ label: "🛡️ SIPINNA: M105-M106 (07:00) / V108-V507 (17:00)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» en Sala Audiovisual: TM M105-M106 (07:00–08:30 h) · TV V108-V507 (17:00–18:30 h)." }],
+  "2026-12-02": [
+    { label: "🚌 Viaje PEC 3er Semestre (TV)", cat: "normal", desc: "Viaje escolar PEC de estudiantes de 3er semestre del Turno Vespertino (Nota Informativa S14)." },
+    { label: "🛡️ SIPINNA: V107-V109 (17:00–18:30 h)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» y Psicoterapia Padres/Estudiantes en Sala Audiovisual: TV V107-V109 (17:00–18:30 h)." }
+  ],
+  "2026-12-03": [
+    { label: "♿ Día Int. Personas con Discapacidad", cat: "normal", desc: "Conmemoración del Día Internacional de las Personas con Discapacidad." },
+    { label: "🛡️ SIPINNA: M105-M106 (07:00) / V108-V507 (17:00)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» en Sala Audiovisual: TM M105-M106 (07:00–08:30 h) · TV V108-V507 (17:00–18:30 h)." }
+  ],
   "2026-12-04": [
     { label: "🛡️ SIPINNA: M301-M302 (07:00–08:30 h)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» en Sala Audiovisual: TM M301-M302 (07:00–08:30 h)." },
     { label: "💚 Cierre ABC Emociones", cat: "normal", desc: "Fecha límite de carga y concentración de evidencias de El ABC de las Emociones en Google Drive institucional." }
@@ -3986,7 +4006,8 @@ const WEEK_VIEWS = {
     highlight: "Ciclo SIPINNA (Sala Audiovisual): TM 07:00–08:30 h · TV 17:00–18:30 h · Producción PEC",
     days: [
       { name: "Lunes", date: "30 Nov", isToday: false, isHoliday: false, events: [
-        { title: "🛡️ SIPINNA: M101-M102 (07:00) y V110-V111 (17:00)", sub: "Proyecto Entornos Escolares Seguros + Psicoterapia Padres y Estudiantes (Sala Audiovisual).", cat: "parents", priority: "high", shift: "M101-102 / V110-111", tag: "SIPINNA" },
+        { title: "📊 Encuestas Trayectorias 1er Semestre", sub: "Aplicación guiada por Orientación Educativa con apoyo de docentes de Informática.", cat: "normal", priority: "high", shift: "1er Semestre / Informática", tag: "Informática" },
+        { title: "🛡️ Inicia «Hablemos para entendernos» / SIPINNA", sub: "M101-M102 (07:00–08:30 h) y V110-V111 (17:00–18:30 h) en Sala Audiovisual.", cat: "parents", priority: "high", shift: "M101-102 / V110-111", tag: "SIPINNA" },
         { title: "🎬 Arranque Producción y Difusión PEC", sub: "TM: Campaña redes (flyers + croquis Profr. Alfonso) · TV: Edición «Raíces que permanecen» (3–5 min, cortinilla CEB 5/4, audio, reflexión «Lo que permanece»).", cat: "normal", priority: "high", shift: "101–111", tag: "PEC / PAEC" }
       ] },
       { name: "Martes", date: "01 Dic", isToday: false, isHoliday: false, events: [
@@ -3994,10 +4015,12 @@ const WEEK_VIEWS = {
         { title: "🎬 Edición y Campaña PEC en Laboratorio", sub: "Seguimiento a flyers/publicación TM y montaje audiovisual + créditos TV.", cat: "normal", priority: "normal", shift: "101–111", tag: "PEC / PAEC" }
       ] },
       { name: "Miércoles", date: "02 Dic", isToday: false, isHoliday: false, events: [
+        { title: "🚌 Viaje Escolar PEC · 3er Semestre (TV)", sub: "Salida escolar PEC correspondiente al 3er semestre del Turno Vespertino.", cat: "normal", priority: "high", shift: "🌙 3er Semestre TV", tag: "Viaje PEC" },
         { title: "🛡️ SIPINNA: V107-V109 (17:00–18:30 h)", sub: "Proyecto Entornos Escolares Seguros + Psicoterapia Padres y Estudiantes (Sala Audiovisual).", cat: "parents", priority: "high", shift: "🌙 V107-V109", tag: "SIPINNA" },
         { title: "Revisión de Portafolios y Avance PEC", sub: "Concentración de evidencias de aprendizaje", cat: "normal", priority: "normal", shift: "Ambos turnos" }
       ] },
       { name: "Jueves", date: "03 Dic", isToday: false, isHoliday: false, events: [
+        { title: "♿ Día Int. de las Personas con Discapacidad", sub: "Conmemoración institucional enfocada en inclusión y accesibilidad.", cat: "normal", priority: "normal", shift: "Comunidad Escolar", tag: "Efeméride" },
         { title: "🛡️ SIPINNA: M105-M106 (07:00) y V108-V507 (17:00)", sub: "Proyecto Entornos Escolares Seguros + Psicoterapia Padres y Estudiantes (Sala Audiovisual).", cat: "parents", priority: "high", shift: "M105-106 / V108-507", tag: "SIPINNA" },
         { title: "Consolidación de Exámenes P3 y Cierre Edición", sub: "Elaboración de instrumentos y últimos ajustes al cortometraje TV", cat: "normal", priority: "normal", shift: "Docentes" }
       ] },

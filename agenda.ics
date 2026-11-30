@@ -1797,4 +1797,40 @@ CATEGORIES:🎓 DIPLOMADO DOCENTE,SEMS / DGB
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-s14-trayectorias-informatica-20261130@ceb54.dgb.edu.mx
+DTSTAMP:20261130T083500Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:📊 CEB 5/4: Encuestas Trayectorias en Transición (1er Semestre · Apoyo Informática)
+DESCRIPTION:Aplicación de las Encuestas de Trayectorias en Transición a estudiantes de 1er semestre (Orientación Educativa guía este proceso con apoyo de docentes de Informática).
+LOCATION:Laboratorios de Informática · CEB 5/4
+CATEGORIES:📊 ENCUESTAS,INFORMÁTICA,ORIENTACIÓN EDUCATIVA
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-s14-viaje-pec-3tv-20261202@ceb54.dgb.edu.mx
+DTSTAMP:20261130T083500Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261203
+SUMMARY:🚌 CEB 5/4: Viaje Escolar PEC (3er Semestre · Turno Vespertino)
+DESCRIPTION:Viaje escolar PEC de estudiantes de 3er semestre del Turno Vespertino (Nota Informativa Semana 14).
+LOCATION:Viaje Escolar · 3er Semestre TV
+CATEGORIES:🌟 PEC / PAEC,🚌 VIAJE ESCOLAR,TURNO VESPERTINO
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-s14-discapacidad-20261203@ceb54.dgb.edu.mx
+DTSTAMP:20261130T083500Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:♿ CEB 5/4: Día Internacional de las Personas con Discapacidad
+DESCRIPTION:Conmemoración del Día Internacional de las Personas con Discapacidad (Nota Informativa Semana 14).
+LOCATION:Plantel CEB 5/4
+CATEGORIES:♿ INCLUSIÓN,EFEMÉRIDE
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR

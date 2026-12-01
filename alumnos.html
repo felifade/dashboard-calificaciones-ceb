@@ -924,8 +924,28 @@
         document.getElementById('p3Pec').innerText = fmtVal(stu.p3?.pec);
         document.getElementById('p3Extra').innerText = fmtExtra(stu.p3?.extra ?? stu.p3?.w4);
 
-        // Global
+        // Global (Examen Global solo si aplica por promedio 5 o 6)
         document.getElementById('gloTotal').innerText = fmtVal(stu.global);
+        const gloEst = document.getElementById('gloEstatus');
+        if (gloEst) {
+            if (stu.global !== null && stu.global !== undefined && stu.global !== '') {
+                gloEst.innerText = 'Calificación de Examen Global';
+                gloEst.style.color = '#15803d';
+            } else {
+                const pts = [stu.p1?.total, stu.p2?.total, stu.p3?.total].filter(v => v !== null && v !== undefined && v !== '');
+                const avg = pts.length ? pts.reduce((a,b) => a + Number(b), 0) / pts.length : null;
+                if (avg !== null && avg < 7.0) {
+                    gloEst.innerText = '⚠️ Candidato a Examen Global (prom. 5–6)';
+                    gloEst.style.color = '#b45309';
+                } else if (avg !== null) {
+                    gloEst.innerText = '✅ Exento / No requiere Examen Global';
+                    gloEst.style.color = '#15803d';
+                } else {
+                    gloEst.innerText = 'Pendiente';
+                    gloEst.style.color = '#64748b';
+                }
+            }
+        }
 
         if (stu.actualizado) {
             const ft = document.querySelector('.footer-time');

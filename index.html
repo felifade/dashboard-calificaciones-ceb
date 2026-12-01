@@ -842,7 +842,10 @@
                 let p3_tot = aplicarReglaRedondeoDGB(c(row[19]));
                 let glo_raw = c(row[21]);
 
-                let val_final = glo_raw !== null ? aplicarReglaRedondeoDGB(glo_raw) : (p1_tot !== null ? p1_tot : null);
+                let partials = [p1_tot, p2_tot, p3_tot].filter(v => v !== null);
+                let prom_sem = partials.length ? aplicarReglaRedondeoDGB(partials.reduce((a,b)=>a+b,0) / partials.length) : null;
+                let val_final = glo_raw !== null ? aplicarReglaRedondeoDGB(glo_raw) : null;
+                let ref_riesgo = val_final !== null ? val_final : prom_sem;
 
                 parsed.push({
                     id: `${grpCode}_${num}`,
@@ -855,7 +858,7 @@
                     p2: { w1: c(row[9]), w2: c(row[10]), w3: c(row[11]), w4: c(row[12]), extra: c(row[12]), total: p2_tot, faltas: c(row[14]) },
                     p3: { w1: c(row[15]), w2: c(row[16]), w3: c(row[17]), w4: c(row[18]), extra: c(row[18]), total: p3_tot, faltas: c(row[20]) },
                     global: val_final,
-                    nivel_riesgo: val_final !== null ? (val_final < 6.0 ? 'Alto' : (val_final < 7.0 ? 'Medio' : 'Bajo')) : 'Sin Evaluacion'
+                    nivel_riesgo: ref_riesgo !== null ? (ref_riesgo < 6.0 ? 'Alto' : (ref_riesgo < 7.0 ? 'Medio' : 'Bajo')) : 'Sin Evaluacion'
                 });
             }
 
@@ -1252,20 +1255,9 @@
                             return o;
                         };
                         const p1f = fixP(st.p1), p2f = fixP(st.p2), p3f = fixP(st.p3);
-                        let glo = st.global;
-                        if (glo === null || glo === undefined) {
-                            const pts = [p1f.total, p2f.total, p3f.total].filter(v => v !== null && v !== undefined);
-                            if (pts.length) {
-                                const avg = pts.reduce((a,b)=>a+b,0) / pts.length;
-                                if (avg < 5) glo = 5;
-                                else {
-                                    const v1 = Math.round(avg * 10) / 10;
-                                    const ent = Math.floor(v1);
-                                    const dec = Math.round((v1 - ent) * 10) / 10;
-                                    glo = dec >= 0.5 ? (ent + 1) : v1;
-                                }
-                            }
-                        }
+                        const glo = (st.global !== null && st.global !== undefined && st.global !== '') ? Number(st.global) : null;
+                        const pts = [p1f.total, p2f.total, p3f.total].filter(v => v !== null && v !== undefined);
+                        const refRiesgo = glo !== null ? glo : (pts.length ? pts.reduce((a,b)=>a+b,0)/pts.length : null);
                         cloudStudents.push({
                             id: `${st.grupo}_${st.numero_lista || 0}_${st.curp}`,
                             num: st.numero_lista || 0,
@@ -1275,7 +1267,7 @@
                             nombre: st.nombre,
                             p1: p1f, p2: p2f, p3: p3f,
                             global: glo,
-                            nivel_riesgo: glo !== null && glo !== undefined ? (glo < 6.0 ? 'Alto' : (glo < 7.0 ? 'Medio' : 'Bajo')) : 'Sin Evaluacion'
+                            nivel_riesgo: refRiesgo !== null ? (refRiesgo < 6.0 ? 'Alto' : (refRiesgo < 7.0 ? 'Medio' : 'Bajo')) : 'Sin Evaluacion'
                         });
                     }
                 });

@@ -337,11 +337,20 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:ceb54-2627-p3eval@ceb54.edu.mx
-DTSTAMP:20261030T150000Z
+DTSTAMP:20261201T174500Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261216
+SUMMARY:📝 Evaluación del 3er Parcial (P3 · 9, 10, 11, 14 y 15 de Diciembre)
+DESCRIPTION:Ajuste Oficial Dirección (Oficio DE/279): Aplicación de evaluación del Tercer Parcial los días 9, 10, 11, 14 y 15 de diciembre de 2026.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-p3-retro-firma@ceb54.edu.mx
+DTSTAMP:20261201T174500Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261217
-SUMMARY:📝 Tercera Evaluación Parcial (P3 · 10 al 16 de Diciembre)
-DESCRIPTION:Actividad Oficial #07 (Calendario Ajustado SEMS): Periodo oficial de aplicación de exámenes del Tercer Parcial (Jueves 10 al Miércoles 16 de Diciembre de 2026).
+SUMMARY:✍️ Entrega, Retroalimentación P3, Promedio y Firma de Aceptación (10 al 16 Dic)
+DESCRIPTION:Ajuste Oficial Dirección (Oficio DE/279): Entrega y retroalimentación de calificación del 3er parcial, promedio de parciales y aceptación firmada por estudiantes en su siguiente sesión a la evaluación (10 al 16 de diciembre).
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -373,29 +382,65 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ceb54-2627-s17-retro-global@ceb54.edu.mx
-DTSTAMP:20261030T150000Z
+DTSTAMP:20261201T174500Z
 DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270108
+SUMMARY:📝 Evaluación Global (6 y 7 de Enero)
+DESCRIPTION:Ajuste Oficial Dirección (Oficio DE/279): Evaluación global el 6 y 7 de enero conforme al horario establecido por Subdirección Académica.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-global-retro-firma@ceb54.edu.mx
+DTSTAMP:20261201T174500Z
+DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270109
-SUMMARY:🔄 Retroalimentación P3, Entrega de Calificación Global y Asignación de Examen Global (S17)
-DESCRIPTION:Actividad Oficial #10 (Calendario Ajustado SEMS · Semana 17): Retroalimentación de evaluaciones, entrega de calificaciones a estudiantes de 3er parcial, promedio global y/o asignación de examen global (06 al 08 de Enero de 2027).
+SUMMARY:✍️ Entrega de Calificaciones Globales, Retroalimentación y Firma (7 y 8 de Enero)
+DESCRIPTION:Ajuste Oficial Dirección (Oficio DE/279): Entrega de calificaciones globales a estudiantes, retroalimentación y firma de conformidad al día siguiente de su aplicación (7 y 8 de enero).
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-solic-reprob-ant@ceb54.edu.mx
+DTSTAMP:20261201T174500Z
+DTSTART:20270108T080000
+DTEND:20270108T110000
+SUMMARY:📋 Solicitud de Asignaturas Reprobadas de Semestres Anteriores (08:00–11:00 h)
+DESCRIPTION:Ajuste Oficial Dirección (Oficio DE/279): Solicitud de asignaturas reprobadas de semestres anteriores el 8 de enero de 8:00 a 11:00 horas.
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ceb54-2627-s18-eval-final@ceb54.edu.mx
-DTSTAMP:20261030T150000Z
+DTSTAMP:20261201T174500Z
 DTSTART;VALUE=DATE:20270111
-DTEND;VALUE=DATE:20270115
-SUMMARY:📝 Periodo de Evaluación Final / Examen Global (11 al 14 de Enero)
-DESCRIPTION:Actividad Oficial #11 (Calendario Ajustado SEMS · Semana 18): Aplicación oficial de evaluaciones finales y exámenes globales (Lunes 11 al Jueves 14 de Enero de 2027).
+DTEND;VALUE=DATE:20270112
+SUMMARY:📜 Captura de Actas y Entrega a Control Escolar (11 de Enero)
+DESCRIPTION:Ajuste Oficial Dirección (Oficio DE/279): Captura de actas y entrega oficial a Control Escolar el 11 de enero de 2027.
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ceb54-2627-s18-entrega-sem@ceb54.edu.mx
-DTSTAMP:20261030T150000Z
-DTSTART;VALUE=DATE:20270112
-DTEND;VALUE=DATE:20270116
-SUMMARY:📥 Entrega de Evaluaciones Semestrales a Control Escolar (Ambos Turnos)
-DESCRIPTION:Actividad Oficial #12 (Calendario Ajustado SEMS · Semana 18): Entrega de evaluaciones a Control Escolar con calificaciones semestrales de ambos turnos al correo control.escolar54@dgb.edu.mx (12 al 15 de Enero de 2027).
+DTSTAMP:20261201T174500Z
+DTSTART:20270113T070000
+DTEND:20270113T100000
+SUMMARY:👨‍👩‍👧 Entrega de Historiales con Madres, Padres y/o Tutores (TM 07:00 / TV 08:00)
+DESCRIPTION:Ajuste Oficial Dirección (Oficio DE/279): Entrega de historiales con madres, padres y/o tutores el 13 de enero a las 7:00 am (Turno Matutino) y 8:00 am (Turno Vespertino).
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-sol-inter@ceb54.edu.mx
+DTSTAMP:20261201T174500Z
+DTSTART:20270113T080000
+DTEND:20270113T110000
+SUMMARY:⚡ Solicitud de Exámenes Extraordinarios / Intersemestrales Semestre A (08:00–11:00 h)
+DESCRIPTION:Ajuste Oficial Dirección (Oficio DE/279): Solicitud de exámenes extraordinarios y/o cursos intersemestrales u otra forma de evaluación extraordinaria de asignaturas reprobadas durante el Semestre A, el 13 de enero de 8:00 a 11:00 h.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-curso-inter@ceb54.edu.mx
+DTSTAMP:20261201T174500Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270122
+SUMMARY:🛠️ Aplicación de Exámenes Extraordinarios y/o Cursos Intersemestrales (14 al 21 Ene)
+DESCRIPTION:Ajuste Oficial Dirección (Oficio DE/279): Aplicación de exámenes extraordinarios y/o cursos intersemestrales u otra forma de evaluación extraordinaria del 14 al 21 de enero conforme a calendario entregado por Subdirección Académica.
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -403,17 +448,17 @@ UID:ceb54-2627-acad3-actas@ceb54.edu.mx
 DTSTAMP:20261030T150000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
-SUMMARY:🏛️ 3ª Reunión General de Academia y 📜 Captura de Actas Finales (15 de Enero)
-DESCRIPTION:Actividades Oficiales #13 y #14 (Calendario Ajustado SEMS): Tercera Reunión General de Academia convocada por Subdirección y fecha oficial para Captura de Actas Finales docentes.
+SUMMARY:🏛️ 3ª Reunión General de Academia (15 de Enero)
+DESCRIPTION:Actividad Oficial #13 (Calendario Ajustado SEMS): Tercera Reunión General de Academia convocada por Subdirección Académica.
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:ceb54-2627-hist-tv@ceb54.edu.mx
-DTSTAMP:20261030T150000Z
-DTSTART;VALUE=DATE:20270118
-DTEND;VALUE=DATE:20270119
-SUMMARY:👨‍👩‍👧 Entrega de Historiales Académicos a Padres (Turno Vespertino · 18 Ene)
-DESCRIPTION:Actividad Oficial #15 (Calendario Ajustado SEMS · Semana 19): Entrega de historiales académicos y reunión con padres de familia del Turno Vespertino.
+UID:ceb54-2627-calif-inter@ceb54.edu.mx
+DTSTAMP:20261201T174500Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270123
+SUMMARY:📥 Revisión, Firma y Entrega de Resultados Extraordinarios a Control Escolar (15 al 22 Ene)
+DESCRIPTION:Ajuste Oficial Dirección (Oficio DE/279): Revisión de exámenes, retroalimentación a estudiantes y firma de conformidad al día siguiente de la evaluación o término de curso, y entrega de resultados de evaluación extraordinaria a Control Escolar (15 al 22 de enero).
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -423,42 +468,6 @@ DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270121
 SUMMARY:📚 Curso Intersemestral de Capacitación Docente (Parte 1 · 18 al 20 Ene)
 DESCRIPTION:Actividad Oficial #22 (Calendario Ajustado SEMS): Jornada de formación y actualización docente intersemestral (18 al 20 de enero y 29 de enero de 2027).
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ceb54-2627-hist-tm@ceb54.edu.mx
-DTSTAMP:20261030T150000Z
-DTSTART;VALUE=DATE:20270120
-DTEND;VALUE=DATE:20270121
-SUMMARY:👨‍👩‍👧 Entrega de Historiales Académicos a Padres (Turno Matutino · 20 Ene)
-DESCRIPTION:Actividad Oficial #15 (Calendario Ajustado SEMS · Semana 19): Entrega de historiales académicos y reunión con padres de familia del Turno Matutino.
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ceb54-2627-sol-inter@ceb54.edu.mx
-DTSTAMP:20261030T150000Z
-DTSTART;VALUE=DATE:20270120
-DTEND;VALUE=DATE:20270121
-SUMMARY:⚡ Solicitudes de Intersemestral y Examen Extraordinario (ÚNICO DÍA · 20 Ene)
-DESCRIPTION:Actividad Oficial #16 (Calendario Ajustado SEMS): Único día para registro de solicitudes estudiantiles de curso intersemestral y examen extraordinario.
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ceb54-2627-curso-inter@ceb54.edu.mx
-DTSTAMP:20261030T150000Z
-DTSTART;VALUE=DATE:20270121
-DTEND;VALUE=DATE:20270128
-SUMMARY:🛠️ Periodo de Curso Intersemestral (21 al 27 de Enero)
-DESCRIPTION:Actividad Oficial #17 (Calendario Ajustado SEMS · Semanas 19 y 20): Impartición del curso intersemestral de regularización académica (Jueves 21 al Miércoles 27 de Enero de 2027).
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ceb54-2627-calif-inter@ceb54.edu.mx
-DTSTAMP:20261030T150000Z
-DTSTART;VALUE=DATE:20270122
-DTEND;VALUE=DATE:20270129
-SUMMARY:📋 Entrega de Calificaciones de Intersemestral y Firmas a Subdirección (22 al 28 Ene)
-DESCRIPTION:Actividad Oficial #19 (Calendario Ajustado SEMS): Entrega de calificaciones de curso intersemestral y firma de estudiantes a Subdirección y Control Escolar.
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT

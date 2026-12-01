@@ -285,12 +285,15 @@
             border-radius: 10px;
         }
 
-        /* Grid de 3 Pilares: Portafolio, Examen, PEC */
+        /* Grid de 4 Pilares: Portafolio, Examen, PEC, Puntos Extra */
         .grid-pillars {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 10px;
             margin-bottom: 14px;
+        }
+        @media (min-width: 520px) {
+            .grid-pillars { grid-template-columns: repeat(4, 1fr); }
         }
 
         .pillar-box {
@@ -623,6 +626,12 @@
                     <div id="p1Pec" class="pillar-val">--</div>
                     <div class="pillar-max">Máx 2.0 pts</div>
                 </div>
+                <div class="pillar-box" style="background:#fefce8; border-color:#fde047;">
+                    <div class="pillar-icon">⭐</div>
+                    <div class="pillar-lbl" style="color:#a16207;">Puntos Extra</div>
+                    <div id="p1Extra" class="pillar-val" style="color:#b45309;">--</div>
+                    <div class="pillar-max" style="color:#a16207;">Listas / Activ.</div>
+                </div>
             </div>
         </div>
 
@@ -651,6 +660,12 @@
                     <div id="p2Pec" class="pillar-val">--</div>
                     <div class="pillar-max">Máx 2.0 pts</div>
                 </div>
+                <div class="pillar-box" style="background:#fefce8; border-color:#fde047;">
+                    <div class="pillar-icon">⭐</div>
+                    <div class="pillar-lbl" style="color:#a16207;">Puntos Extra</div>
+                    <div id="p2Extra" class="pillar-val" style="color:#b45309;">--</div>
+                    <div class="pillar-max" style="color:#a16207;">Listas / Activ.</div>
+                </div>
             </div>
         </div>
 
@@ -678,6 +693,12 @@
                     <div class="pillar-lbl">PEC</div>
                     <div id="p3Pec" class="pillar-val">--</div>
                     <div class="pillar-max">Máx 2.0 pts</div>
+                </div>
+                <div class="pillar-box" style="background:#fefce8; border-color:#fde047;">
+                    <div class="pillar-icon">⭐</div>
+                    <div class="pillar-lbl" style="color:#a16207;">Puntos Extra</div>
+                    <div id="p3Extra" class="pillar-val" style="color:#b45309;">--</div>
+                    <div class="pillar-max" style="color:#a16207;">Listas / Activ.</div>
                 </div>
             </div>
         </div>
@@ -875,24 +896,33 @@
 
         // Formato para valores numéricos
         const fmtVal = (val) => val !== null && val !== undefined && val !== '' ? Number(val).toFixed(1) : '-';
+        const fmtExtra = (val) => {
+            if (val === null || val === undefined || val === '') return '-';
+            const num = Number(val);
+            if (isNaN(num)) return '-';
+            return num > 0 ? `+${num.toFixed(1)}` : num.toFixed(1);
+        };
 
-        // P1 (Portafolio, Examen, PEC)
+        // P1 (Portafolio, Examen, PEC, Extra)
         document.getElementById('p1Total').innerText = fmtVal(stu.p1?.total);
         document.getElementById('p1Portafolio').innerText = fmtVal(stu.p1?.portafolio);
         document.getElementById('p1Examen').innerText = fmtVal(stu.p1?.examen);
         document.getElementById('p1Pec').innerText = fmtVal(stu.p1?.pec);
+        document.getElementById('p1Extra').innerText = fmtExtra(stu.p1?.extra ?? stu.p1?.w4);
 
-        // P2 (Portafolio, Examen, PEC)
+        // P2 (Portafolio, Examen, PEC, Extra)
         document.getElementById('p2Total').innerText = fmtVal(stu.p2?.total);
         document.getElementById('p2Portafolio').innerText = fmtVal(stu.p2?.portafolio);
         document.getElementById('p2Examen').innerText = fmtVal(stu.p2?.examen);
         document.getElementById('p2Pec').innerText = fmtVal(stu.p2?.pec);
+        document.getElementById('p2Extra').innerText = fmtExtra(stu.p2?.extra ?? stu.p2?.w4);
 
-        // P3 (Portafolio, Examen, PEC)
+        // P3 (Portafolio, Examen, PEC, Extra)
         document.getElementById('p3Total').innerText = fmtVal(stu.p3?.total);
         document.getElementById('p3Portafolio').innerText = fmtVal(stu.p3?.portafolio);
         document.getElementById('p3Examen').innerText = fmtVal(stu.p3?.examen);
         document.getElementById('p3Pec').innerText = fmtVal(stu.p3?.pec);
+        document.getElementById('p3Extra').innerText = fmtExtra(stu.p3?.extra ?? stu.p3?.w4);
 
         // Global
         document.getElementById('gloTotal').innerText = fmtVal(stu.global);

@@ -167,10 +167,11 @@
         <div class="controls">
             <input type="text" id="qSearch" oninput="render()" placeholder="🔍 Buscar proyecto, enlace o descripción...">
             <select id="qSem" onchange="render()">
-                <option value="TODOS">Todos los Semestres / Categorías</option>
-                <option value="2026-2027-A">2026-2027 · Semestre A (Activo)</option>
-                <option value="Drive-Sheets">Google Drive & Sheets</option>
-                <option value="Repos-CEB">Otros Portales CEB / Escuela</option>
+                <option value="TODOS">Todas las Escuelas y Categorías</option>
+                <option value="2026-2027-A">CEB 5/4 · 2026-2027 Semestre A (Activo)</option>
+                <option value="Drive-Sheets">CEB 5/4 · Google Drive & Sheets</option>
+                <option value="Repos-CEB">CEB 5/4 · Otros Portales y Repos</option>
+                <option value="CONALEP">CONALEP · Portales y Enlaces</option>
                 <option value="Personal">Proyectos Personales</option>
             </select>
         </div>
@@ -186,9 +187,10 @@
         <input type="text" id="nTitulo" placeholder="Nombre (ej. Lista Asistencia 301)">
         <input type="url" id="nUrl" placeholder="URL completa (https://...)">
         <select id="nCat">
-            <option value="2026-2027-A">2026-2027 · Semestre A (Activo)</option>
-            <option value="Drive-Sheets">Google Drive & Sheets</option>
-            <option value="Repos-CEB">Otros Portales CEB / Escuela</option>
+            <option value="2026-2027-A">CEB 5/4 · 2026-2027 Semestre A (Activo)</option>
+            <option value="Drive-Sheets">CEB 5/4 · Google Drive & Sheets</option>
+            <option value="Repos-CEB">CEB 5/4 · Otros Portales y Repos</option>
+            <option value="CONALEP">CONALEP · Portales y Enlaces</option>
             <option value="Personal">Proyectos Personales</option>
         </select>
         <input type="text" id="nDesc" placeholder="Descripción corta">
@@ -219,14 +221,16 @@ const BASE_LINKS = [
     { cat: "Drive-Sheets", badge: "Drive / Firmas", style: "drive", title: "✍️ Carpeta Firmas PNG (Enterado)", url: "https://drive.google.com/drive/folders/1caIpa3RAQFOTkwqSWYF8lLL1f0sk67dq", desc: "Imágenes PNG de todas las firmas de enterado de los alumnos." },
     { cat: "Drive-Sheets", badge: "Drive / Sheet", style: "drive", title: "📊 Sheet Calificador (Anterior)", url: "https://docs.google.com/spreadsheets/d/17emZBn0HT2HBs2sPUK7RJOc7HLqi-m07kuAJs3Pap4s/edit", desc: "Hoja de cálculo anterior con pestañas Grupo 101 al 111." },
 
-    // Otros Portales CEB / Escuela
+    // Otros Portales CEB 5/4
     { cat: "Repos-CEB", badge: "CEB / Repo", title: "🤖 Club de Robótica VEX CEB 5/4", url: "https://felifade.github.io/ceb54-club-robotica-vex/", desc: "Sitio del club de robótica VEX." },
     { cat: "Repos-CEB", badge: "CEB / Repo", title: "🗂️ Proyecto Gestión CEB", url: "https://felifade.github.io/Proyecto_Gestion_CEB/", desc: "Proyecto Dirección CEB 5/4." },
     { cat: "Repos-CEB", badge: "CEB / Repo", title: "🌐 CEB Web Portal", url: "https://felifade.github.io/ceb-web-portal/", desc: "Portal web y scripts de reportes/calendario." },
     { cat: "Repos-CEB", badge: "CEB / Repo", title: "📅 Agenda CEB 5/4 (Repo Dedicado)", url: "https://felifade.github.io/agenda-ceb54/", desc: "Agenda semestral digital oficial DGB Federal." },
     { cat: "Repos-CEB", badge: "CEB / Repo", title: "🎓 Expo DEWE 601", url: "https://felifade.github.io/expo-dewe-601/", desc: "Exposición de proyectos." },
-    { cat: "Repos-CEB", badge: "Docente", title: "🏫 Portal CONALEP", url: "https://felifade.github.io/Portal-CONALEP/", desc: "Portal docente CONALEP." },
     { cat: "Repos-CEB", badge: "Privado", title: "🔒 Tutorías Apps Script (Repo)", url: "https://github.com/felifade/ceb54-tutorias-appsscript", desc: "Repositorio privado de scripts de tutorías." },
+
+    // CONALEP (Separado por escuela)
+    { cat: "CONALEP", badge: "CONALEP", style: "drive", title: "🏫 Portal CONALEP", url: "https://felifade.github.io/Portal-CONALEP/", desc: "Portal docente independiente para CONALEP." },
 
     // Personales
     { cat: "Personal", badge: "Personal", style: "personal", title: "🎹 Mi Piano (iPad para mamá)", url: "https://felifade.github.io/mi-piano/", desc: "App web de piano con partituras y sonido para iPad." },
@@ -236,9 +240,10 @@ const BASE_LINKS = [
 ];
 
 const CAT_NAMES = {
-    "2026-2027-A": "🎄 2026-2027 · Semestre A (Activo)",
-    "Drive-Sheets": "📂 Google Drive & Hojas de Cálculo",
-    "Repos-CEB": "🏫 Otros Portales y Repositorios Escolares",
+    "2026-2027-A": "🎄 CEB 5/4 · 2026-2027 Semestre A (Activo)",
+    "Drive-Sheets": "📂 CEB 5/4 · Google Drive & Hojas de Cálculo",
+    "Repos-CEB": "🏫 CEB 5/4 · Otros Portales y Repositorios",
+    "CONALEP": "🟢 CONALEP · Portales y Enlaces",
     "Personal": "⭐ Proyectos Personales"
 };
 

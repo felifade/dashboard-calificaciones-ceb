@@ -418,9 +418,15 @@
             </div>
         </div>
 
-        <div style="display:flex; align-items:center; gap:10px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <button onclick="triggerFileSelect()" class="btn-upload">
                 📂 Cargar Sábana Excel
+            </button>
+            <button onclick="publicarEnTiempoReal()" id="btnPublish" class="btn-upload" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 4px 12px rgba(37,99,235,0.4);">
+                ☁️ Publicar en Tiempo Real
+            </button>
+            <button onclick="configurarApiUrl()" class="btn-upload" style="background: rgba(255,255,255,0.08); box-shadow:none; padding:10px 12px;" title="Configurar URL de Apps Script">
+                ⚙️
             </button>
             <input type="file" id="filePicker" multiple accept=".xlsx, .xls" style="display:none;" onchange="handleExcelUpload(event)">
         </div>
@@ -678,6 +684,8 @@
             });
         }
 
+        let UPLOADED_GROUPS = new Set();
+
         function parseClientSheet(rows) {
             if(rows.length < 10) return;
             let grpRaw = String(rows[2]?.[0] || '');
@@ -687,6 +695,8 @@
             let g_int = parseInt(grpNum);
             let grpCode = !isNaN(g_int) ? (g_int < 100 ? "1" + String(g_int).padStart(2,'0') : String(g_int)) : grpNum;
             let turno = parseInt(grpCode) <= 106 ? "Matutino" : "Vespertino";
+
+            UPLOADED_GROUPS.add(grpCode);
 
             // Reemplazar alumnos del grupo cargado
             STUDENTS = STUDENTS.filter(s => s.grupo !== grpCode);
@@ -957,6 +967,84 @@
 `Estatus: ${s.global < 6.0 ? '🔴 RIESGO ALTO' : (s.global < 7.0 ? '🟡 ALERTA ACADÉMICA' : '🟢 SATISFACTORIO')}`;
 
             navigator.clipboard.writeText(txt).then(() => alert('✅ Ficha de tutoría copiada al portapapeles.'));
+        }
+
+        const DEFAULT_GAS_URL = "";
+
+        function getGasUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('api')) {
+                localStorage.setItem('ceb_gas_url', urlParams.get('api').trim());
+            }
+            return DEFAULT_GAS_URL || localStorage.getItem('ceb_gas_url') || "";
+        }
+
+        function configurarApiUrl() {
+            const actual = getGasUrl();
+            const nueva = prompt("Pega aquí la URL (/exec) de tu Google Apps Script:", actual);
+            if (nueva !== null) {
+                localStorage.setItem('ceb_gas_url', nueva.trim());
+                alert("✅ URL guardada en este navegador.");
+            }
+        }
+
+        async function publicarEnTiempoReal() {
+            let gasUrl = getGasUrl();
+            if (!gasUrl) {
+                const nueva = prompt("Primero pega la URL (/exec) de tu Google Apps Script:");
+                if (!nueva || !nueva.trim()) return;
+                gasUrl = nueva.trim();
+                localStorage.setItem('ceb_gas_url', gasUrl);
+            }
+
+            const pin = prompt("🔐 Ingresa el PIN docente para publicar calificaciones en vivo:");
+            if (!pin) return;
+
+            const toPublish = UPLOADED_GROUPS.size > 0
+                ? STUDENTS.filter(s => UPLOADED_GROUPS.has(s.grupo))
+                : STUDENTS;
+
+            if (!toPublish.length) {
+                alert("⚠️ No hay alumnos para publicar.");
+                return;
+            }
+
+            const gruposTxt = UPLOADED_GROUPS.size > 0
+                ? Array.from(UPLOADED_GROUPS).sort().join(', ')
+                : "Todos los grupos";
+
+            const btn = document.getElementById('btnPublish');
+            const statusLbl = document.getElementById('lblSyncStatus');
+            btn.disabled = true;
+            btn.innerText = '⏳ Publicando...';
+            statusLbl.innerText = '⏳ Sincronizando con Google Sheets...';
+            statusLbl.style.color = '#60a5fa';
+
+            try {
+                const res = await fetch(gasUrl, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    body: JSON.stringify({
+                        action: 'publishGrades',
+                        pin: pin,
+                        students: toPublish
+                    })
+                });
+                const data = JSON.parse(await res.text());
+                if (data.status !== 'ok') throw new Error(data.message || 'Error al publicar');
+
+                statusLbl.innerText = `☁️ En línea (${data.timestamp})`;
+                statusLbl.style.color = '#10b981';
+                UPLOADED_GROUPS.clear();
+                alert(`✅ ¡Publicado en tiempo real!\n\nAlumnos actualizados: ${data.updatedCount}\nGrupos: ${data.grupos.join(', ')}\nHora: ${data.timestamp}`);
+            } catch (err) {
+                statusLbl.innerText = '❌ Error de sincronización';
+                statusLbl.style.color = '#ef4444';
+                alert('❌ No se pudo publicar: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = '☁️ Publicar en Tiempo Real';
+            }
         }
 
         document.addEventListener('DOMContentLoaded', updateUI);

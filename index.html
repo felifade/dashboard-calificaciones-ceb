@@ -4,21 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Dashboard Calificaciones CEB 5/4 (iPad Edition)</title>
+    <link rel="icon" type="image/png" href="escudo-ceb54.png">
+    <link rel="apple-touch-icon" href="escudo-ceb54.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="CEB 5/4 Control">
     <!-- SheetJS inline/CDN con fallback nativo -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <style>
         :root {
-            --bg: #0b0f19;
-            --card-bg: #1e293b;
-            --card-border: rgba(255, 255, 255, 0.1);
-            --text-main: #f8fafc;
-            --text-sub: #94a3b8;
-            --teal: #0d9488;
-            --teal-light: #14b8a6;
-            --rose: #ef4444;
-            --amber: #f59e0b;
-            --emerald: #10b981;
-            --blue: #3b82f6;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --card-border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-sub: #475569;
+            --teal: #15803d;
+            --teal-light: #16a34a;
+            --rose: #dc2626;
+            --amber: #d97706;
+            --emerald: #16a34a;
+            --blue: #2563eb;
         }
 
         * {
@@ -29,12 +33,13 @@
         }
 
         body {
-            background-color: var(--bg);
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
             color: var(--text-main);
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             padding: 12px;
             max-width: 1200px;
             margin: 0 auto;
+            min-height: 100vh;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -387,6 +392,58 @@
             color: var(--text-sub);
             margin-top: 6px;
         }
+
+        /* Tema Blanco Navideño */
+        .header {
+            background: linear-gradient(135deg, #14532d 0%, #166534 60%, #991b1b 100%) !important;
+            border: 2px solid #fbbf24 !important;
+            color: #ffffff !important;
+            box-shadow: 0 8px 24px rgba(20, 83, 45, 0.14);
+        }
+        .header h1, .header p { color: #ffffff !important; }
+        .pill-badge { background: rgba(255,255,255,0.2) !important; color: #fef3c7 !important; border: 1px solid rgba(251,191,36,0.5) !important; }
+        .metric-card, .controls, .chart-box, .table-container {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+        .field select, .field input {
+            background: #f8fafc !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+        .tab-btn {
+            background: #ffffff !important;
+            color: #334155 !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+        .tab-btn.active {
+            background: #15803d !important;
+            color: #ffffff !important;
+            border-color: #15803d !important;
+        }
+        table th {
+            background: #f8fafc !important;
+            color: #334155 !important;
+            border-bottom: 2px solid #e2e8f0 !important;
+        }
+        table td {
+            color: #0f172a !important;
+            border-bottom: 1px solid #f1f5f9 !important;
+        }
+        .bar-val { color: #0f172a !important; }
+        .btn-action {
+            background: #f0fdf4 !important;
+            color: #15803d !important;
+            border: 1px solid #86efac !important;
+        }
+        .modal-card {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+        .badge-sig-ok { background: #dcfce7; color: #15803d; border: 1px solid #86efac; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+        .badge-sig-wait { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; white-space: nowrap; }
     </style>
     <!-- AUTO-RELOAD EN TIEMPO REAL VÍA SSE -->
     <script>
@@ -420,21 +477,27 @@
 
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <button onclick="triggerFileSelect()" class="btn-upload">
-                📂 Cargar Sábana Excel
+                📂 Cargar Excel
             </button>
-            <button onclick="publicarEnTiempoReal()" id="btnPublish" class="btn-upload" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 4px 12px rgba(37,99,235,0.4);">
-                ☁️ Publicar en Tiempo Real
+            <button onclick="publicarEnTiempoReal()" id="btnPublish" class="btn-upload" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 4px 12px rgba(37,99,235,0.35);">
+                ☁️ Publicar
             </button>
-            <button onclick="configurarApiUrl()" class="btn-upload" style="background: rgba(255,255,255,0.08); box-shadow:none; padding:10px 12px;" title="Configurar URL de Apps Script">
-                ⚙️
+            <button onclick="sincronizarFirmas(false)" id="btnSyncFirmas" class="btn-upload" style="background: linear-gradient(135deg, #dc2626, #b91c1c); box-shadow: 0 4px 12px rgba(220,38,38,0.3);">
+                ✍️ Validar Firmas
             </button>
+            <button onclick="abrirQrAlumnos()" class="btn-upload" style="background: rgba(255,255,255,0.18); box-shadow:none;">
+                📱 QR Alumnos
+            </button>
+            <a href="https://docs.google.com/spreadsheets/d/1lTSmDHXr3T-nK1iC0s6d6F_Sc8chRGLYZgXlIBTwpBs/edit" target="_blank" class="btn-upload" style="background: rgba(255,255,255,0.18); box-shadow:none; text-decoration:none;">
+                📊 Sheet
+            </a>
             <input type="file" id="filePicker" multiple accept=".xlsx, .xls" style="display:none;" onchange="handleExcelUpload(event)">
         </div>
     </header>
 
-    <div style="font-size:11px; color:var(--text-sub); margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; background:rgba(30,41,59,0.5); padding:8px 12px; border-radius:10px;">
-        <span>📅 Datos Precargados: <strong style="color:#fff;" id="lblDate">29/10/2026 08:05</strong></span>
-        <span id="lblSyncStatus" style="color:#2dd4bf; font-weight:bold;">🟢 Versión Local Lista</span>
+    <div style="font-size:12px; color:var(--text-sub); margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; background:#ffffff; border:1px solid #e2e8f0; padding:10px 14px; border-radius:10px; box-shadow:0 2px 6px rgba(15,23,42,0.03);">
+        <span>🎄 <strong>Edición Navideña</strong> • Datos: <strong style="color:#0f172a;" id="lblDate">01/12/2026</strong></span>
+        <span id="lblSyncStatus" style="color:#15803d; font-weight:bold;">🟢 Sistema Listo</span>
     </div>
 
     <!-- METRICAS -->
@@ -449,7 +512,7 @@
         <div class="metric-card">
             <div>
                 <div class="m-label">Promedio General</div>
-                <div class="m-val" style="color:#2dd4bf;" id="mPromedio">0.0</div>
+                <div class="m-val" style="color:#15803d;" id="mPromedio">0.0</div>
                 <div class="m-sub">Evaluación activa</div>
             </div>
         </div>
@@ -465,6 +528,13 @@
                 <div class="m-label">Aprobación (≥6.0)</div>
                 <div class="m-val" style="color:var(--emerald);" id="mAprob">0%</div>
                 <div class="m-sub" id="mAprobSub">0 aprobados</div>
+            </div>
+        </div>
+        <div class="metric-card" style="border-left:4px solid #dc2626 !important;">
+            <div>
+                <div class="m-label">✍️ Firmas Enterado</div>
+                <div class="m-val" style="color:#dc2626;" id="mFirmas">0</div>
+                <div class="m-sub" id="mFirmasSub">Pulsa "Validar Firmas"</div>
             </div>
         </div>
     </section>
@@ -498,11 +568,19 @@
         </div>
         <div class="field">
             <label>Parcial / Evaluación</label>
-            <select id="fParcial" onchange="updateUI()" style="color:#2dd4bf; font-weight:bold;">
+            <select id="fParcial" onchange="updateUI()" style="color:#15803d; font-weight:bold;">
                 <option value="p1">Primer Parcial (P1)</option>
-                <option value="p2">Segundo Parcial (P2)</option>
+                <option value="p2" selected>Segundo Parcial (P2)</option>
                 <option value="p3">Tercer Parcial (P3)</option>
                 <option value="global">Promedio Global</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>Estado de Firma</label>
+            <select id="fFirma" onchange="updateUI()">
+                <option value="TODOS">Todas las Firmas</option>
+                <option value="FIRMADO">✅ Ya firmaron</option>
+                <option value="PENDIENTE">⏳ Faltan por firmar</option>
             </select>
         </div>
         <div class="field">
@@ -561,8 +639,9 @@
                             <th style="text-align:center;">Sem 2</th>
                             <th style="text-align:center;">Sem 3</th>
                             <th style="text-align:center;">Sem 4</th>
-                            <th style="text-align:center;">Total P1</th>
+                            <th style="text-align:center;">Total</th>
                             <th style="text-align:center;">Estatus</th>
+                            <th style="text-align:center;">Firma</th>
                             <th style="text-align:center;">Acción</th>
                         </tr>
                     </thead>
@@ -783,16 +862,30 @@
             btn.classList.add('active');
         }
 
+        let SIGNATURES_MAP = {}; // { CURP: { P1: fecha, P2: fecha, ... } }
+
+        function getSigKey(prc) {
+            if (prc === 'p1') return 'P1';
+            if (prc === 'p2') return 'P2';
+            if (prc === 'p3') return 'P3';
+            return 'Global';
+        }
+
         function updateUI() {
             const grp = document.getElementById('fGrupo').value;
             const trn = document.getElementById('fTurno').value;
             const prc = document.getElementById('fParcial').value;
+            const fSig = document.getElementById('fFirma') ? document.getElementById('fFirma').value : 'TODOS';
             const q = document.getElementById('fSearch').value.toLowerCase().trim();
+            const sigKey = getSigKey(prc);
 
             const filtered = STUDENTS.filter(s => {
                 if(grp !== 'TODOS' && s.grupo !== grp) return false;
                 if(trn !== 'TODOS' && s.turno !== trn) return false;
                 if(q && !s.nombre.toLowerCase().includes(q) && !s.curp.toLowerCase().includes(q)) return false;
+                const hasSig = !!(SIGNATURES_MAP[s.curp] && SIGNATURES_MAP[s.curp][sigKey]);
+                if(fSig === 'FIRMADO' && !hasSig) return false;
+                if(fSig === 'PENDIENTE' && hasSig) return false;
                 return true;
             });
 
@@ -810,6 +903,12 @@
             let pctA = scores.length ? ((aprobados/scores.length)*100).toFixed(1) : '0.0';
             document.getElementById('mAprob').innerText = `${pctA}%`;
             document.getElementById('mAprobSub').innerText = `${aprobados} de ${scores.length} evaluados`;
+
+            // KPI Firmas
+            let firmadosCount = filtered.filter(s => SIGNATURES_MAP[s.curp] && SIGNATURES_MAP[s.curp][sigKey]).length;
+            let pctF = filtered.length ? ((firmadosCount / filtered.length) * 100).toFixed(0) : '0';
+            document.getElementById('mFirmas').innerText = `${firmadosCount}/${filtered.length}`;
+            document.getElementById('mFirmasSub').innerText = `${pctF}% firmado (${sigKey})`;
 
             let countRiesgo = STUDENTS.filter(s => s.global !== null && s.global < 6.0).length;
             document.getElementById('bBadg').innerText = countRiesgo;
@@ -835,13 +934,13 @@
 
                 let tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td style="font-weight:bold; color:#fff;">Grupo ${g.grupo}</td>
+                    <td style="font-weight:bold; color:#0f172a;">Grupo ${g.grupo}</td>
                     <td style="font-size:11px; color:var(--text-sub);">${g.turno}</td>
                     <td style="text-align:center;">${g.total_alumnos}</td>
-                    <td style="text-align:center; font-weight:bold; color:#2dd4bf;">${g.promedio_p1 ?? '-'}</td>
-                    <td style="text-align:center; font-weight:bold; color:#fff;">${gAvg}</td>
-                    <td style="text-align:center; color:#34d399; font-weight:bold;">${aprPct}</td>
-                    <td style="text-align:center; font-weight:bold; color:${riesgCount>0?'#f87171':'#64748b'};">${riesgCount}</td>
+                    <td style="text-align:center; font-weight:bold; color:#15803d;">${g.promedio_p1 ?? '-'}</td>
+                    <td style="text-align:center; font-weight:bold; color:#0f172a;">${gAvg}</td>
+                    <td style="text-align:center; color:#16a34a; font-weight:bold;">${aprPct}</td>
+                    <td style="text-align:center; font-weight:bold; color:${riesgCount>0?'#dc2626':'#64748b'};">${riesgCount}</td>
                     <td style="text-align:right;">
                         <button class="btn-action" onclick="filterByGroup('${g.grupo}')">Filtrar</button>
                     </td>
@@ -870,30 +969,37 @@
         function renderAlumnos(list, prc) {
             const tbody = document.getElementById('tbAlumnos');
             tbody.innerHTML = '';
+            const sigKey = getSigKey(prc);
 
             list.forEach((s, i) => {
                 let pData = s[prc] || {};
                 let score = prc === 'global' ? s.global : pData.total;
 
-                let bHtml = '<span class="badge" style="background:#334155; color:#94a3b8;">Sin Evaluar</span>';
+                let bHtml = '<span class="badge" style="background:#f1f5f9; color:#64748b;">Sin Evaluar</span>';
                 if(score !== null && score !== undefined) {
                     if(score >= 8.0) bHtml = '<span class="badge exc">🟢 Excelente</span>';
                     else if(score >= 6.0) bHtml = '<span class="badge apr">🟡 Aprobado</span>';
                     else bHtml = '<span class="badge rep">🔴 Reprobado</span>';
                 }
 
+                const sigFecha = SIGNATURES_MAP[s.curp] && SIGNATURES_MAP[s.curp][sigKey];
+                const sigHtml = sigFecha
+                    ? `<span class="badge-sig-ok" title="${sigFecha}">✅ ${sigFecha.split(' ')[0]}</span>`
+                    : `<span class="badge-sig-wait">⏳ Pendiente</span>`;
+
                 let tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td style="text-align:center; color:#64748b;">${i+1}</td>
-                    <td style="font-weight:bold; color:#fff;">${s.grupo}</td>
-                    <td style="font-family:monospace; font-size:11px; color:#94a3b8;">${s.curp}</td>
-                    <td style="font-weight:600;">${s.nombre}</td>
-                    <td style="text-align:center; color:#94a3b8;">${pData.w1 ?? '-'}</td>
-                    <td style="text-align:center; color:#94a3b8;">${pData.w2 ?? '-'}</td>
-                    <td style="text-align:center; color:#94a3b8;">${pData.w3 ?? '-'}</td>
-                    <td style="text-align:center; color:#94a3b8;">${pData.w4 ?? '-'}</td>
-                    <td style="text-align:center; font-weight:bold; color:${score!==null&&score<6?'#f87171':'#2dd4bf'};">${score ?? '-'}</td>
+                    <td style="font-weight:bold; color:#0f172a;">${s.grupo}</td>
+                    <td style="font-family:monospace; font-size:11px; color:#475569;">${s.curp}</td>
+                    <td style="font-weight:600; color:#0f172a;">${s.nombre}</td>
+                    <td style="text-align:center; color:#475569;">${pData.w1 ?? pData.portafolio ?? '-'}</td>
+                    <td style="text-align:center; color:#475569;">${pData.w2 ?? pData.examen ?? '-'}</td>
+                    <td style="text-align:center; color:#475569;">${pData.w3 ?? pData.pec ?? '-'}</td>
+                    <td style="text-align:center; color:#475569;">${pData.w4 ?? '-'}</td>
+                    <td style="text-align:center; font-weight:bold; color:${score!==null&&score<6?'#dc2626':'#15803d'};">${score ?? '-'}</td>
                     <td style="text-align:center;">${bHtml}</td>
+                    <td style="text-align:center;">${sigHtml}</td>
                     <td style="text-align:center;">
                         <button class="btn-action" onclick="openModal('${s.id}')">👁️ Ficha</button>
                     </td>
@@ -1034,20 +1140,104 @@
                 if (data.status !== 'ok') throw new Error(data.message || 'Error al publicar');
 
                 statusLbl.innerText = `☁️ En línea (${data.timestamp})`;
-                statusLbl.style.color = '#10b981';
+                statusLbl.style.color = '#15803d';
+                localStorage.setItem('ceb_docente_pin', pin);
                 UPLOADED_GROUPS.clear();
                 alert(`✅ ¡Publicado en tiempo real!\n\nAlumnos actualizados: ${data.updatedCount}\nGrupos: ${data.grupos.join(', ')}\nHora: ${data.timestamp}`);
             } catch (err) {
                 statusLbl.innerText = '❌ Error de sincronización';
-                statusLbl.style.color = '#ef4444';
+                statusLbl.style.color = '#dc2626';
                 alert('❌ No se pudo publicar: ' + err.message);
             } finally {
                 btn.disabled = false;
-                btn.innerText = '☁️ Publicar en Tiempo Real';
+                btn.innerText = '☁️ Publicar';
             }
         }
 
-        document.addEventListener('DOMContentLoaded', updateUI);
+        async function sincronizarFirmas(silent) {
+            const gasUrl = getGasUrl();
+            if (!gasUrl) return;
+
+            let pin = localStorage.getItem('ceb_docente_pin');
+            if (!pin && !silent) {
+                pin = prompt("🔐 Ingresa tu PIN docente para validar las firmas en vivo (se recordará en este dispositivo):");
+                if (!pin) return;
+            }
+            if (!pin) return;
+
+            const btn = document.getElementById('btnSyncFirmas');
+            const statusLbl = document.getElementById('lblSyncStatus');
+            if (!silent && btn) {
+                btn.disabled = true;
+                btn.innerText = '⏳ Validando...';
+            }
+
+            try {
+                const res = await fetch(`${gasUrl}?action=getDashboard&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`, { redirect: 'follow' });
+                const data = JSON.parse(await res.text());
+                if (data.status !== 'ok') {
+                    if (data.message && data.message.includes('PIN')) localStorage.removeItem('ceb_docente_pin');
+                    throw new Error(data.message || 'Error al consultar firmas');
+                }
+
+                localStorage.setItem('ceb_docente_pin', pin);
+                SIGNATURES_MAP = {};
+                (data.students || []).forEach(st => {
+                    if (st.curp && st.firmas) {
+                        SIGNATURES_MAP[st.curp] = st.firmas;
+                    }
+                });
+
+                statusLbl.innerText = `✍️ Firmas actualizadas (${new Date().toLocaleTimeString()})`;
+                statusLbl.style.color = '#15803d';
+                updateUI();
+            } catch (err) {
+                if (!silent) alert('❌ Error al validar firmas: ' + err.message);
+            } finally {
+                if (!silent && btn) {
+                    btn.disabled = false;
+                    btn.innerText = '✍️ Validar Firmas';
+                }
+            }
+        }
+
+        function abrirQrAlumnos() {
+            const url = "https://felifade.github.io/dashboard-calificaciones-ceb/calificaciones.html";
+            const img = document.getElementById('qrImage');
+            img.src = "https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=" + encodeURIComponent(url);
+            document.getElementById('qrModal').classList.add('open');
+        }
+
+        function cerrarQrModal() {
+            document.getElementById('qrModal').classList.remove('open');
+        }
+
+        function copiarEnlaceAlumnos() {
+            const url = "https://felifade.github.io/dashboard-calificaciones-ceb/calificaciones.html";
+            navigator.clipboard.writeText(url).then(() => alert('✅ Enlace copiado para compartir con los alumnos.'));
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUI();
+            if (localStorage.getItem('ceb_docente_pin')) {
+                sincronizarFirmas(true);
+            }
+        });
     </script>
+
+    <!-- MODAL QR ALUMNOS -->
+    <div id="qrModal" class="modal-overlay" onclick="if(event.target===this) cerrarQrModal()">
+        <div class="modal-card" style="max-width:360px; text-align:center;">
+            <h3 style="margin-bottom:6px; color:#15803d;">📱 Acceso Rápido Alumnos</h3>
+            <p style="font-size:12px; color:#475569; margin-bottom:14px;">Proyecta este QR para que escaneen, consulten su nota y firmen de enterado.</p>
+            <div style="background:#ffffff; padding:12px; border-radius:12px; border:2px dashed #dc2626; display:inline-block; margin-bottom:14px;">
+                <img id="qrImage" src="" alt="QR Portal Alumnos" style="width:240px; height:240px; display:block;">
+            </div>
+            <div style="display:flex; gap:8px;">
+                <button onclick="copiarEnlaceAlumnos()" class="btn-upload" style="flex:1; justify-content:center; background:#15803d;">📋 Copiar Enlace</button>
+                <button onclick="cerrarQrModal()" class="btn-upload" style="background:#64748b; box-shadow:none;">Cerrar</button>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

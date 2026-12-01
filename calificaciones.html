@@ -7,21 +7,27 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>CEB 5/4 - Portal de Calificaciones Alumnos</title>
+    <link rel="icon" type="image/png" href="escudo-ceb54.png">
+    <link rel="apple-touch-icon" href="escudo-ceb54.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="CEB 5/4 Notas">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-            --bg-dark: #0f172a;
-            --card-bg: #1e293b;
-            --border: #334155;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+            --primary: #15803d;
+            --primary-dark: #166534;
+            --holiday-red: #dc2626;
+            --holiday-gold: #d97706;
+            --success: #16a34a;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --bg-dark: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #475569;
         }
 
         * {
@@ -33,7 +39,7 @@
         }
 
         body {
-            background-color: var(--bg-dark);
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
             color: var(--text-main);
             min-height: 100vh;
             display: flex;
@@ -48,21 +54,33 @@
             margin: 0 auto;
         }
 
-        /* Header Institucional */
+        /* Header Institucional Navideño */
         .header-box {
             text-align: center;
             margin-bottom: 20px;
-            padding: 20px 16px;
-            background: linear-gradient(135deg, rgba(37,99,235,0.15) 0%, rgba(30,41,59,0.8) 100%);
-            border: 1px solid rgba(37,99,235,0.3);
-            border-radius: 16px;
-            backdrop-filter: blur(10px);
+            padding: 22px 16px;
+            background: linear-gradient(135deg, #14532d 0%, #166534 55%, #991b1b 100%);
+            border: 2px solid #fbbf24;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px rgba(20, 83, 45, 0.16);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-box::before {
+            content: "❄️  🎄  ✨  ❄️  🎁  ✨  ❄️";
+            display: block;
+            font-size: 0.78rem;
+            letter-spacing: 6px;
+            opacity: 0.9;
+            margin-bottom: 8px;
         }
 
         .school-badge {
             display: inline-block;
-            background: rgba(37,99,235,0.2);
-            color: #60a5fa;
+            background: rgba(255, 255, 255, 0.18);
+            color: #fef3c7;
+            border: 1px solid rgba(251, 191, 36, 0.5);
             font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 1px;
@@ -73,7 +91,7 @@
         }
 
         .title {
-            font-size: 1.35rem;
+            font-size: 1.38rem;
             font-weight: 800;
             color: #ffffff;
             margin-bottom: 4px;
@@ -81,16 +99,17 @@
 
         .subtitle {
             font-size: 0.85rem;
-            color: var(--text-muted);
+            color: #dcfce7;
         }
 
         /* Pantalla de Login */
         .card-login {
             background: var(--card-bg);
             border: 1px solid var(--border);
+            border-top: 4px solid var(--holiday-red);
             border-radius: 20px;
             padding: 28px 20px;
-            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08);
             text-align: center;
         }
 
@@ -107,7 +126,7 @@
         .label-input {
             display: block;
             font-size: 0.8rem;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text-muted);
             margin-bottom: 8px;
             text-transform: uppercase;
@@ -116,11 +135,11 @@
 
         .curp-input {
             width: 100%;
-            background: #0f172a;
-            border: 2px solid var(--border);
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
             border-radius: 12px;
             padding: 14px 16px;
-            color: #fff;
+            color: #0f172a;
             font-size: 1.1rem;
             font-weight: 700;
             letter-spacing: 2px;
@@ -131,12 +150,13 @@
 
         .curp-input:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(37,99,235,0.25);
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.18);
         }
 
         .btn-consultar {
             width: 100%;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            background: linear-gradient(135deg, #15803d 0%, #166534 100%);
             color: white;
             border: none;
             padding: 16px;
@@ -144,7 +164,7 @@
             font-size: 1rem;
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 4px 14px rgba(37,99,235,0.4);
+            box-shadow: 0 4px 14px rgba(21, 128, 61, 0.3);
             transition: transform 0.1s ease, box-shadow 0.2s ease;
         }
 
@@ -157,7 +177,7 @@
             font-size: 0.85rem;
             margin-top: 12px;
             display: none;
-            font-weight: 500;
+            font-weight: 600;
         }
 
         /* Dashboard del Alumno */
@@ -168,16 +188,18 @@
         .student-header-card {
             background: var(--card-bg);
             border: 1px solid var(--border);
+            border-top: 4px solid var(--primary);
             border-radius: 16px;
             padding: 20px;
             margin-bottom: 16px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
         }
 
         .student-name {
             font-size: 1.25rem;
             font-weight: 800;
-            color: #fff;
-            margin-bottom: 6px;
+            color: #0f172a;
+            margin-bottom: 8px;
         }
 
         .meta-tags {
@@ -188,9 +210,9 @@
         }
 
         .tag {
-            background: rgba(255,255,255,0.06);
-            border: 1px solid rgba(255,255,255,0.1);
-            color: #cbd5e1;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #334155;
             padding: 4px 10px;
             border-radius: 8px;
             font-size: 0.75rem;
@@ -201,8 +223,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: rgba(15,23,42,0.6);
-            border: 1px solid var(--border);
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
             padding: 14px 18px;
             border-radius: 12px;
         }
@@ -211,6 +233,7 @@
             font-size: 2.2rem;
             font-weight: 900;
             line-height: 1;
+            color: #14532d;
         }
 
         .badge-estatus {
@@ -221,10 +244,10 @@
             text-transform: uppercase;
         }
 
-        .estatus-satisfactorio { background: rgba(16,185,129,0.2); color: var(--success); border: 1px solid var(--success); }
-        .estatus-alerta { background: rgba(245,158,11,0.2); color: var(--warning); border: 1px solid var(--warning); }
-        .estatus-riesgo { background: rgba(239,68,68,0.2); color: var(--danger); border: 1px solid var(--danger); }
-        .estatus-sinevaluacion { background: rgba(148,163,184,0.2); color: var(--text-muted); border: 1px solid var(--border); }
+        .estatus-satisfactorio { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+        .estatus-alerta { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+        .estatus-riesgo { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+        .estatus-sinevaluacion { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
 
         /* Secciones por Parcial */
         .parcial-card {
@@ -233,6 +256,7 @@
             border-radius: 16px;
             padding: 18px;
             margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
         }
 
         .parcial-title-row {
@@ -247,16 +271,16 @@
         .parcial-name {
             font-size: 1.05rem;
             font-weight: 800;
-            color: #60a5fa;
+            color: #15803d;
             letter-spacing: 0.5px;
         }
 
         .parcial-total {
             font-size: 1.4rem;
             font-weight: 900;
-            color: #fff;
-            background: rgba(37,99,235,0.2);
-            border: 1px solid rgba(37,99,235,0.4);
+            color: #14532d;
+            background: #dcfce7;
+            border: 1px solid #86efac;
             padding: 2px 12px;
             border-radius: 10px;
         }
@@ -270,7 +294,7 @@
         }
 
         .pillar-box {
-            background: #0f172a;
+            background: #f8fafc;
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 12px 6px;
@@ -302,7 +326,7 @@
         .pillar-val {
             font-size: 1.25rem;
             font-weight: 800;
-            color: #f1f5f9;
+            color: #0f172a;
             margin: 4px 0;
         }
 
@@ -312,19 +336,20 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(15,23,42,0.4);
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
             padding: 8px 12px;
             border-radius: 8px;
         }
 
         /* Legal / Disclaimer */
         .disclaimer-box {
-            background: rgba(245,158,11,0.08);
-            border: 1px solid rgba(245,158,11,0.25);
+            background: #fffbeb;
+            border: 1px solid #fde68a;
             border-radius: 12px;
             padding: 14px;
             font-size: 0.78rem;
-            color: #fde68a;
+            color: #92400e;
             line-height: 1.4;
             margin-bottom: 16px;
         }
@@ -332,9 +357,9 @@
         /* Botón y Modal Aclaraciones */
         .btn-aclaracion {
             width: 100%;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid var(--border);
-            color: #f1f5f9;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
             padding: 14px;
             border-radius: 12px;
             font-size: 0.9rem;
@@ -344,12 +369,13 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
             transition: background 0.2s;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
         }
 
         .btn-aclaracion:hover {
-            background: rgba(255,255,255,0.1);
+            background: #f8fafc;
         }
 
         .btn-logout {
@@ -390,12 +416,13 @@
 
         /* Firma Digital de Enterado */
         .firma-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(59, 130, 246, 0.35);
+            background: #ffffff;
+            border: 2px solid #dc2626;
             border-radius: 16px;
             padding: 18px;
             margin-top: 16px;
             margin-bottom: 14px;
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.08);
         }
 
         .firma-header {
@@ -408,19 +435,30 @@
         }
 
         .firma-title {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: #93c5fd;
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #b91c1c;
         }
 
         .firma-select {
-            background: #0f172a;
-            color: var(--text-main);
-            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
             border-radius: 8px;
             padding: 6px 10px;
             font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .firma-resumen {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 0.82rem;
             font-weight: 600;
+            margin-bottom: 10px;
         }
 
         .firma-desc {
@@ -433,7 +471,7 @@
         .firma-canvas-wrap {
             background: #ffffff;
             border-radius: 12px;
-            border: 2px dashed #64748b;
+            border: 2px dashed #94a3b8;
             overflow: hidden;
             position: relative;
             height: 150px;
@@ -466,9 +504,9 @@
         }
 
         .btn-firma-clear {
-            background: rgba(148, 163, 184, 0.15);
-            color: #cbd5e1;
-            border: 1px solid var(--border);
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
             border-radius: 10px;
             padding: 11px 14px;
             font-size: 0.85rem;
@@ -478,7 +516,7 @@
 
         .btn-firma-send {
             flex: 1;
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            background: linear-gradient(135deg, #15803d 0%, #166534 100%);
             color: #ffffff;
             border: none;
             border-radius: 10px;
@@ -486,7 +524,7 @@
             font-size: 0.88rem;
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
         }
 
         .btn-firma-send:disabled {
@@ -495,11 +533,11 @@
         }
 
         .firma-confirmada {
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.4);
+            background: #dcfce7;
+            border: 1px solid #86efac;
             border-radius: 12px;
             padding: 14px;
-            color: #6ee7b7;
+            color: #166534;
             font-size: 0.85rem;
             line-height: 1.5;
             display: none;
@@ -667,6 +705,7 @@
                     <option value="Global">Evaluación Global</option>
                 </select>
             </div>
+            <div id="firmaResumen" class="firma-resumen">Estoy enterado(a) de mi calificación.</div>
             <p class="firma-desc">
                 Dibuja tu firma en el recuadro blanco con tu dedo y presiona <strong>Confirmar</strong> para registrar que recibiste y estás enterado de tu calificación.
             </p>
@@ -688,7 +727,7 @@
             💬 ¿Tienes alguna duda sobre tu calificación?
         </button>
 
-        <button onclick="forzarActualizacion()" class="btn-aclaracion" style="background: rgba(16,185,129,0.15); border-color: rgba(16,185,129,0.35); color: #6ee7b7;">
+        <button onclick="forzarActualizacion()" class="btn-aclaracion" style="background: #f0fdf4; border-color: #86efac; color: #15803d;">
             🔄 Refrescar Notas / Cargar Cambios Recientes
         </button>
 
@@ -937,6 +976,17 @@
     function actualizarEstadoFirma() {
         if (!currentStudent) return;
         const parcial = document.getElementById('firmaParcialSelect').value;
+        let calif = currentStudent.global;
+        if (parcial === 'P1') calif = currentStudent.p1?.total;
+        if (parcial === 'P2') calif = currentStudent.p2?.total;
+        if (parcial === 'P3') calif = currentStudent.p3?.total;
+        const califStr = (calif !== null && calif !== undefined && calif !== '') ? Number(calif).toFixed(1) : 'S/E';
+
+        const resumenEl = document.getElementById('firmaResumen');
+        if (resumenEl) {
+            resumenEl.innerHTML = `📌 Estoy enterado(a) de mi calificación de <strong>${parcial}</strong>: <strong>${califStr}</strong>`;
+        }
+
         const box = document.getElementById('firmaConfirmadaBox');
         const pad = document.getElementById('firmaPadArea');
         const localKey = `ceb_firma_${currentStudent.curp}_${parcial}`;
@@ -945,7 +995,7 @@
 
         if (firmaRemota || firmaLocal) {
             const fecha = firmaRemota ? firmaRemota.fecha : firmaLocal;
-            box.innerHTML = `✅ <strong>¡Enterado y Recibido confirmado!</strong><br>Parcial: <strong>${parcial}</strong> • Registrado el <strong>${fecha}</strong>`;
+            box.innerHTML = `✅ <strong>¡Enterado y Recibido confirmado!</strong><br>Parcial: <strong>${parcial}</strong> (Calificación: <strong>${califStr}</strong>)<br>Registrado el <strong>${fecha}</strong>`;
             box.style.display = 'block';
             pad.style.display = 'none';
         } else {

@@ -638,10 +638,10 @@
                             <th>Grupo</th>
                             <th>CURP</th>
                             <th>Nombre Completo</th>
-                            <th style="text-align:center;">Sem 1</th>
-                            <th style="text-align:center;">Sem 2</th>
-                            <th style="text-align:center;">Sem 3</th>
-                            <th style="text-align:center;">Sem 4</th>
+                            <th style="text-align:center;">Portafolio</th>
+                            <th style="text-align:center;">Examen</th>
+                            <th style="text-align:center;">PEC</th>
+                            <th style="text-align:center;">⭐ Extra</th>
                             <th style="text-align:center;">Total</th>
                             <th style="text-align:center;">Estatus</th>
                             <th style="text-align:center;">Firma</th>
@@ -999,7 +999,7 @@
                     <td style="text-align:center; color:#475569;">${pData.w1 ?? pData.portafolio ?? '-'}</td>
                     <td style="text-align:center; color:#475569;">${pData.w2 ?? pData.examen ?? '-'}</td>
                     <td style="text-align:center; color:#475569;">${pData.w3 ?? pData.pec ?? '-'}</td>
-                    <td style="text-align:center; color:#475569;">${pData.w4 ?? '-'}</td>
+                    <td style="text-align:center; font-weight:700; color:${(pData.w4 ?? pData.extra ?? 0) > 0 ? '#b45309' : '#64748b'};">${(pData.w4 ?? pData.extra) !== null && (pData.w4 ?? pData.extra) !== undefined ? ((pData.w4 ?? pData.extra) > 0 ? '+' + (pData.w4 ?? pData.extra) : (pData.w4 ?? pData.extra)) : '-'}</td>
                     <td style="text-align:center; font-weight:bold; color:${score!==null&&score<6?'#dc2626':'#15803d'};">${score ?? '-'}</td>
                     <td style="text-align:center;">${bHtml}</td>
                     <td style="text-align:center;">${sigHtml}</td>

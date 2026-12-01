@@ -183,7 +183,11 @@ function publishGrades_(data) {
   const ss = SpreadsheetApp.openById(SHEET_ID);
   const sh = ss.getSheetByName(TAB_CALIF);
   const existing = sh.getDataRange().getValues();
-  const header = existing[0];
+  const header = existing[0] ? existing[0].slice() : [];
+  const extraHeaders = ["P1_Extra", "P2_Extra", "P3_Extra"];
+  extraHeaders.forEach(h => {
+    if (header.indexOf(h) === -1) header.push(h);
+  });
 
   // Grupos que vienen en esta carga (solo se reemplazan estos grupos)
   const targetGroups = {};
@@ -195,7 +199,9 @@ function publishGrades_(data) {
   for (let i = 1; i < existing.length; i++) {
     const g = String(existing[i][2] || "").trim();
     if (!targetGroups[g]) {
-      keptRows.push(existing[i]);
+      const rowCopy = existing[i].slice();
+      while (rowCopy.length < header.length) rowCopy.push("");
+      keptRows.push(rowCopy);
     }
   }
 
@@ -205,7 +211,7 @@ function publishGrades_(data) {
     const p1 = s.p1 || {};
     const p2 = s.p2 || {};
     const p3 = s.p3 || {};
-    return [
+    const rowArr = [
       String(s.curp || "").trim().toUpperCase(),
       String(s.nombre || "").trim(),
       String(s.grupo || "").trim(),
@@ -230,8 +236,13 @@ function publishGrades_(data) {
       n(s.global),
       String(s.estatus || _calcEstatus(s.global)),
       n(s.total_faltas),
-      nowStr
+      nowStr,
+      n(p1.extra !== undefined ? p1.extra : p1.w4),
+      n(p2.extra !== undefined ? p2.extra : p2.w4),
+      n(p3.extra !== undefined ? p3.extra : p3.w4)
     ];
+    while (rowArr.length < header.length) rowArr.push("");
+    return rowArr;
   });
 
   const finalRows = [header].concat(keptRows).concat(newRows);
@@ -267,9 +278,9 @@ function _rowToStudent(r) {
     asignatura: String(r[5] || "Cultura Digital I"),
     escuela: "CEB 5/4 Profr. Rafael Ramírez",
     cct: "13DBP0001Z",
-    p1: { portafolio: numOrNull(r[6]), examen: numOrNull(r[7]), pec: numOrNull(r[8]), total: numOrNull(r[9]), faltas: numOrNull(r[10]) },
-    p2: { portafolio: numOrNull(r[11]), examen: numOrNull(r[12]), pec: numOrNull(r[13]), total: numOrNull(r[14]), faltas: numOrNull(r[15]) },
-    p3: { portafolio: numOrNull(r[16]), examen: numOrNull(r[17]), pec: numOrNull(r[18]), total: numOrNull(r[19]), faltas: numOrNull(r[20]) },
+    p1: { portafolio: numOrNull(r[6]), examen: numOrNull(r[7]), pec: numOrNull(r[8]), extra: numOrNull(r[25]), total: numOrNull(r[9]), faltas: numOrNull(r[10]) },
+    p2: { portafolio: numOrNull(r[11]), examen: numOrNull(r[12]), pec: numOrNull(r[13]), extra: numOrNull(r[26]), total: numOrNull(r[14]), faltas: numOrNull(r[15]) },
+    p3: { portafolio: numOrNull(r[16]), examen: numOrNull(r[17]), pec: numOrNull(r[18]), extra: numOrNull(r[27]), total: numOrNull(r[19]), faltas: numOrNull(r[20]) },
     global: numOrNull(r[21]),
     estatus: String(r[22] || "Sin Evaluacion"),
     total_faltas: numOrNull(r[23]) || 0,

@@ -738,25 +738,35 @@
             }
 
             let loaded = 0;
+            let sessionGroups = [];
+            let sessionStudents = 0;
+            const totalFiles = files.length;
+
             Array.from(files).forEach(file => {
                 let reader = new FileReader();
                 reader.onload = function(evt) {
                     try {
                         let data = new Uint8Array(evt.target.result);
                         let wb = XLSX.read(data, {type: 'array'});
-                        let sheet = wb.Sheets[wb.SheetNames[0]];
-                        let rows = XLSX.utils.sheet_to_json(sheet, {header: 1});
-
-                        parseClientSheet(rows);
+                        wb.SheetNames.forEach(sheetName => {
+                            let sheet = wb.Sheets[sheetName];
+                            let rows = XLSX.utils.sheet_to_json(sheet, {header: 1});
+                            let res = parseClientSheet(rows, file.name, sheetName);
+                            if (res && res.count > 0) {
+                                if (!sessionGroups.includes(res.grupo)) sessionGroups.push(res.grupo);
+                                sessionStudents += res.count;
+                            }
+                        });
                         loaded++;
-                        if(loaded === files.length) {
+                        if(loaded === totalFiles) {
+                            e.target.value = '';
                             document.getElementById('lblSyncStatus').innerText = `✨ Archivo cargado en vivo (${new Date().toLocaleTimeString()})`;
                             document.getElementById('lblSyncStatus').style.color = '#f59e0b';
                             updateUI();
-                            alert(`✅ ${loaded} Sábana(s) procesada(s) correctamente en tu iPad.`);
+                            alert(`✅ ${loaded} archivo(s) procesado(s).\n\nGrupos detectados: ${sessionGroups.sort().join(', ') || 'Ninguno'}\nAlumnos leídos: ${sessionStudents}\n\nAhora presiona "☁️ Publicar" para guardarlos en vivo.`);
                         }
                     } catch(err) {
-                        alert('Error al leer el archivo Excel: ' + err.message);
+                        alert('Error al leer el archivo Excel (' + file.name + '): ' + err.message);
                     }
                 };
                 reader.readAsArrayBuffer(file);
@@ -765,44 +775,58 @@
 
         let UPLOADED_GROUPS = new Set();
 
-        function parseClientSheet(rows) {
-            if(rows.length < 10) return;
-            let grpRaw = String(rows[2]?.[0] || '');
-            let grpNum = grpRaw.replace('GRUPO:', '').trim();
-            if(!grpNum) grpNum = "101";
+        function parseClientSheet(rows, fileName = '', sheetName = '') {
+            if(!rows || rows.length < 10) return { grupo: '', count: 0 };
 
-            let g_int = parseInt(grpNum);
+            let grpNum = '';
+            for (let r = 0; r < Math.min(8, rows.length); r++) {
+                const row = rows[r] || [];
+                for (let col = 0; col < Math.min(6, row.length); col++) {
+                    const cell = String(row[col] || '').trim();
+                    const m = cell.match(/GRUPO\s*:?\s*(\d+)/i);
+                    if (m) { grpNum = m[1]; break; }
+                }
+                if (grpNum) break;
+            }
+            if (!grpNum && sheetName) {
+                const ms = sheetName.match(/(\d{2,3})/);
+                if (ms) grpNum = ms[1];
+            }
+            if (!grpNum && fileName) {
+                const mf = fileName.match(/(?:Sabana_|Grupo_|\b)(1?\d{2})(?:\D|$)/i);
+                if (mf) grpNum = mf[1];
+            }
+            if (!grpNum) grpNum = "101";
+
+            let g_int = parseInt(grpNum, 10);
             let grpCode = !isNaN(g_int) ? (g_int < 100 ? "1" + String(g_int).padStart(2,'0') : String(g_int)) : grpNum;
-            let turno = parseInt(grpCode) <= 106 ? "Matutino" : "Vespertino";
+            let turno = parseInt(grpCode, 10) <= 106 ? "Matutino" : "Vespertino";
 
-            UPLOADED_GROUPS.add(grpCode);
+            function c(val) {
+                if(val === undefined || val === null || val === '') return null;
+                let s = String(val).trim().replace(',', '.');
+                let n = parseFloat(s);
+                return isNaN(n) ? null : Math.round(n*100)/100;
+            }
 
-            // Reemplazar alumnos del grupo cargado
-            STUDENTS = STUDENTS.filter(s => s.grupo !== grpCode);
+            function aplicarReglaRedondeoDGB(val) {
+                if(val === undefined || val === null || val === '' || isNaN(val)) return null;
+                let n = parseFloat(val);
+                if (n < 5) return 5;
+                let v1dec = Math.round(n * 10) / 10;
+                let entero = Math.floor(v1dec);
+                let decimal = Math.round((v1dec - entero) * 10) / 10;
+                return decimal >= 0.5 ? (entero + 1) : v1dec;
+            }
 
+            let parsed = [];
             for(let r = 9; r < rows.length; r++) {
-                let row = rows[r];
-                let num = row[0];
+                let row = rows[r] || [];
+                let num = parseInt(row[0], 10);
                 let curp = row[1];
                 let nombre = row[2];
 
-                if(typeof num !== 'number' || !nombre || String(nombre).includes('ALUMNOS')) continue;
-
-                function c(val) {
-                    if(val === undefined || val === null || val === '') return null;
-                    let n = parseFloat(val);
-                    return isNaN(n) ? null : Math.round(n*100)/100;
-                }
-
-                function aplicarReglaRedondeoDGB(val) {
-                    if(val === undefined || val === null || val === '' || isNaN(val)) return null;
-                    let n = parseFloat(val);
-                    if (n < 5) return 5;
-                    let v1dec = Math.round(n * 10) / 10;
-                    let entero = Math.floor(v1dec);
-                    let decimal = Math.round((v1dec - entero) * 10) / 10;
-                    return decimal >= 0.5 ? (entero + 1) : v1dec;
-                }
+                if(isNaN(num) || num <= 0 || !nombre || String(nombre).toUpperCase().includes('ALUMNOS')) continue;
 
                 let p1_tot = aplicarReglaRedondeoDGB(c(row[7]));
                 let p2_tot = aplicarReglaRedondeoDGB(c(row[13]));
@@ -811,19 +835,24 @@
 
                 let val_final = glo_raw !== null ? aplicarReglaRedondeoDGB(glo_raw) : (p1_tot !== null ? p1_tot : null);
 
-                STUDENTS.push({
+                parsed.push({
                     id: `${grpCode}_${num}`,
                     num: num,
                     grupo: grpCode,
                     turno: turno,
-                    curp: String(curp || '').trim(),
+                    curp: String(curp || '').trim().toUpperCase(),
                     nombre: String(nombre || '').trim(),
-                    p1: { w1: c(row[3]), w2: c(row[4]), w3: c(row[5]), w4: c(row[6]), total: p1_tot, faltas: c(row[8]) },
-                    p2: { w1: c(row[9]), w2: c(row[10]), w3: c(row[11]), w4: c(row[12]), total: p2_tot, faltas: c(row[14]) },
-                    p3: { w1: c(row[15]), w2: c(row[16]), w3: c(row[17]), w4: c(row[18]), total: p3_tot, faltas: c(row[20]) },
+                    p1: { w1: c(row[3]), w2: c(row[4]), w3: c(row[5]), w4: c(row[6]), extra: c(row[6]), total: p1_tot, faltas: c(row[8]) },
+                    p2: { w1: c(row[9]), w2: c(row[10]), w3: c(row[11]), w4: c(row[12]), extra: c(row[12]), total: p2_tot, faltas: c(row[14]) },
+                    p3: { w1: c(row[15]), w2: c(row[16]), w3: c(row[17]), w4: c(row[18]), extra: c(row[18]), total: p3_tot, faltas: c(row[20]) },
                     global: val_final,
                     nivel_riesgo: val_final !== null ? (val_final < 6.0 ? 'Alto' : (val_final < 7.0 ? 'Medio' : 'Bajo')) : 'Sin Evaluacion'
                 });
+            }
+
+            if (parsed.length > 0) {
+                UPLOADED_GROUPS.add(grpCode);
+                STUDENTS = STUDENTS.filter(s => s.grupo !== grpCode).concat(parsed);
             }
 
             let gSt = STUDENTS.filter(s => s.grupo === grpCode);
@@ -853,6 +882,7 @@
                 reprobados_p1: p1s.filter(v => v < 6.0).length,
                 pct_aprobacion_p1: p1s.length ? Math.round((p1s.filter(v => v >= 6.0).length/p1s.length)*1000)/10 : 0
             };
+            return { grupo: grpCode, count: parsed.length };
         }
 
         function setTab(tabId, btn) {
@@ -1182,13 +1212,33 @@
 
                 localStorage.setItem('ceb_docente_pin', pin);
                 SIGNATURES_MAP = {};
+                const cloudStudents = [];
                 (data.students || []).forEach(st => {
                     if (st.curp && st.firmas) {
                         SIGNATURES_MAP[st.curp] = st.firmas;
                     }
+                    if (st.curp) {
+                        const glo = st.global;
+                        cloudStudents.push({
+                            id: `${st.grupo}_${st.numero_lista || 0}_${st.curp}`,
+                            num: st.numero_lista || 0,
+                            grupo: st.grupo,
+                            turno: st.turno,
+                            curp: st.curp,
+                            nombre: st.nombre,
+                            p1: { ...(st.p1 || {}), w1: st.p1?.portafolio, w2: st.p1?.examen, w3: st.p1?.pec, w4: st.p1?.extra },
+                            p2: { ...(st.p2 || {}), w1: st.p2?.portafolio, w2: st.p2?.examen, w3: st.p2?.pec, w4: st.p2?.extra },
+                            p3: { ...(st.p3 || {}), w1: st.p3?.portafolio, w2: st.p3?.examen, w3: st.p3?.pec, w4: st.p3?.extra },
+                            global: glo,
+                            nivel_riesgo: glo !== null && glo !== undefined ? (glo < 6.0 ? 'Alto' : (glo < 7.0 ? 'Medio' : 'Bajo')) : 'Sin Evaluacion'
+                        });
+                    }
                 });
+                if (UPLOADED_GROUPS.size === 0 && cloudStudents.length > 0) {
+                    STUDENTS = cloudStudents;
+                }
 
-                statusLbl.innerText = `✍️ Firmas actualizadas (${new Date().toLocaleTimeString()})`;
+                statusLbl.innerText = `✍️ Sincronizado en vivo (${new Date().toLocaleTimeString()})`;
                 statusLbl.style.color = '#15803d';
                 updateUI();
             } catch (err) {

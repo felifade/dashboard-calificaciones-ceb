@@ -316,12 +316,12 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ceb54-2627-reunion-extra-biblio-tm-20261202@ceb54.edu.mx
-DTSTAMP:20261201T174800Z
-DTSTART:20261202T083000
-DTEND:20261202T093000
-SUMMARY:🚨 Reunión Extraordinaria Docente (Biblioteca · Turno Matutino)
-DESCRIPTION:Convocatoria a reunión extraordinaria en Biblioteca (08:30 am TM). Temas: Revisión de útiles escolares, evento navideño y Código 4 de protocolo de seguridad.
-LOCATION:Biblioteca · Plantel CEB 5/4
+DTSTAMP:20261202T082800Z
+DTSTART:20261202T123000
+DTEND:20261202T133000
+SUMMARY:🚨 Reunión Extraordinaria Docente (Sala de Docentes · Turno Matutino 12:30 h)
+DESCRIPTION:Reunión extraordinaria Turno Matutino aplazada a las 12:30 h en Sala de Docentes (aviso de Dirección hoy 02-Dic). Temas: Revisión de útiles escolares, evento navideño y Código 4 de protocolo de seguridad.
+LOCATION:Sala de Docentes · Plantel CEB 5/4
 CATEGORIES:🏛️ REUNIÓN,SEGURIDAD,TURNO MATUTINO
 STATUS:CONFIRMED
 TRANSP:OPAQUE

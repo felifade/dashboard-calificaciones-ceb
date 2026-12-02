@@ -3032,9 +3032,9 @@
         id: 34,
         date: "01 de Diciembre de 2026",
         sender: "Dirección / Subdirección (CEB 5/4)",
-        title: "🚨 Convocatoria a Reunión Extraordinaria en Biblioteca (Mié 02 Dic · TM 08:30 / TV 16:30)",
-        req: "Reunión extraordinaria el miércoles 02 de diciembre en Biblioteca (08:30 am Turno Matutino / 16:30 h Turno Vespertino). Temas: Revisión de útiles escolares, evento navideño y Código 4 de protocolo de seguridad.",
-        delivery: "Biblioteca del Plantel CEB 5/4 · Personal Docente (Ambos Turnos)",
+        title: "🚨 Convocatoria a Reunión Extraordinaria (Mié 02 Dic · TM 12:30 Sala Docentes / TV 16:30 Biblio)",
+        req: "Reunión extraordinaria el miércoles 02 de diciembre: Turno Matutino aplazada a las 12:30 h en Sala de Docentes (aviso de Dirección 02-Dic) / Turno Vespertino 16:30 h en Biblioteca. Temas: Revisión de útiles escolares, evento navideño y Código 4 de protocolo de seguridad.",
+        delivery: "Sala de Docentes (TM 12:30 h) / Biblioteca (TV 16:30 h) · Personal Docente",
         status: "Convocado (Mié 02 Dic)",
         ref: "Convocatoria Extraordinaria 01-Dic"
       },
@@ -3539,7 +3539,7 @@
         events: [
           { date: "Lun 30 Nov", text: "💬 Inicia Ciclo «Hablemos para entendernos» (SIPINNA Entornos Seguros) · 📊 Encuestas Trayectorias en Transición 1er Semestre (OE + Apoyo Informática)", cat: "normal", shift: "ALL", ref: "Nota S14" },
           { date: "30 Nov–04 Dic", text: "📣 Producción y Difusión PEC: TM campaña en redes (flyers + croquis Profr. Alfonso) · TV edición en laboratorio «Raíces que permanecen» (3–5 min, cortinilla CEB 5/4, audio, reflexión «Lo que permanece» y créditos)", cat: "normal", shift: "101–111", ref: "PEC / PAEC" },
-          { date: "Mié 02 Dic (08:30 / 16:30 h)", text: "🚨 Reunión Extraordinaria Docente en Biblioteca (TM 08:30 am / TV 16:30 h · Útiles, Evento Navideño y Código 4)", cat: "union", shift: "ALL", ref: "Convocatoria 01-Dic" },
+          { date: "Mié 02 Dic (12:30 / 16:30 h)", text: "🚨 Reunión Extraordinaria Docente (TM 12:30 h Sala de Docentes / TV 16:30 h Biblioteca · Útiles, Evento Navideño y Código 4)", cat: "union", shift: "ALL", ref: "Aviso Dirección 02-Dic" },
           { date: "Mié 02 Dic", text: "🚌 Viaje escolar PEC · 3er Semestre Turno Vespertino", cat: "normal", shift: "TV", ref: "Nota S14" },
           { date: "Jue 03 Dic", text: "♿ Día Internacional de las Personas con Discapacidad", cat: "normal", shift: "ALL", ref: "Efeméride / Nota S14" },
           { date: "Vie 04 Dic (13:50–14:40 h)", text: "⚽ Gran Final del Torneo de Fútbol Interno · Turno Vespertino (Canchas/Gradas · Acompañamiento docente)", cat: "normal", shift: "TV", ref: "Deportes / Comunidad" },
@@ -3724,7 +3724,7 @@
   ],
   "2026-12-01": [{ label: "🛡️ SIPINNA: M103-M104 (07:00–08:30 h)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» y Psicoterapia Padres/Estudiantes en Sala Audiovisual: TM M103-M104 (07:00–08:30 h)." }],
   "2026-12-02": [
-    { label: "🚨 Reunión Extraordinaria (08:30 / 16:30)", cat: "union", desc: "Reunión extraordinaria en Biblioteca (08:30 am TM / 16:30 h TV). Temas: Revisión de útiles escolares, evento navideño y Código 4 de protocolo de seguridad." },
+    { label: "🚨 Reunión Extraordinaria (TM 12:30 Sala Docentes / TV 16:30)", cat: "union", desc: "Reunión extraordinaria hoy 02 de diciembre: Turno Matutino aplazada a las 12:30 h en Sala de Docentes (aviso de Dirección) / Turno Vespertino 16:30 h en Biblioteca. Temas: Revisión de útiles escolares, evento navideño y Código 4 de protocolo de seguridad." },
     { label: "🚌 Viaje PEC 3er Semestre (TV)", cat: "normal", desc: "Viaje escolar PEC de estudiantes de 3er semestre del Turno Vespertino (Nota Informativa S14)." },
     { label: "🛡️ SIPINNA: V107-V109 (17:00–18:30 h)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» y Psicoterapia Padres/Estudiantes en Sala Audiovisual: TV V107-V109 (17:00–18:30 h)." }
   ],
@@ -4042,7 +4042,7 @@ const WEEK_VIEWS = {
         { title: "🎬 Edición y Campaña PEC en Laboratorio", sub: "Seguimiento a flyers/publicación TM y montaje audiovisual + créditos TV.", cat: "normal", priority: "normal", shift: "101–111", tag: "PEC / PAEC" }
       ] },
       { name: "Miércoles", date: "02 Dic", isToday: false, isHoliday: false, events: [
-        { title: "🚨 Reunión Extraordinaria en Biblioteca (08:30 / 16:30 h)", sub: "TM 08:30 am / TV 16:30 h. Temas: Revisión de útiles escolares, evento navideño y Código 4 de protocolo de seguridad.", cat: "union", priority: "high", shift: "Ambos Turnos (Biblioteca)", tag: "Extraordinaria" },
+        { title: "🚨 Reunión Extraordinaria (TM 12:30 Sala Docentes / TV 16:30 Biblio)", sub: "TM aplazada a 12:30 h en Sala de Docentes (aviso Dirección hoy) / TV 16:30 h en Biblioteca. Temas: Útiles, evento navideño y Código 4.", cat: "union", priority: "high", shift: "TM Sala Docentes / TV Biblio", tag: "Extraordinaria" },
         { title: "🚌 Viaje Escolar PEC · 3er Semestre (TV)", sub: "Salida escolar PEC correspondiente al 3er semestre del Turno Vespertino.", cat: "normal", priority: "high", shift: "🌙 3er Semestre TV", tag: "Viaje PEC" },
         { title: "🛡️ SIPINNA: V107-V109 (17:00–18:30 h)", sub: "Proyecto Entornos Escolares Seguros + Psicoterapia Padres y Estudiantes (Sala Audiovisual).", cat: "parents", priority: "high", shift: "🌙 V107-V109", tag: "SIPINNA" },
         { title: "Revisión de Portafolios y Avance PEC", sub: "Concentración de evidencias de aprendizaje", cat: "normal", priority: "normal", shift: "Ambos turnos" }

@@ -2744,7 +2744,7 @@
       </div>
     </section>
 
-    <!-- TAB PANE 5: AUDITORÍA DE CORREOS Y OFICIOS (33) -->
+    <!-- TAB PANE 5: AUDITORÍA DE CORREOS Y OFICIOS (35) -->
 <section class="tab-pane" id="pane-audit">
       <div class="audit-container" id="auditEmailsContainer">
         <!-- Inyectado por JS -->
@@ -3018,6 +3018,16 @@
   <script>
     // Inyección de Datos Extraídos
     const AUDIT_EMAILS = [
+      {
+        id: 35,
+        date: "02 de Diciembre de 2026 (08:00 hrs)",
+        sender: "Dirección del Plantel (Maribel Alba Monroy) / CAED",
+        title: "🔭 Noche de Estrellas — Día Internacional de la Discapacidad (Vie 11 Dic · 17:00 a 23:00 h)",
+        req: "Cronograma oficial CEB 5/4, CAED y Club Sembradores de Estrellas: 17:00 Registro; 17:10 Inauguración (Mtra. Maribel); 17:20 Charla inclusión (Lic. Marco A. López Arrieta); 17:40 LSM (Naomi Sánchez); 17:50 Video Astros/Discapacidad (Aranza Pérez); 18:00-18:45 Charlas astronomía (Viento solar, Cómo nacen las estrellas, Espectroscopía); 18:45 Cultura Maya (Prof. José Alfredo Agúdo); 19:00 Danza Maya (Prof. Martín Espinoza); 19:15 Fútbol inclusivo (Prof. Eduardo Yair Naranjos); 19:00-23:00 Maquetas, sensorama, mesa convivencia (CAED) y Observación nocturna; 21:00-22:00 Presentación sorpresa.",
+        delivery: "Plantel CEB 5/4 · Viernes 11 de Diciembre (17:00 a 23:00 h)",
+        status: "Programado (Vie 11 Dic)",
+        ref: "Cartel Oficial Dirección / CAED"
+      },
       {
         id: 34,
         date: "01 de Diciembre de 2026",
@@ -3543,6 +3553,7 @@
           { date: "Mié 09 Dic (08:00–11:40 h)", text: "🌟 DÍA DE ENTREGA FINAL PEC: TM Tianguis Artesanal «Manos que tejen PAZ» (08:00 arreglo, 09:00 inaug., 09:00–11:40 venta [Comisión Felipe], 11:40 limpieza) · TV Entrega digital cortometraje «Raíces que permanecen»", cat: "normal", shift: "ALL", ref: "PEC / PAEC" },
           { date: "Mié 09–Vie 11 Dic", text: "📝 EVALUACIÓN DE 3ER PARCIAL (9, 10, 11, 14 y 15 de Diciembre)", cat: "exam", shift: "ALL", ref: "Oficio DE/279" },
           { date: "Vie 11 Dic (Límite)", text: "⚠️ Límite Registro de Calificaciones PEC (Turno Vespertino): evaluar y capturar en plataforma PEC (Rúbrica 8 criterios × 0.25 = 2.0 pts)", cat: "pace", shift: "TV", ref: "Plataforma PEC" },
+          { date: "Vie 11 Dic (17:00–23:00 h)", text: "🔭 Noche de Estrellas — Día Int. de la Discapacidad (CAED / CEB 5/4 / Sembradores de Estrellas): Charlas, LSM, Cultura Maya, Danza, Fútbol inclusivo, Sensorama y Observación nocturna", cat: "normal", shift: "ALL", ref: "CAED / Dirección" },
           { date: "Jue 10–Mié 16 Dic", text: "✍️ Entrega/retroalimentación P3, promedio de parciales y firma de aceptación (sesión siguiente)", cat: "pace", shift: "ALL", ref: "Oficio DE/279" }
         ]
       },
@@ -3738,6 +3749,7 @@
     { label: "✍️ Inicia Retro y Firma P3", cat: "pace", desc: "Oficio DE/279: Entrega, retroalimentación de calificación P3, promedio de parciales y aceptación firmada por estudiantes en su siguiente sesión (10 al 16 dic)." }
   ],
   "2026-12-11": [
+    { label: "🔭 Noche de Estrellas (17:00–23:00 h)", cat: "normal", desc: "Noche de Estrellas (Día Int. de la Discapacidad) — CAED, CEB 5/4 y Club Sembradores de Estrellas: 17:00 Registro, 17:10 Inauguración (Mtra. Maribel), Charlas inclusión y astronomía, LSM, Cultura Maya (18:45), Danza Maya (19:00), Fútbol inclusivo (19:15), Sensorama y Observación nocturna (19:00–23:00), Sorpresa (21:00)." },
     { label: "🛡️ SIPINNA: M503-M504 (07:00–08:30 h)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» en Sala Audiovisual: TM M503-M504 (07:00–08:30 h)." },
     { label: "⚠️ Límite Registro PEC (TV)", cat: "pace", desc: "Hasta hoy 11 Dic: Evaluar y capturar calificaciones del 3er Parcial en plataforma PEC Turno Vespertino (Rúbrica oficial 8 criterios × 0.25 = 2.0 pts)." },
     { label: "📝 Examen P3 (Día 3)", cat: "exam", desc: "Tercera jornada de evaluación del 3er parcial y retroalimentación/firma de sesiones previas." }
@@ -4072,6 +4084,7 @@ const WEEK_VIEWS = {
         { title: "✍️ Inicia Entrega, Retroalimentación y Firma P3", sub: "Calificación P3, promedio de parciales y firma de aceptación en sesión siguiente (10 al 16 Dic)", cat: "pace", priority: "normal", shift: "Ambos turnos", tag: "Firma P3" }
       ] },
       { name: "Viernes", date: "11 Dic", isToday: false, isHoliday: false, events: [
+        { title: "🔭 Noche de Estrellas (17:00–23:00 h)", sub: "Día Int. de la Discapacidad (CAED / Sembradores de Estrellas): Inaug. 17:10, Charlas, LSM, Cultura Maya, Danza 19:00, Fútbol inclusivo 19:15, Sensorama y Observación nocturna.", cat: "normal", priority: "high", shift: "17:00 a 23:00 h", tag: "CAED / Astronomía" },
         { title: "🛡️ SIPINNA: M503-M504 (07:00–08:30 h)", sub: "Proyecto Entornos Escolares Seguros + Psicoterapia Padres y Estudiantes (Sala Audiovisual).", cat: "parents", priority: "high", shift: "☀️ M503-M504", tag: "SIPINNA" },
         { title: "⚠️ Límite Registro Calificaciones PEC (TV)", sub: "Evaluar y capturar 3er Parcial en plataforma PEC (Rúbrica oficial 8 criterios × 0.25 = 2.0 pts).", cat: "pace", priority: "high", shift: "🌙 Turno Vespertino", tag: "Plataforma PEC" },
         { title: "📝 Tercera Evaluación Parcial (P3 · Día 3)", sub: "Tercera jornada de evaluación + retroalimentación y firma de grupos evaluados", cat: "exam", priority: "high", shift: "Ambos turnos", tag: "Exámenes P3" }
@@ -4423,6 +4436,20 @@ const CULTURAL_EVENTS = [
     ],
     status: "Inicia Lunes 30 Nov",
     tag: "Plantel Piloto"
+  },
+  {
+    id: "cult-20",
+    title: "🔭 Noche de Estrellas — Día Internacional de la Discapacidad (CAED / Sembradores de Estrellas)",
+    date: "Viernes 11 de Diciembre de 2026 (17:00 a 23:00 hrs)",
+    category: "Inclusión, CAED y Divulgación Científica",
+    venue: "Plantel CEB 5/4 (Explanada y Áreas Inclusivas)",
+    participants: "CEB 5/4, CAED, Club Astronómico Sembradores de Estrellas y Comunidad Escolar",
+    desc: "17:00 Registro · 17:10 Inauguración (Mtra. Maribel Alba) · 17:20 Charla inclusión (Lic. Marco A. López) · 17:40 LSM (Naomi Sánchez) · 17:50 Video Astros/Discapacidad (Aranza Pérez) · 18:00-18:45 Charlas Astronomía · 18:45 Cultura Maya (Prof. José Alfredo Agúdo) · 19:00 Danza Maya (Prof. Martín Espinoza) · 19:15 Fútbol inclusivo (Prof. Eduardo Yair Naranjos) · 19:00-23:00 Maquetas, sensorama, convivencia CAED y Observación nocturna · 21:00-22:00 Sorpresa.",
+    files: [
+      { name: "Cronograma Oficial Noche de Estrellas", type: "doc" }
+    ],
+    status: "Programado Oficial",
+    tag: "Noche de Estrellas"
   }
 ];
 
@@ -4671,7 +4698,8 @@ const CULTURAL_EVENTS = [
         'cult-16': '2026-11-24',
         'cult-17': '2026-11-25',
         'cult-18': '2026-12-09',
-        'cult-19': '2026-11-30'
+        'cult-19': '2026-11-30',
+        'cult-20': '2026-12-11'
       };
 
       CULTURAL_EVENTS.forEach(ce => {

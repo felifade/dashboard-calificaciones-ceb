@@ -1878,4 +1878,16 @@ CATEGORIES:♿ INCLUSIÓN,EFEMÉRIDE
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-noche-estrellas-caed-20261211@ceb54.dgb.edu.mx
+DTSTAMP:20261202T081600Z
+DTSTART:20261211T230000Z
+DTEND:20261212T050000Z
+SUMMARY:🔭 CEB 5/4: Noche de Estrellas — Día Internacional de la Discapacidad (17:00–23:00 h)
+DESCRIPTION:Organizan CEB 5/4, CAED y Club Sembradores de Estrellas:\n- 17:00 Registro\n- 17:10 Inauguración (Mtra. Maribel Alba)\n- 17:20 Charla inclusión (Lic. Marco A. López)\n- 17:40 LSM (Naomi Sánchez) · 17:50 Video Astros/Discapacidad (Aranza Pérez)\n- 18:00–18:45 Charlas Club Sembradores de Estrellas\n- 18:45 Cultura Maya (Prof. José Alfredo Agúdo) · 19:00 Danza Maya (Prof. Martín Espinoza)\n- 19:15 Fútbol inclusivo (Prof. Eduardo Yair Naranjos)\n- 19:00–23:00 Maquetas, sensorama, convivencia CAED y Observación nocturna · 21:00 Presentación sorpresa.
+LOCATION:Plantel CEB 5/4
+CATEGORIES:🔭 ASTRONOMÍA,♿ INCLUSIÓN CAED,EVENTO CULTURAL
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
 END:VCALENDAR

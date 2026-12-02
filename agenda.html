@@ -2744,7 +2744,7 @@
       </div>
     </section>
 
-    <!-- TAB PANE 5: AUDITORÍA DE CORREOS Y OFICIOS (35) -->
+    <!-- TAB PANE 5: AUDITORÍA DE CORREOS Y OFICIOS (36) -->
 <section class="tab-pane" id="pane-audit">
       <div class="audit-container" id="auditEmailsContainer">
         <!-- Inyectado por JS -->
@@ -3018,6 +3018,16 @@
   <script>
     // Inyección de Datos Extraídos
     const AUDIT_EMAILS = [
+      {
+        id: 36,
+        date: "02 de Diciembre de 2026",
+        sender: "Subdirección Académica (CEB 5/4)",
+        title: "🚨 Indicaciones: Simulacro – Código 4 (Jue 03 Dic · TM 10:00 h / TV 15:00 h)",
+        req: "Simulacro preventivo Código 4 el jueves 3 de diciembre (TM 10:00 h / TV 15:00 h). Docente frente a grupo: mantener calma, recibir aviso del jefe de grupo, informar a Dirección/OE, representar solicitud de atención y comunicación familiar, no dejar sola a la persona. Cotutor: registrar acciones, dar seguimiento y reportar a Subdirección. Sin acciones físicas ni llamadas reales; confidencialidad y respeto.",
+        delivery: "Aulas del Plantel CEB 5/4 · Mañana Jueves 03 de Diciembre",
+        status: "Programado (Jue 03 Dic)",
+        ref: "Indicaciones Subdirección Código 4"
+      },
       {
         id: 35,
         date: "02 de Diciembre de 2026 (08:00 hrs)",
@@ -3541,6 +3551,7 @@
           { date: "30 Nov–04 Dic", text: "📣 Producción y Difusión PEC: TM campaña en redes (flyers + croquis Profr. Alfonso) · TV edición en laboratorio «Raíces que permanecen» (3–5 min, cortinilla CEB 5/4, audio, reflexión «Lo que permanece» y créditos)", cat: "normal", shift: "101–111", ref: "PEC / PAEC" },
           { date: "Mié 02 Dic (12:30 / 16:30 h)", text: "🚨 Reunión Extraordinaria Docente (TM 12:30 h Sala de Docentes / TV 16:30 h Biblioteca · Útiles, Evento Navideño y Código 4)", cat: "union", shift: "ALL", ref: "Aviso Dirección 02-Dic" },
           { date: "Mié 02 Dic", text: "🚌 Viaje escolar PEC · 3er Semestre Turno Vespertino", cat: "normal", shift: "TV", ref: "Nota S14" },
+          { date: "Jue 03 Dic (10:00 / 15:00 h)", text: "🚨 Simulacro Código 4 (TM 10:00 h / TV 15:00 h · Protocolo preventivo en aula)", cat: "normal", shift: "ALL", ref: "Subdirección" },
           { date: "Jue 03 Dic", text: "♿ Día Internacional de las Personas con Discapacidad", cat: "normal", shift: "ALL", ref: "Efeméride / Nota S14" },
           { date: "Vie 04 Dic (13:50–14:40 h)", text: "⚽ Gran Final del Torneo de Fútbol Interno · Turno Vespertino (Canchas/Gradas · Acompañamiento docente)", cat: "normal", shift: "TV", ref: "Deportes / Comunidad" },
           { date: "Vie 04 Dic", text: "💚 Cierre de carpeta de evidencias de «El ABC de las Emociones»", cat: "normal", shift: "ALL", ref: "Acción Tutorial" }
@@ -3729,6 +3740,7 @@
     { label: "🛡️ SIPINNA: V107-V109 (17:00–18:30 h)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» y Psicoterapia Padres/Estudiantes en Sala Audiovisual: TV V107-V109 (17:00–18:30 h)." }
   ],
   "2026-12-03": [
+    { label: "🚨 Simulacro Código 4 (10:00 / 15:00)", cat: "normal", desc: "Simulacro preventivo Código 4 en ambos turnos (TM 10:00 h / TV 15:00 h): docente frente a grupo conduce, recibe aviso del jefe de grupo, notifica a Dirección/OE y evita dejar sola a la persona. Cotutor registra y da seguimiento. Sin acciones físicas ni llamadas reales." },
     { label: "♿ Día Int. Personas con Discapacidad", cat: "normal", desc: "Conmemoración del Día Internacional de las Personas con Discapacidad." },
     { label: "🛡️ SIPINNA: M105-M106 (07:00) / V108-V507 (17:00)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» en Sala Audiovisual: TM M105-M106 (07:00–08:30 h) · TV V108-V507 (17:00–18:30 h)." }
   ],
@@ -4048,6 +4060,7 @@ const WEEK_VIEWS = {
         { title: "Revisión de Portafolios y Avance PEC", sub: "Concentración de evidencias de aprendizaje", cat: "normal", priority: "normal", shift: "Ambos turnos" }
       ] },
       { name: "Jueves", date: "03 Dic", isToday: false, isHoliday: false, events: [
+        { title: "🚨 Simulacro – Código 4 (10:00 / 15:00 h)", sub: "TM 10:00 h / TV 15:00 h. Docente frente a grupo conduce, notifica a Dirección/OE y acompaña; cotutor registra y da seguimiento. Ejercicio preventivo.", cat: "normal", priority: "high", shift: "TM 10:00 / TV 15:00", tag: "Código 4" },
         { title: "♿ Día Int. de las Personas con Discapacidad", sub: "Conmemoración institucional enfocada en inclusión y accesibilidad.", cat: "normal", priority: "normal", shift: "Comunidad Escolar", tag: "Efeméride" },
         { title: "🛡️ SIPINNA: M105-M106 (07:00) y V108-V507 (17:00)", sub: "Proyecto Entornos Escolares Seguros + Psicoterapia Padres y Estudiantes (Sala Audiovisual).", cat: "parents", priority: "high", shift: "M105-106 / V108-507", tag: "SIPINNA" },
         { title: "Consolidación de Exámenes P3 y Cierre Edición", sub: "Elaboración de instrumentos y últimos ajustes al cortometraje TV", cat: "normal", priority: "normal", shift: "Docentes" }
@@ -4450,6 +4463,20 @@ const CULTURAL_EVENTS = [
     ],
     status: "Programado Oficial",
     tag: "Noche de Estrellas"
+  },
+  {
+    id: "cult-21",
+    title: "🚨 Simulacro Preventivo – Código 4 (Ambos Turnos)",
+    date: "Jueves 03 de Diciembre de 2026 (TM 10:00 h · TV 15:00 h)",
+    category: "Protección Civil y Convivencia Escolar",
+    venue: "Aulas del Plantel CEB 5/4",
+    participants: "Docentes frente a grupo, Jefes de grupo, Estudiantes, Cotutores y Orientación",
+    desc: "Ejercicio exclusivamente preventivo de actuación ante Código 4: mantener calma, aviso del jefe de grupo al docente, notificación inmediata a Dirección/OE, acompañamiento y registro del cotutor. Sin acciones físicas ni llamadas reales.",
+    files: [
+      { name: "Indicaciones Oficiales Código 4", type: "doc" }
+    ],
+    status: "Programado (Jue 03 Dic)",
+    tag: "Código 4"
   }
 ];
 
@@ -4699,7 +4726,8 @@ const CULTURAL_EVENTS = [
         'cult-17': '2026-11-25',
         'cult-18': '2026-12-09',
         'cult-19': '2026-11-30',
-        'cult-20': '2026-12-11'
+        'cult-20': '2026-12-11',
+        'cult-21': '2026-12-03'
       };
 
       CULTURAL_EVENTS.forEach(ce => {

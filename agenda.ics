@@ -1890,4 +1890,16 @@ CATEGORIES:🔭 ASTRONOMÍA,♿ INCLUSIÓN CAED,EVENTO CULTURAL
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-simulacro-codigo4-20261203@ceb54.dgb.edu.mx
+DTSTAMP:20261202T121200Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:🚨 CEB 5/4: Simulacro – Código 4 (TM 10:00 h / TV 15:00 h)
+DESCRIPTION:Indicaciones Subdirección Académica (Ejercicio Preventivo):\n- TM: 10:00 h / TV: 15:00 h.\n- Docente frente a grupo: mantener calma, recibir aviso del jefe de grupo, informar a Dirección/OE, representar solicitud de atención y comunicación familiar, no dejar sola a la persona.\n- Cotutor: registrar acciones, dar seguimiento e informar a Subdirección.\n- Sin acciones físicas de autolesión ni llamadas reales; confidencialidad y respeto.
+LOCATION:Aulas del Plantel · CEB 5/4
+CATEGORIES:🚨 PROTECCIÓN CIVIL,CÓDIGO 4,SUBDIRECCIÓN ACADÉMICA
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
 END:VCALENDAR

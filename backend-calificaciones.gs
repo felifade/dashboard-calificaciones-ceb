@@ -6,16 +6,12 @@
 //  Hoja de Cálculo:            1lTSmDHXr3T-nK1iC0s6d6F_Sc8chRGLYZgXlIBTwpBs
 //  Carpeta de Firmas (PNG):    1caIpa3RAQFOTkwqSWYF8lLL1f0sk67dq
 //
-//  INSTRUCCIONES DE DESPLIEGUE (solo 1 vez):
+//  INSTRUCCIONES DE ACTUALIZACIÓN (manteniendo la misma URL /exec):
 //  1. Abre la hoja Base_Calificaciones_y_Firmas_CEB54 en Google Sheets.
-//  2. Ve a Extensiones → Apps Script.
-//  3. Borra el código que aparece y pega TODO este archivo.
-//  4. Guarda (Ctrl+S / Cmd+S).
-//  5. Clic en "Implementar" → "Nueva implementación".
-//     - Tipo: Aplicación web
-//     - Ejecutar como: Yo (tu cuenta)
-//     - Quién tiene acceso: Cualquier usuario
-//  6. Autoriza los permisos y copia la URL (/exec) que te genera.
+//  2. Ve a Extensiones → Apps Script y reemplaza TODO con este archivo.
+//  3. Guarda (Cmd+S).
+//  4. Clic en "Implementar" → "Administrar implementaciones" → lápiz (Editar)
+//     → Versión: "Nueva versión" → "Implementar".
 // ═══════════════════════════════════════════════════════════════════
 
 const SHEET_ID          = "1lTSmDHXr3T-nK1iC0s6d6F_Sc8chRGLYZgXlIBTwpBs";
@@ -30,7 +26,7 @@ function doGet(e) {
     const action = p.action || "ping";
 
     if (action === "ping") {
-      return _json({ status: "ok", message: "Backend CEB 5/4 activo" });
+      return _json({ status: "ok", message: "Backend CEB 5/4 activo (v2 Opción 1/2)" });
     }
     if (action === "getStudent") {
       return _json(getStudent_(p.curp));
@@ -40,6 +36,12 @@ function doGet(e) {
         return _json({ status: "error", message: "PIN docente incorrecto" });
       }
       return _json(getDashboard_());
+    }
+    if (action === "getSignatureImages") {
+      if (String(p.pin || "") !== DOCENTE_PIN) {
+        return _json({ status: "error", message: "PIN docente incorrecto" });
+      }
+      return _json(getSignatureImages_(p.grupo || "TODOS", p.parcial || "Global"));
     }
 
     return _json({ status: "error", message: "Acción no reconocida: " + action });
@@ -89,7 +91,7 @@ function getStudent_(curpRaw) {
     return { status: "not_found", message: "CURP no encontrada en la base en vivo" };
   }
 
-  // Buscar firmas del alumno
+  // Buscar firmas del alumno (toma el último registro por parcial)
   const shFirmas = ss.getSheetByName(TAB_FIRMAS);
   const firmasRows = shFirmas.getDataRange().getValues();
   const firmas = {};
@@ -101,7 +103,8 @@ function getStudent_(curpRaw) {
         fecha: String(fr[0] || ""),
         calificacion: fr[5],
         url: String(fr[6] || ""),
-        estado: String(fr[7] || "Confirmado")
+        estado: String(fr[7] || "Confirmado"),
+        opcion: String(fr[8] || "")
       };
     }
   }
@@ -122,8 +125,15 @@ function getDashboard_() {
   for (let i = 1; i < firmasRows.length; i++) {
     const fr = firmasRows[i];
     const c = String(fr[1] || "").trim().toUpperCase();
+    if (!c) continue;
     if (!firmasMap[c]) firmasMap[c] = {};
-    firmasMap[c][String(fr[4] || "").trim()] = String(fr[0] || "");
+    firmasMap[c][String(fr[4] || "").trim()] = {
+      fecha: String(fr[0] || ""),
+      calificacion: fr[5],
+      url: String(fr[6] || ""),
+      estado: String(fr[7] || "Confirmado"),
+      opcion: String(fr[8] || "")
+    };
   }
 
   const students = [];
@@ -138,13 +148,85 @@ function getDashboard_() {
   return { status: "ok", total: students.length, students: students };
 }
 
+// ── Exportar firmas PNG en Base64 para Lista Oficial Imprimible ─────
+function getSignatureImages_(grupoRaw, parcialRaw) {
+  const grupoTarget = String(grupoRaw || "TODOS").trim();
+  const parcialTarget = String(parcialRaw || "Global").trim();
+
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const shFirmas = ss.getSheetByName(TAB_FIRMAS);
+  const rows = shFirmas.getDataRange().getValues();
+
+  // Quedarse con el último registro por CURP que coincida con grupo y parcial
+  const latestByCurp = {};
+  for (let i = 1; i < rows.length; i++) {
+    const fr = rows[i];
+    const curp = String(fr[1] || "").trim().toUpperCase();
+    const grp = String(fr[3] || "").trim();
+    const prc = String(fr[4] || "").trim();
+    if (!curp) continue;
+    if (grupoTarget !== "TODOS" && grp !== grupoTarget) continue;
+    if (prc !== parcialTarget) continue;
+
+    latestByCurp[curp] = {
+      fecha: String(fr[0] || ""),
+      grupo: grp,
+      parcial: prc,
+      calificacion: fr[5],
+      url: String(fr[6] || ""),
+      opcion: String(fr[8] || "")
+    };
+  }
+
+  const images = {};
+  Object.keys(latestByCurp).forEach(curp => {
+    const rec = latestByCurp[curp];
+    const fileId = _extractDriveFileId(rec.url);
+    let dataUrl = "";
+    if (fileId) {
+      try {
+        const blob = DriveApp.getFileById(fileId).getBlob();
+        const mime = blob.getContentType() || "image/png";
+        dataUrl = "data:" + mime + ";base64," + Utilities.base64Encode(blob.getBytes());
+      } catch (e) {
+        dataUrl = "";
+      }
+    }
+    images[curp] = {
+      fecha: rec.fecha,
+      opcion: rec.opcion,
+      calificacion: rec.calificacion,
+      url: rec.url,
+      dataUrl: dataUrl
+    };
+  });
+
+  return {
+    status: "ok",
+    grupo: grupoTarget,
+    parcial: parcialTarget,
+    count: Object.keys(images).length,
+    images: images
+  };
+}
+
+function _extractDriveFileId(url) {
+  const s = String(url || "");
+  const m1 = s.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (m1) return m1[1];
+  const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (m2) return m2[1];
+  return "";
+}
+
 // ── Guardar firma digital en Drive + Firmas_Enterado ────────────────
 function saveSignature_(data) {
   const curp = String(data.curp || "").trim().toUpperCase();
   const nombre = String(data.nombre || "").trim();
   const grupo = String(data.grupo || "").trim();
-  const parcial = String(data.parcial || "P2").trim();
+  const parcial = String(data.parcial || "P3").trim();
   const calif = data.calificacion !== undefined && data.calificacion !== null ? data.calificacion : "";
+  const opcion = String(data.opcion || "").trim();
   const firmaBase64 = String(data.firmaBase64 || "");
 
   if (!curp || !firmaBase64.startsWith("data:image/png;base64,")) {
@@ -156,16 +238,30 @@ function saveSignature_(data) {
   const stamp = Utilities.formatDate(now, "America/Mexico_City", "yyyyMMdd_HHmmss");
 
   const b64 = firmaBase64.replace(/^data:image\/png;base64,/, "");
-  const blob = Utilities.newBlob(Utilities.base64Decode(b64), "image/png", `${grupo}_${curp}_${parcial}_${stamp}.png`);
+  const suffixOp = opcion ? "_" + opcion.replace(/[^A-Za-z0-9]+/g, "_").slice(0, 18) : "";
+  const blob = Utilities.newBlob(
+    Utilities.base64Decode(b64),
+    "image/png",
+    `${grupo}_${curp}_${parcial}${suffixOp}_${stamp}.png`
+  );
   const folder = DriveApp.getFolderById(FIRMAS_FOLDER_ID);
   const file = folder.createFile(blob);
   const fileUrl = file.getUrl();
 
   const ss = SpreadsheetApp.openById(SHEET_ID);
   const shFirmas = ss.getSheetByName(TAB_FIRMAS);
-  shFirmas.appendRow([fechaStr, curp, nombre, grupo, parcial, calif, fileUrl, "Confirmado"]);
 
-  return { status: "ok", fecha: fechaStr, firmaUrl: fileUrl, parcial: parcial };
+  // Asegurar encabezado de 9a columna "Opcion" sin romper registros previos
+  if (shFirmas.getLastRow() >= 1) {
+    const hdr9 = String(shFirmas.getRange(1, 9).getValue() || "").trim();
+    if (!hdr9) {
+      shFirmas.getRange(1, 9).setValue("Opcion");
+    }
+  }
+
+  shFirmas.appendRow([fechaStr, curp, nombre, grupo, parcial, calif, fileUrl, "Confirmado", opcion]);
+
+  return { status: "ok", fecha: fechaStr, firmaUrl: fileUrl, parcial: parcial, opcion: opcion };
 }
 
 // ── Publicar / actualizar calificaciones desde index.html ───────────

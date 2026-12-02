@@ -545,6 +545,101 @@
             line-height: 1.5;
             display: none;
         }
+
+        .firma-bloqueada {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            padding: 13px 14px;
+            color: #92400e;
+            font-size: 0.82rem;
+            line-height: 1.5;
+            display: none;
+        }
+
+        .firma-oficial-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .firma-oficial-head {
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+
+        .firma-oficial-head .fo-school {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .firma-oficial-head .fo-ciclo {
+            font-size: 0.74rem;
+            color: #64748b;
+        }
+
+        .firma-oficial-head .fo-mat {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-top: 2px;
+        }
+
+        .firma-oficial-txt {
+            font-size: 0.76rem;
+            color: #334155;
+            line-height: 1.45;
+            text-align: justify;
+            margin-bottom: 10px;
+        }
+
+        .firma-opcion-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .firma-opcion-label:has(input:checked) {
+            border-color: #15803d;
+            background: #f0fdf4;
+            box-shadow: 0 2px 8px rgba(21, 128, 61, 0.12);
+        }
+
+        .firma-opcion-label input[type="radio"] {
+            margin-top: 3px;
+            accent-color: #15803d;
+            transform: scale(1.15);
+            flex-shrink: 0;
+        }
+
+        .firma-opcion-body {
+            font-size: 0.76rem;
+            color: #1e293b;
+            line-height: 1.42;
+            text-align: justify;
+        }
+
+        .firma-oficial-foot {
+            font-size: 0.74rem;
+            color: #475569;
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 8px;
+            margin-top: 8px;
+            line-height: 1.45;
+        }
     </style>
 </head>
 <body>
@@ -727,11 +822,41 @@
                 </select>
             </div>
             <div id="firmaResumen" class="firma-resumen">Estoy enterado(a) de mi calificación.</div>
-            <p class="firma-desc">
-                Dibuja tu firma en el recuadro blanco con tu dedo y presiona <strong>Confirmar</strong> para registrar que recibiste y estás enterado de tu calificación.
-            </p>
             <div id="firmaConfirmadaBox" class="firma-confirmada"></div>
+            <div id="firmaBloqueadaBox" class="firma-bloqueada"></div>
+
+            <!-- Encabezado oficial para Calificación Final (Promedio de los 3 parciales) -->
+            <div id="firmaEncabezadoOficial" class="firma-oficial-box">
+                <div class="firma-oficial-head">
+                    <div class="fo-school">CEB 5/4 “Profr. Rafael Ramírez”</div>
+                    <div class="fo-ciclo">Semestre “A”, Ciclo Escolar 2026-2027</div>
+                    <div class="fo-mat">Cultura Digital I</div>
+                </div>
+                <p class="firma-oficial-txt">
+                    Acepto haber sido informado oportunamente de mi promedio de calificación de los tres parciales de esta asignatura, así como las opciones disponibles conforme al reglamento académico vigente y acepto como mi calificación definitiva en la asignatura este promedio.
+                </p>
+                <label class="firma-opcion-label">
+                    <input type="radio" name="firmaOpcionGlobal" value="Opción 1: Acepto">
+                    <div class="firma-opcion-body">
+                        <strong>Opción 1. Aceptación del promedio de los tres parciales.</strong> Estoy de acuerdo con el promedio obtenido en los tres parciales y acepto que este sea registrado como mi calificación final de la asignatura, por lo que decido no presentar evaluación final.
+                    </div>
+                </label>
+                <label class="firma-opcion-label">
+                    <input type="radio" name="firmaOpcionGlobal" value="Opción 2: Presento evaluación final">
+                    <div class="firma-opcion-body">
+                        <strong>Opción 2. Presentación de evaluación final.</strong> No estoy de acuerdo con el promedio obtenido en los tres parciales y decido presentar la evaluación final, aceptando que mi calificación definitiva se determine conforme a los criterios y disposiciones establecidos en la normativa académica vigente.
+                    </div>
+                </label>
+                <div class="firma-oficial-foot">
+                    Reconozco que esta decisión es voluntaria, informada y definitiva una vez firmada y entregada al docente.<br>
+                    <strong>Docente:</strong> Dr. Felipe López Salazar &nbsp;·&nbsp; <strong>Grupo:</strong> <span id="firmaOficialGrupo">--</span>
+                </div>
+            </div>
+
             <div id="firmaPadArea">
+                <p class="firma-desc" id="firmaInstruccion">
+                    Dibuja tu firma en el recuadro blanco con tu dedo y presiona <strong>Confirmar</strong> para registrar que recibiste y estás enterado de tu calificación.
+                </p>
                 <div class="firma-canvas-wrap">
                     <canvas id="signatureCanvas"></canvas>
                     <div id="firmaPlaceholder" class="firma-placeholder">Firma aquí con tu dedo ✍️</div>
@@ -924,24 +1049,24 @@
         document.getElementById('p3Pec').innerText = fmtVal(stu.p3?.pec);
         document.getElementById('p3Extra').innerText = fmtExtra(stu.p3?.extra ?? stu.p3?.w4);
 
-        // Global (Examen Global solo si aplica por promedio 5 o 6)
+        // Global (solo se muestra cuando ya acreditó >= 7.0 con los 3 parciales o tiene examen global capturado)
         document.getElementById('gloTotal').innerText = fmtVal(stu.global);
         const gloEst = document.getElementById('gloEstatus');
         if (gloEst) {
+            const pts = [stu.p1?.total, stu.p2?.total, stu.p3?.total].filter(v => v !== null && v !== undefined && v !== '');
             if (stu.global !== null && stu.global !== undefined && stu.global !== '') {
-                gloEst.innerText = 'Calificación de Examen Global';
+                gloEst.innerText = '✅ Acreditado — Disponible para firmar Calificación Final';
                 gloEst.style.color = '#15803d';
+            } else if (pts.length < 3) {
+                gloEst.innerText = '⏳ Pendiente (requiere los 3 parciales evaluados)';
+                gloEst.style.color = '#64748b';
             } else {
-                const pts = [stu.p1?.total, stu.p2?.total, stu.p3?.total].filter(v => v !== null && v !== undefined && v !== '');
-                const avg = pts.length ? pts.reduce((a,b) => a + Number(b), 0) / pts.length : null;
-                if (avg !== null && avg < 7.0) {
-                    gloEst.innerText = '⚠️ Candidato a Examen Global (prom. 5–6)';
+                const avg = pts.reduce((a,b) => a + Number(b), 0) / pts.length;
+                if (avg < 6.5) {
+                    gloEst.innerText = '⚠️ Presenta Evaluación Final (promedio < 7.0)';
                     gloEst.style.color = '#b45309';
-                } else if (avg !== null) {
-                    gloEst.innerText = '✅ Exento / No requiere Examen Global';
-                    gloEst.style.color = '#15803d';
                 } else {
-                    gloEst.innerText = 'Pendiente';
+                    gloEst.innerText = 'Pendiente de publicación';
                     gloEst.style.color = '#64748b';
                 }
             }
@@ -1030,33 +1155,98 @@
         if (parcial === 'P1') calif = currentStudent.p1?.total;
         if (parcial === 'P2') calif = currentStudent.p2?.total;
         if (parcial === 'P3') calif = currentStudent.p3?.total;
-        const califStr = (calif !== null && calif !== undefined && calif !== '') ? Number(calif).toFixed(1) : 'S/E';
+        const tieneCalif = (calif !== null && calif !== undefined && calif !== '');
+        const califStr = tieneCalif ? Number(calif).toFixed(1) : 'S/E';
 
         const resumenEl = document.getElementById('firmaResumen');
         if (resumenEl) {
-            resumenEl.innerHTML = `📌 Estoy enterado(a) de mi calificación de <strong>${parcial}</strong>: <strong>${califStr}</strong>`;
+            if (parcial === 'Global') {
+                resumenEl.innerHTML = tieneCalif
+                    ? `📌 Promedio de los 3 parciales / Calificación Final: <strong>${califStr}</strong>`
+                    : `📌 Calificación Final: <strong>Pendiente / No habilitada aún</strong>`;
+            } else {
+                resumenEl.innerHTML = `📌 Estoy enterado(a) de mi calificación de <strong>${parcial}</strong>: <strong>${califStr}</strong>`;
+            }
         }
 
         const box = document.getElementById('firmaConfirmadaBox');
+        const bloq = document.getElementById('firmaBloqueadaBox');
+        const oficialBox = document.getElementById('firmaEncabezadoOficial');
         const pad = document.getElementById('firmaPadArea');
+        const instr = document.getElementById('firmaInstruccion');
+        const btnEnviar = document.getElementById('btnEnviarFirma');
+
         const localKey = `ceb_firma_${currentStudent.curp}_${parcial}`;
+        const localOpKey = `ceb_firma_op_${currentStudent.curp}_${parcial}`;
         const firmaRemota = currentStudent.firmas && currentStudent.firmas[parcial];
         const firmaLocal = localStorage.getItem(localKey);
 
         if (firmaRemota || firmaLocal) {
             const fecha = firmaRemota ? firmaRemota.fecha : firmaLocal;
-            box.innerHTML = `✅ <strong>¡Enterado y Recibido confirmado!</strong><br>Parcial: <strong>${parcial}</strong> (Calificación: <strong>${califStr}</strong>)<br>Registrado el <strong>${fecha}</strong>`;
+            const opcionGuardada = (firmaRemota && firmaRemota.opcion) ? firmaRemota.opcion : (localStorage.getItem(localOpKey) || '');
+            const opLinea = opcionGuardada ? `<br>Decisión registrada: <strong>${opcionGuardada}</strong>` : '';
+            box.innerHTML = `✅ <strong>¡Confirmación registrada!</strong><br>Evaluación: <strong>${parcial === 'Global' ? 'Calificación Final' : parcial}</strong> (Calificación: <strong>${califStr}</strong>)${opLinea}<br>Fecha: <strong>${fecha}</strong>`;
             box.style.display = 'block';
+            bloq.style.display = 'none';
+            oficialBox.style.display = 'none';
             pad.style.display = 'none';
-        } else {
-            box.style.display = 'none';
-            pad.style.display = 'block';
-            resizeSignatureCanvas();
+            return;
         }
+
+        // Bloquear firma si aún no existe calificación publicada para ese parcial / Global
+        if (!tieneCalif) {
+            box.style.display = 'none';
+            oficialBox.style.display = 'none';
+            pad.style.display = 'none';
+            if (parcial === 'Global') {
+                const pts = [currentStudent.p1?.total, currentStudent.p2?.total, currentStudent.p3?.total]
+                    .filter(v => v !== null && v !== undefined && v !== '');
+                if (pts.length < 3) {
+                    bloq.innerHTML = `⏳ <strong>Firma aún no disponible:</strong> La aceptación de Calificación Final solo se habilita cuando ya están evaluados los <strong>3 parciales</strong> y tu promedio es de <strong>7.0 o mayor</strong>.`;
+                } else {
+                    bloq.innerHTML = `📝 <strong>Evaluación Final requerida:</strong> Como tu promedio de los 3 parciales es menor a <strong>7.0</strong>, todavía no aparece tu calificación final para firma de aceptación. Deberás presentar tu <strong>Evaluación Final (Examen Global)</strong>.`;
+                }
+            } else {
+                bloq.innerHTML = `⏳ <strong>Firma aún no disponible:</strong> Todavía no se publica tu calificación de <strong>${parcial}</strong>.`;
+            }
+            bloq.style.display = 'block';
+            return;
+        }
+
+        // Habilitar firma
+        box.style.display = 'none';
+        bloq.style.display = 'none';
+        pad.style.display = 'block';
+
+        if (parcial === 'Global') {
+            oficialBox.style.display = 'block';
+            const grpSpan = document.getElementById('firmaOficialGrupo');
+            if (grpSpan) grpSpan.innerText = currentStudent.grupo || '--';
+            document.querySelectorAll('input[name="firmaOpcionGlobal"]').forEach(r => r.checked = false);
+            if (instr) instr.innerHTML = 'Selecciona <strong>Opción 1</strong> u <strong>Opción 2</strong>, dibuja tu firma en el recuadro blanco con tu dedo y presiona <strong>Confirmar</strong>.';
+            if (btnEnviar) btnEnviar.innerText = '✅ Confirmar Decisión y Firmar';
+        } else {
+            oficialBox.style.display = 'none';
+            if (instr) instr.innerHTML = 'Dibuja tu firma en el recuadro blanco con tu dedo y presiona <strong>Confirmar</strong> para registrar que recibiste y estás enterado de tu calificación.';
+            if (btnEnviar) btnEnviar.innerText = '✅ Confirmar de Enterado';
+        }
+        resizeSignatureCanvas();
     }
 
     async function enviarFirmaEnterado() {
         if (!currentStudent) return;
+
+        const parcial = document.getElementById('firmaParcialSelect').value;
+        let opcionElegida = '';
+        if (parcial === 'Global') {
+            const sel = document.querySelector('input[name="firmaOpcionGlobal"]:checked');
+            if (!sel) {
+                alert('⚠️ Por favor selecciona primero Opción 1 (Acepto mi promedio) u Opción 2 (Presento evaluación final) antes de firmar.');
+                return;
+            }
+            opcionElegida = sel.value;
+        }
+
         if (!sigHasInk) {
             alert('✍️ Por favor dibuja tu firma en el recuadro blanco antes de confirmar.');
             return;
@@ -1066,7 +1256,6 @@
             return;
         }
 
-        const parcial = document.getElementById('firmaParcialSelect').value;
         let calif = currentStudent.global;
         if (parcial === 'P1') calif = currentStudent.p1?.total;
         if (parcial === 'P2') calif = currentStudent.p2?.total;
@@ -1088,6 +1277,7 @@
                     grupo: currentStudent.grupo,
                     parcial: parcial,
                     calificacion: calif,
+                    opcion: opcionElegida,
                     firmaBase64: firmaBase64
                 })
             });
@@ -1095,14 +1285,17 @@
             if (data.status !== 'ok') throw new Error(data.message || 'No se pudo guardar la firma');
 
             if (!currentStudent.firmas) currentStudent.firmas = {};
-            currentStudent.firmas[parcial] = { fecha: data.fecha, estado: 'Confirmado' };
+            currentStudent.firmas[parcial] = { fecha: data.fecha, estado: 'Confirmado', opcion: opcionElegida };
             localStorage.setItem(`ceb_firma_${currentStudent.curp}_${parcial}`, data.fecha);
+            if (opcionElegida) {
+                localStorage.setItem(`ceb_firma_op_${currentStudent.curp}_${parcial}`, opcionElegida);
+            }
             actualizarEstadoFirma();
         } catch (err) {
             alert('❌ Error al registrar tu firma: ' + err.message);
         } finally {
             btn.disabled = false;
-            btn.innerText = '✅ Confirmar de Enterado';
+            btn.innerText = parcial === 'Global' ? '✅ Confirmar Decisión y Firmar' : '✅ Confirmar de Enterado';
         }
     }
 

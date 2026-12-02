@@ -490,6 +490,9 @@
             <button onclick="sincronizarFirmas(false)" id="btnSyncFirmas" class="btn-upload" style="background: linear-gradient(135deg, #dc2626, #b91c1c); box-shadow: 0 4px 12px rgba(220,38,38,0.3);">
                 ✍️ Validar Firmas
             </button>
+            <button onclick="abrirModalListaOficial()" class="btn-upload" style="background: linear-gradient(135deg, #0f766e, #115e59); box-shadow: 0 4px 12px rgba(15,118,110,0.3);">
+                🖨️ Lista Oficial
+            </button>
             <button onclick="abrirQrAlumnos()" class="btn-upload" style="background: rgba(255,255,255,0.18); box-shadow:none;">
                 📱 QR Alumnos
             </button>
@@ -904,13 +907,24 @@
             btn.classList.add('active');
         }
 
-        let SIGNATURES_MAP = {}; // { CURP: { P1: fecha, P2: fecha, ... } }
+        let SIGNATURES_MAP = {}; // { CURP: { P1: {fecha, opcion, url} | fechaStr, ... } }
 
         function getSigKey(prc) {
             if (prc === 'p1') return 'P1';
             if (prc === 'p2') return 'P2';
             if (prc === 'p3') return 'P3';
             return 'Global';
+        }
+
+        function getSigInfo(curp, sigKey) {
+            const raw = SIGNATURES_MAP[curp] && SIGNATURES_MAP[curp][sigKey];
+            if (!raw) return null;
+            if (typeof raw === 'string') return { fecha: raw, opcion: '', url: '' };
+            return {
+                fecha: raw.fecha || '',
+                opcion: raw.opcion || '',
+                url: raw.url || ''
+            };
         }
 
         function updateUI() {
@@ -1024,10 +1038,20 @@
                     else bHtml = '<span class="badge rep">🔴 Reprobado</span>';
                 }
 
-                const sigFecha = SIGNATURES_MAP[s.curp] && SIGNATURES_MAP[s.curp][sigKey];
-                const sigHtml = sigFecha
-                    ? `<span class="badge-sig-ok" title="${sigFecha}">✅ ${sigFecha.split(' ')[0]}</span>`
-                    : `<span class="badge-sig-wait">⏳ Pendiente</span>`;
+                const sigInfo = getSigInfo(s.curp, sigKey);
+                let sigHtml = `<span class="badge-sig-wait">⏳ Pendiente</span>`;
+                if (sigInfo) {
+                    const fechaCorta = (sigInfo.fecha || '').split(' ')[0];
+                    const tip = sigInfo.opcion ? `${sigInfo.opcion} (${sigInfo.fecha})` : sigInfo.fecha;
+                    if (sigKey === 'Global' && sigInfo.opcion) {
+                        const esOp2 = sigInfo.opcion.toLowerCase().includes('opción 2') || sigInfo.opcion.toLowerCase().includes('opcion 2') || sigInfo.opcion.toLowerCase().includes('presento');
+                        sigHtml = esOp2
+                            ? `<span class="badge-sig-ok" style="background:#fef3c7; color:#b45309; border-color:#fcd34d;" title="${tip}">📝 Op. 2</span>`
+                            : `<span class="badge-sig-ok" title="${tip}">✅ Op. 1</span>`;
+                    } else {
+                        sigHtml = `<span class="badge-sig-ok" title="${tip}">✅ ${fechaCorta || 'Firmado'}</span>`;
+                    }
+                }
 
                 let tr = document.createElement('tr');
                 tr.innerHTML = `
@@ -1094,8 +1118,9 @@
             const prc = document.getElementById('fParcial').value === 'global' ? 'p3' : document.getElementById('fParcial').value;
             const pd = s[prc] || {};
             const sigKey = getSigKey(document.getElementById('fParcial').value);
-            const sigTxt = SIGNATURES_MAP[s.curp] && SIGNATURES_MAP[s.curp][sigKey]
-                ? `✅ Firmado (${SIGNATURES_MAP[s.curp][sigKey]})`
+            const sigInfo = getSigInfo(s.curp, sigKey);
+            const sigTxt = sigInfo
+                ? `✅ Firmado (${sigInfo.opcion ? sigInfo.opcion + ' · ' : ''}${sigInfo.fecha})`
                 : '⏳ Firma pendiente';
 
             let msg = `${prc.toUpperCase()}: Portafolio (${pd.w1??pd.portafolio??'-'}), Examen (${pd.w2??pd.examen??'-'}), PEC (${pd.w3??pd.pec??'-'}), Extra (${pd.w4??pd.extra??0}). Faltas: ${pd.faltas??0}. ${sigTxt}. `;
@@ -1288,6 +1313,330 @@
             }
         }
 
+        function abrirModalListaOficial() {
+            const curGrp = document.getElementById('fGrupo').value || '101';
+            const sel = document.getElementById('listaOficialGrupo');
+            if (sel) sel.value = curGrp;
+            document.getElementById('listaOficialModal').classList.add('open');
+        }
+
+        function cerrarModalListaOficial() {
+            document.getElementById('listaOficialModal').classList.remove('open');
+        }
+
+        function escapeHtmlText(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function calcDgbLocal(val) {
+            if (val === null || val === undefined || isNaN(val)) return null;
+            const n = Math.min(10, Number(val));
+            if (n < 5) return 5;
+            const v1 = Math.round(n * 10) / 10;
+            const ent = Math.floor(v1);
+            const dec = Math.round((v1 - ent) * 10) / 10;
+            return dec >= 0.5 ? (ent + 1) : v1;
+        }
+
+        async function generarListaOficialImprimible() {
+            const grpSel = document.getElementById('listaOficialGrupo').value;
+            const modo = document.getElementById('listaOficialModo').value;
+            const btn = document.getElementById('btnGenListaOficial');
+
+            const grupos = grpSel === 'TODOS'
+                ? Array.from(new Set(STUDENTS.map(s => String(s.grupo)))).sort((a, b) => Number(a) - Number(b))
+                : [grpSel];
+
+            if (!grupos.length) {
+                alert('⚠️ No hay grupos cargados.');
+                return;
+            }
+
+            let imagesMap = {};
+            let pngNotice = '';
+
+            if (modo === 'digital') {
+                const gasUrl = getGasUrl();
+                let pin = localStorage.getItem('ceb_docente_pin');
+                if (!pin) {
+                    pin = prompt('🔐 Ingresa tu PIN docente para incrustar las firmas digitales:');
+                }
+                if (gasUrl && pin) {
+                    btn.disabled = true;
+                    btn.innerText = '⏳ Cargando firmas PNG...';
+                    try {
+                        const res = await fetch(
+                            `${gasUrl}?action=getSignatureImages&pin=${encodeURIComponent(pin)}&grupo=${encodeURIComponent(grpSel)}&parcial=Global&_t=${Date.now()}`,
+                            { redirect: 'follow' }
+                        );
+                        const data = JSON.parse(await res.text());
+                        if (data.status === 'ok' && data.images) {
+                            imagesMap = data.images;
+                            localStorage.setItem('ceb_docente_pin', pin);
+                        } else if (data.message && data.message.includes('no reconocida')) {
+                            pngNotice = 'Nota: actualiza backend-calificaciones.gs en Apps Script (Nueva versión) para incrustar las imágenes PNG de las firmas.';
+                        }
+                    } catch (err) {
+                        console.warn('No se pudieron cargar imágenes PNG:', err);
+                    } finally {
+                        btn.disabled = false;
+                        btn.innerText = '🖨️ Generar e Imprimir / PDF';
+                    }
+                }
+            }
+
+            const pagesHtml = grupos.map((grp, idx) => {
+                const list = STUDENTS
+                    .filter(s => String(s.grupo) === String(grp))
+                    .sort((a, b) => (Number(a.num) || 0) - (Number(b.num) || 0));
+
+                const rowsHtml = list.map((s, i) => {
+                    const nl = s.num || (i + 1);
+                    const p1 = s.p1?.total, p2 = s.p2?.total, p3 = s.p3?.total;
+                    const validP = [p1, p2, p3].filter(v => v !== null && v !== undefined && v !== '');
+                    let promDisplay = '';
+                    let promNum = null;
+
+                    if (s.global !== null && s.global !== undefined && s.global !== '') {
+                        promNum = Number(s.global);
+                        promDisplay = promNum.toFixed(1).replace(/\.0$/, '');
+                    } else if (validP.length === 3) {
+                        promNum = calcDgbLocal(validP.reduce((a, b) => a + Number(b), 0) / 3);
+                        promDisplay = promNum !== null ? promNum.toFixed(1).replace(/\.0$/, '') : '';
+                    }
+
+                    let op1Cell = '';
+                    let op2Cell = '';
+                    let obsCell = '';
+
+                    const imgRec = imagesMap[s.curp];
+                    const sigInfo = getSigInfo(s.curp, 'Global');
+                    const opcion = (imgRec && imgRec.opcion) || (sigInfo && sigInfo.opcion) || '';
+                    const fecha = (imgRec && imgRec.fecha) || (sigInfo && sigInfo.fecha) || '';
+                    const dataUrl = imgRec && imgRec.dataUrl ? imgRec.dataUrl : '';
+
+                    if (modo === 'digital' && (imgRec || sigInfo)) {
+                        const esOp2 = opcion.toLowerCase().includes('opción 2') || opcion.toLowerCase().includes('opcion 2') || opcion.toLowerCase().includes('presento');
+                        const firmaVisual = dataUrl
+                            ? `<img src="${dataUrl}" alt="Firma" class="sig-img">`
+                            : `<span class="sig-txt">Firmado digitalmente</span>`;
+                        if (esOp2) {
+                            op2Cell = firmaVisual;
+                        } else {
+                            op1Cell = firmaVisual;
+                        }
+                        if (fecha) {
+                            obsCell = `Firma digital (${escapeHtmlText(fecha.split(' ')[0])})`;
+                        }
+                    } else if (validP.length === 3 && promNum !== null && promNum < 7.0) {
+                        obsCell = 'Presenta Evaluación final';
+                    }
+
+                    return `
+                        <tr>
+                            <td class="col-nl">${escapeHtmlText(nl)}</td>
+                            <td class="col-nombre">${escapeHtmlText(s.nombre)}</td>
+                            <td class="col-prom">${escapeHtmlText(promDisplay)}</td>
+                            <td class="col-op">${op1Cell}</td>
+                            <td class="col-op">${op2Cell}</td>
+                            <td class="col-obs">${obsCell}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+                const breakClass = idx < grupos.length - 1 ? 'page-break' : '';
+                return `
+                    <section class="sheet-page ${breakClass}">
+                        <div class="doc-header">
+                            <div class="doc-school">CEB 5/4 “Profr. Rafael Ramírez”</div>
+                            <div class="doc-ciclo">Semestre “A”, Ciclo Escolar 2026-2027</div>
+                            <div class="doc-asig">Cultura Digital I</div>
+                        </div>
+                        <div class="doc-legal">
+                            <p>Acepto, haber sido informado oportunamente de mi promedio de calificación de los tres parciales de esta asignatura, así como las opciones disponibles conforme al reglamento académico vigente y acepto como mi calificación definitiva en la asignatura este promedio.</p>
+                            <p><strong>Opción 1. Aceptación del promedio de los tres parciales.</strong> Estoy de acuerdo con el promedio obtenido en los tres parciales y acepto que este sea registrado como mi calificación final de la asignatura, por lo que decido no presentar evaluación final.</p>
+                            <p><strong>Opción 2. Presentación de evaluación final.</strong> No estoy de acuerdo con el promedio obtenido en los tres parciales y decido presentar la evaluación final, aceptando que mi calificación definitiva se determine conforme a los criterios y disposiciones establecidos en la normativa académica vigente.</p>
+                            <p>Reconozco que esta decisión es voluntaria, informada y definitiva una vez firmada y entregada al docente.</p>
+                            <p class="doc-docente">Docente: Dr. Felipe López Salazar</p>
+                        </div>
+                        <div class="doc-grupo">Grupo ${escapeHtmlText(grp)}</div>
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:5%;">NL</th>
+                                    <th style="width:35%;">Nombre</th>
+                                    <th style="width:9%;">Promedio</th>
+                                    <th style="width:17%;"><strong>Opción 1</strong><br><span class="th-sub">Acepto</span></th>
+                                    <th style="width:17%;"><strong>Opción 2</strong><br><span class="th-sub">Presento<br>Evaluación final</span></th>
+                                    <th style="width:17%;">Observaciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rowsHtml}
+                            </tbody>
+                        </table>
+                        <div class="doc-footer">
+                            <div class="doc-sign-line">
+                                <div class="line"></div>
+                                <div>Dr. Felipe López Salazar · Docente de Cultura Digital I</div>
+                            </div>
+                        </div>
+                    </section>
+                `;
+            }).join('');
+
+            const printWin = window.open('', '_blank');
+            if (!printWin) {
+                alert('⚠️ Tu navegador bloqueó la ventana emergente. Permite ventanas emergentes para imprimir la lista oficial.');
+                return;
+            }
+
+            printWin.document.open();
+            printWin.document.write(`<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Lista Oficial de Aceptación de Promedio · CEB 5/4 · Grupo ${escapeHtmlText(grpSel)}</title>
+<style>
+    @page { size: letter portrait; margin: 9mm 11mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: "Times New Roman", Georgia, serif;
+        color: #000;
+        background: #f1f5f9;
+        padding: 16px;
+    }
+    .toolbar {
+        max-width: 820px;
+        margin: 0 auto 14px;
+        background: #14532d;
+        color: #fff;
+        padding: 10px 14px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 13px;
+    }
+    .toolbar button {
+        background: #fbbf24;
+        color: #0f172a;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 13px;
+    }
+    .toolbar button.sec {
+        background: rgba(255,255,255,0.2);
+        color: #fff;
+    }
+    .notice-bar {
+        max-width: 820px;
+        margin: 0 auto 10px;
+        background: #fef3c7;
+        border: 1px solid #f59e0b;
+        color: #92400e;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-family: -apple-system, sans-serif;
+        font-size: 12px;
+    }
+    .sheet-page {
+        max-width: 820px;
+        margin: 0 auto 20px;
+        background: #fff;
+        padding: 20px 24px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    .page-break { page-break-after: always; break-after: page; }
+    .doc-header { text-align: center; margin-bottom: 6px; }
+    .doc-school { font-size: 12px; font-weight: 600; }
+    .doc-ciclo { font-size: 11.5px; }
+    .doc-asig { font-size: 17px; font-weight: 700; margin-top: 2px; }
+    .doc-legal {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 8.8px;
+        line-height: 1.28;
+        text-align: justify;
+        margin-bottom: 4px;
+    }
+    .doc-legal p { margin-bottom: 3px; }
+    .doc-docente { margin-top: 4px; font-weight: 600; }
+    .doc-grupo {
+        text-align: center;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 4px 0 6px;
+    }
+    .doc-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 8.4px;
+    }
+    .doc-table th {
+        border: 1px solid #000;
+        padding: 3px 4px;
+        text-align: center;
+        vertical-align: middle;
+        background: #f8fafc;
+        font-weight: 700;
+        line-height: 1.15;
+    }
+    .th-sub { font-weight: 400; font-size: 8px; }
+    .doc-table td {
+        border: 1px solid #444;
+        padding: 2px 4px;
+        height: 18.5px;
+        vertical-align: middle;
+    }
+    .col-nl { text-align: center; font-weight: 600; }
+    .col-nombre { text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
+    .col-prom { text-align: center; font-weight: 700; font-size: 9px; }
+    .col-op { text-align: center; padding: 1px 2px !important; }
+    .col-obs { text-align: left; font-size: 7.5px; color: #333; }
+    .sig-img { max-height: 17px; max-width: 110px; object-fit: contain; display: block; margin: 0 auto; }
+    .sig-txt { font-size: 7.5px; font-style: italic; color: #166534; }
+    .doc-footer {
+        margin-top: 14px;
+        display: flex;
+        justify-content: center;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 8.5px;
+    }
+    .doc-sign-line { text-align: center; width: 260px; }
+    .doc-sign-line .line { border-top: 1px solid #000; margin-bottom: 3px; }
+    @media print {
+        body { background: #fff; padding: 0; }
+        .toolbar, .notice-bar { display: none !important; }
+        .sheet-page { box-shadow: none; margin: 0; padding: 0; max-width: none; }
+    }
+</style>
+</head>
+<body>
+    <div class="toolbar">
+        <span>📄 <strong>Lista Oficial de Aceptación de Promedio</strong> · CEB 5/4 · Grupo: ${escapeHtmlText(grpSel)}</span>
+        <div style="display:flex; gap:8px;">
+            <button onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+            <button class="sec" onclick="window.close()">Cerrar</button>
+        </div>
+    </div>
+    ${pngNotice ? `<div class="notice-bar">⚠️ ${escapeHtmlText(pngNotice)}</div>` : ''}
+    ${pagesHtml}
+</body>
+</html>`);
+            printWin.document.close();
+            cerrarModalListaOficial();
+        }
+
         function abrirQrAlumnos() {
             const url = "https://felifade.github.io/dashboard-calificaciones-ceb/calificaciones.html";
             const img = document.getElementById('qrImage');
@@ -1311,6 +1660,44 @@
             }
         });
     </script>
+
+    <!-- MODAL LISTA OFICIAL DE FIRMAS (ACEPTACIÓN DE PROMEDIO) -->
+    <div id="listaOficialModal" class="modal-overlay" onclick="if(event.target===this) cerrarModalListaOficial()">
+        <div class="modal-card" style="max-width:420px;">
+            <h3 style="margin-bottom:6px; color:#0f766e;">🖨️ Lista Oficial de Firmas (3 Parciales)</h3>
+            <p style="font-size:12px; color:#475569; margin-bottom:14px; line-height:1.45;">
+                Genera el formato oficial del CEB 5/4 con el encabezado institucional de <strong>Opción 1 (Acepto promedio)</strong> y <strong>Opción 2 (Presento evaluación final)</strong>, listo para imprimir o guardar en PDF.
+            </p>
+            <div style="margin-bottom:10px;">
+                <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:4px; text-transform:uppercase;">Grupo</label>
+                <select id="listaOficialGrupo" style="width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1; font-size:13px; background:#f8fafc;">
+                    <option value="101">Grupo 101 (Matutino)</option>
+                    <option value="102">Grupo 102 (Matutino)</option>
+                    <option value="103">Grupo 103 (Matutino)</option>
+                    <option value="104">Grupo 104 (Matutino)</option>
+                    <option value="105">Grupo 105 (Matutino)</option>
+                    <option value="106">Grupo 106 (Matutino)</option>
+                    <option value="107">Grupo 107 (Vespertino)</option>
+                    <option value="108">Grupo 108 (Vespertino)</option>
+                    <option value="109">Grupo 109 (Vespertino)</option>
+                    <option value="110">Grupo 110 (Vespertino)</option>
+                    <option value="111">Grupo 111 (Vespertino)</option>
+                    <option value="TODOS">Todos los grupos (101–111 · 1 página c/u)</option>
+                </select>
+            </div>
+            <div style="margin-bottom:16px;">
+                <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:4px; text-transform:uppercase;">Formato de firmas</label>
+                <select id="listaOficialModo" style="width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1; font-size:13px; background:#f8fafc;">
+                    <option value="digital">✍️ Con firmas digitales (incrustar PNG del portal)</option>
+                    <option value="papel">📄 En blanco para firma autógrafa en papel</option>
+                </select>
+            </div>
+            <div style="display:flex; gap:8px;">
+                <button id="btnGenListaOficial" onclick="generarListaOficialImprimible()" class="btn-upload" style="flex:1; justify-content:center; background:#0f766e;">🖨️ Generar e Imprimir / PDF</button>
+                <button onclick="cerrarModalListaOficial()" class="btn-upload" style="background:#64748b; box-shadow:none;">Cancelar</button>
+            </div>
+        </div>
+    </div>
 
     <!-- MODAL QR ALUMNOS -->
     <div id="qrModal" class="modal-overlay" onclick="if(event.target===this) cerrarQrModal()">

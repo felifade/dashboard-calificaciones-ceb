@@ -1902,4 +1902,40 @@ CATEGORIES:🚨 PROTECCIÓN CIVIL,CÓDIGO 4,SUBDIRECCIÓN ACADÉMICA
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-revision-utiles-s15-20261207@ceb54.dgb.edu.mx
+DTSTAMP:20261202T193000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261212
+SUMMARY:🎒 CEB 5/4: Ventana Sorpresa Revisión de Útiles Escolares (S15 · 07:00–08:40 h)
+DESCRIPTION:Acuerdo Reunión Extraordinaria Docente (02 Dic):\n- Día sorpresa en Semana 15 (aviso a docentes a las 07:00 h; 3 grupos aleatorios: 1º, 3º y 5º semestre).\n- Horario: 07:00 a 08:40 h.\n- Aulas elegidas: Momento Pedagógico y apoyo administrativo afuera.\n- Resto de aulas: clase normal; canalizar alumnos nerviosos con mochila o antes de ir al baño.
+LOCATION:Aulas del Plantel · CEB 5/4
+CATEGORIES:🛡️ PROTECCIÓN CIVIL,REVISIÓN ÚTILES,SEMANA 15
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-capacitacion-abc-emociones-20261214@ceb54.dgb.edu.mx
+DTSTAMP:20261202T193000Z
+DTSTART:20261214T180000Z
+DTEND:20261214T200000Z
+SUMMARY:💚 CEB 5/4: Capacitación Docente «El ABC de las Emociones» (12:00–14:00 h)
+DESCRIPTION:Oficina de Enlace Educativo (Psicóloga).\n- Horario: 12:00 a 14:00 h en Sala Audiovisual.\n- Ajuste escolar: Grupos salen a las 11:50 h (se suspende última hora TM para asistencia docente en turno).
+LOCATION:Sala Audiovisual · CEB 5/4
+CATEGORIES:💚 CAPACITACIÓN DOCENTE,ABC EMOCIONES,ACCIÓN TUTORIAL
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-evento-navideno-20261217@ceb54.dgb.edu.mx
+DTSTAMP:20261202T193000Z
+DTSTART:20261217T140000Z
+DTEND:20261217T164000Z
+SUMMARY:🎄 CEB 5/4: Evento Navideño (TM 08:00–10:40 h) + Muestra PEC
+DESCRIPTION:Acuerdo Reunión Docente (02 Dic) — Horario Turno Matutino:\n- 07:00–07:50 h: 1ª sesión de clase.\n- 08:00–10:40 h: Evento Navideño, seguido de receso.\n- 11:50 h en adelante: Se retoman últimas clases.\n- Coincide con Muestra Institucional PEC (Actividad Oficial SEMS #09).
+LOCATION:Plantel CEB 5/4
+CATEGORIES:🎄 EVENTO NAVIDEÑO,MUESTRA PEC,COMUNIDAD ESCOLAR
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
 END:VCALENDAR

@@ -2744,7 +2744,7 @@
       </div>
     </section>
 
-    <!-- TAB PANE 5: AUDITORÍA DE CORREOS Y OFICIOS (36) -->
+    <!-- TAB PANE 5: AUDITORÍA DE CORREOS Y OFICIOS (37) -->
 <section class="tab-pane" id="pane-audit">
       <div class="audit-container" id="auditEmailsContainer">
         <!-- Inyectado por JS -->
@@ -3018,6 +3018,16 @@
   <script>
     // Inyección de Datos Extraídos
     const AUDIT_EMAILS = [
+      {
+        id: 37,
+        date: "02 de Diciembre de 2026 (Reunión Extraordinaria)",
+        sender: "Dirección / Subdirección Académica (CEB 5/4)",
+        title: "📋 Minuta y Acuerdos: Útiles Escolares (S15), Celular, ABC Emociones (14 Dic), P3/Global y Evento Navideño (17 Dic)",
+        req: "1) Revisión de Útiles (Semana 15, día sorpresa, 07:00–08:40 h, aviso 07:00 h, 3 grupos aleatorios 1º/3º/5º con Momento Pedagógico; resto clase normal y canalización de nerviosos/baño con mochila). 2) Celular en aula: a criterio de cada docente (charola/escritorio o prohibición salvo fin pedagógico o emergencia). 3) Noche de Estrellas (11 Dic): salida TV 16:40 h. 4) Capacitación «El ABC de las Emociones» (Lun 14 Dic, 12:00–14:00 h Sala Audiovisual; alumnos salen 11:50 h). 5) P3 (9–15 Dic): retroalimentación al día siguiente con firma de conformidad; va a Global quien repruebe el promedio de los 3 parciales. 6) Evento Navideño (Jue 17 Dic): TM 07:00–07:50 clase, 08:00–10:40 evento, receso y 11:50 retoman clases.",
+        delivery: "Plantel CEB 5/4 · Semana 15 y Semana 16",
+        status: "Acordado en Reunión",
+        ref: "Minuta Reunión 02-Dic"
+      },
       {
         id: 36,
         date: "02 de Diciembre de 2026",
@@ -3558,23 +3568,25 @@
         ]
       },
       {
-        num: "Semana 15", dates: "07 al 11 de Diciembre 2026", title: "Cierre de Contenidos, Entrega Final PEC (09 Dic) y Arranque 3ª Evaluación P3", block: "🔴 Bloque III: Tercer Parcial y Muestra PEC (16 Nov – 17 Dic 2026)", isPast: false,
+        num: "Semana 15", dates: "07 al 11 de Diciembre 2026", title: "Cierre de Contenidos, Revisión Útiles (Sorpresa), Entrega Final PEC (09 Dic) y Arranque P3", block: "🔴 Bloque III: Tercer Parcial y Muestra PEC (16 Nov – 17 Dic 2026)", isPast: false,
         events: [
+          { date: "07–11 Dic (Sorpresa · 07:00–08:40 h)", text: "🎒 Revisión de Útiles Escolares (aviso docente 07:00 h · 3 grupos aleatorios 1º, 3º y 5º con Momento Pedagógico; resto clase normal y canalización de nerviosos/baño con mochila)", cat: "union", shift: "ALL", ref: "Acuerdo Reunión 02-Dic" },
           { date: "Lun 07–Mar 08 Dic", text: "Cierre de progresiones académicas del Bloque III", cat: "normal", shift: "ALL", ref: "S15 Oficial" },
           { date: "Mié 09 Dic (08:00–11:40 h)", text: "🌟 DÍA DE ENTREGA FINAL PEC: TM Tianguis Artesanal «Manos que tejen PAZ» (08:00 arreglo, 09:00 inaug., 09:00–11:40 venta [Comisión Felipe], 11:40 limpieza) · TV Entrega digital cortometraje «Raíces que permanecen»", cat: "normal", shift: "ALL", ref: "PEC / PAEC" },
           { date: "Mié 09–Vie 11 Dic", text: "📝 EVALUACIÓN DE 3ER PARCIAL (9, 10, 11, 14 y 15 de Diciembre)", cat: "exam", shift: "ALL", ref: "Oficio DE/279" },
           { date: "Vie 11 Dic (Límite)", text: "⚠️ Límite Registro de Calificaciones PEC (Turno Vespertino): evaluar y capturar en plataforma PEC (Rúbrica 8 criterios × 0.25 = 2.0 pts)", cat: "pace", shift: "TV", ref: "Plataforma PEC" },
-          { date: "Vie 11 Dic (17:00–23:00 h)", text: "🔭 Noche de Estrellas — Día Int. de la Discapacidad (CAED / CEB 5/4 / Sembradores de Estrellas): Charlas, LSM, Cultura Maya, Danza, Fútbol inclusivo, Sensorama y Observación nocturna", cat: "normal", shift: "ALL", ref: "CAED / Dirección" },
-          { date: "Jue 10–Mié 16 Dic", text: "✍️ Entrega/retroalimentación P3, promedio de parciales y firma de aceptación (sesión siguiente)", cat: "pace", shift: "ALL", ref: "Oficio DE/279" }
+          { date: "Vie 11 Dic (17:00–23:00 h)", text: "🔭 Noche de Estrellas — Día Int. de la Discapacidad (Salida/suspensión clases TV 16:40 h · Charlas, LSM, Cultura Maya, Danza, Fútbol inclusivo, Sensorama y Observación nocturna)", cat: "normal", shift: "ALL", ref: "CAED / Dirección" },
+          { date: "Jue 10–Mié 16 Dic", text: "✍️ Entrega/retroalimentación P3 al día siguiente, firma de conformidad del estudiante (va a Global quien repruebe el promedio de los 3 parciales)", cat: "pace", shift: "ALL", ref: "Oficio DE/279" }
         ]
       },
       {
-        num: "Semana 16", dates: "14 al 18 de Diciembre 2026", title: "📝 Cierre 3ª Evaluación, Firmas P3, Fin de Listas, Muestra PEC y Festejo", block: "🔴 Bloque III: Tercer Parcial y Muestra PEC (16 Nov – 17 Dic 2026)", isPast: false,
+        num: "Semana 16", dates: "14 al 18 de Diciembre 2026", title: "📝 Cierre P3, Capacitación ABC (14 Dic), Firmas, Muestra PEC y Evento Navideño (17 Dic)", block: "🔴 Bloque III: Tercer Parcial y Muestra PEC (16 Nov – 17 Dic 2026)", isPast: false,
         events: [
+          { date: "Lun 14 Dic (12:00–14:00 h)", text: "💚 Capacitación Docente «El ABC de las Emociones» (Psicóloga Enlace Educativo · Sala Audiovisual · Grupos salen 11:50 h, se suspende última hora TM)", cat: "union", shift: "ALL", ref: "Enlace Educativo" },
           { date: "Lun 14 y Mar 15 Dic", text: "📝 Conclusión de Evaluación del 3er Parcial (Días 4 y 5 · 14 y 15 de Diciembre)", cat: "exam", shift: "ALL", ref: "Oficio DE/279" },
-          { date: "Lun 14–Mié 16 Dic", text: "✍️ Entrega, retroalimentación P3, promedio de parciales y aceptación firmada por estudiantes", cat: "pace", shift: "ALL", ref: "Oficio DE/279" },
+          { date: "Lun 14–Mié 16 Dic", text: "✍️ Entrega, retroalimentación P3, promedio de parciales y firma de conformidad (Global solo si reprueba promedio de los 3 parciales)", cat: "pace", shift: "ALL", ref: "Oficio DE/279" },
           { date: "Mié 16 Dic", text: "🛑 FIN DE CLASES PARA LISTAS DE ASISTENCIA (Cierre oficial docente)", cat: "pace", shift: "ALL", ref: "Act. Oficial #08" },
-          { date: "Jue 17 Dic", text: "🌟 PRESENTACIÓN DE PROYECTOS TRANSVERSALES (PEC) y fin del 3er Parcial", cat: "normal", shift: "ALL", ref: "Act. Oficial #09" },
+          { date: "Jue 17 Dic (TM 08:00–10:40 h)", text: "🎄 Evento Navideño (TM: 07:00–07:50 clase, 08:00–10:40 evento, receso y 11:50 retoman clases) + 🌟 PRESENTACIÓN DE PROYECTOS TRANSVERSALES (PEC) y fin del 3er Parcial", cat: "normal", shift: "ALL", ref: "Act. Oficial #09 / Reunión 02-Dic" },
           { date: "Vie 18 Dic (09:00 AM)", text: "🎄 Festejo de Navidad CEB 5/4 (Restaurant Rincón del Alma Buffet) · Inicia Receso Invernal (18 Dic–05 Ene)", cat: "holiday", shift: "ALL", ref: "Convivencia / SEP" }
         ]
       },
@@ -3749,7 +3761,10 @@
     { label: "🛡️ SIPINNA: M301-M302 (07:00–08:30 h)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» en Sala Audiovisual: TM M301-M302 (07:00–08:30 h)." },
     { label: "💚 Cierre ABC Emociones", cat: "normal", desc: "Fecha límite de carga y concentración de evidencias de El ABC de las Emociones en Google Drive institucional." }
   ],
-  "2026-12-07": [{ label: "🛡️ SIPINNA: M303-M304 (07:00) / V307-V308 (17:00)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» en Sala Audiovisual: TM M303-M304 (07:00–08:30 h) · TV V307-V308 (17:00–18:30 h)." }],
+  "2026-12-07": [
+    { label: "🎒 Ventana Revisión Útiles (S15)", cat: "union", desc: "Semana 15 (7–11 Dic, día sorpresa): aviso docente a las 07:00 h; revisión de 07:00 a 08:40 h en 3 grupos aleatorios (1º, 3º y 5º) con Momento Pedagógico. Resto en clase normal; canalizar nerviosos/baño con mochila." },
+    { label: "🛡️ SIPINNA: M303-M304 (07:00) / V307-V308 (17:00)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» en Sala Audiovisual: TM M303-M304 (07:00–08:30 h) · TV V307-V308 (17:00–18:30 h)." }
+  ],
   "2026-12-08": [{ label: "🛡️ SIPINNA: M305-M306 (07:00–08:30 h)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» en Sala Audiovisual: TM M305-M306 (07:00–08:30 h)." }],
   "2026-12-09": [
     { label: "🌟 Entrega Final PEC (TM/TV)", cat: "normal", desc: "TM Tianguis Artesanal 'Manos que tejen PAZ' (Estacionamiento ext. y Audiorama: 08:00-08:40 arreglo, 09:00 inaug., 09:00-11:40 venta [Comisión Felipe: Publicidad y logística], 11:40 limpieza) · TV entrega digital cortometraje 'Raíces que permanecen'." },
@@ -3758,15 +3773,16 @@
   "2026-12-10": [
     { label: "🛡️ SIPINNA: M501-M502 (07:00) / V509-V508 (17:00)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» en Sala Audiovisual: TM M501-M502 (07:00–08:30 h) · TV V509-V508 (17:00–18:30 h)." },
     { label: "📝 Examen P3 (Día 2)", cat: "exam", desc: "Segunda jornada de evaluación del 3er parcial (9, 10, 11, 14 y 15 de diciembre)." },
-    { label: "✍️ Inicia Retro y Firma P3", cat: "pace", desc: "Oficio DE/279: Entrega, retroalimentación de calificación P3, promedio de parciales y aceptación firmada por estudiantes en su siguiente sesión (10 al 16 dic)." }
+    { label: "✍️ Inicia Retro y Firma P3", cat: "pace", desc: "Oficio DE/279: Entrega, retroalimentación de calificación P3 al día siguiente y firma de conformidad (va a Global quien repruebe el promedio de los 3 parciales)." }
   ],
   "2026-12-11": [
-    { label: "🔭 Noche de Estrellas (17:00–23:00 h)", cat: "normal", desc: "Noche de Estrellas (Día Int. de la Discapacidad) — CAED, CEB 5/4 y Club Sembradores de Estrellas: 17:00 Registro, 17:10 Inauguración (Mtra. Maribel), Charlas inclusión y astronomía, LSM, Cultura Maya (18:45), Danza Maya (19:00), Fútbol inclusivo (19:15), Sensorama y Observación nocturna (19:00–23:00), Sorpresa (21:00)." },
+    { label: "🔭 Noche de Estrellas (17:00–23:00 h)", cat: "normal", desc: "Noche de Estrellas (Día Int. de la Discapacidad) — Salida/suspensión clases TV 16:40 h. CAED, CEB 5/4 y Club Sembradores de Estrellas: 17:00 Registro, 17:10 Inauguración (Mtra. Maribel), Charlas inclusión y astronomía, LSM, Cultura Maya (18:45), Danza Maya (19:00), Fútbol inclusivo (19:15), Sensorama y Observación nocturna (19:00–23:00), Sorpresa (21:00)." },
     { label: "🛡️ SIPINNA: M503-M504 (07:00–08:30 h)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» en Sala Audiovisual: TM M503-M504 (07:00–08:30 h)." },
     { label: "⚠️ Límite Registro PEC (TV)", cat: "pace", desc: "Hasta hoy 11 Dic: Evaluar y capturar calificaciones del 3er Parcial en plataforma PEC Turno Vespertino (Rúbrica oficial 8 criterios × 0.25 = 2.0 pts)." },
     { label: "📝 Examen P3 (Día 3)", cat: "exam", desc: "Tercera jornada de evaluación del 3er parcial y retroalimentación/firma de sesiones previas." }
   ],
   "2026-12-14": [
+    { label: "💚 Capacitación ABC Emociones (12:00–14:00 h)", cat: "union", desc: "Capacitación docente «El ABC de las Emociones» por psicóloga de Enlace Educativo en Sala Audiovisual (12:00–14:00 h). Grupos salen a las 11:50 h (se suspende última hora TM)." },
     { label: "🛡️ SIPINNA: M505-M506 (07:00) / V309-V310 (17:00)", cat: "parents", desc: "Cierre Ciclo SIPINNA «Entornos Escolares Seguros» en Sala Audiovisual: TM M505-M506 (07:00–08:30 h) · TV V309-V310 (17:00–18:30 h)." },
     { label: "📝 Examen P3 (Día 4)", cat: "exam", desc: "Cuarta fecha oficial de evaluación del 3er parcial (9, 10, 11, 14 y 15 de diciembre · Oficio DE/279)." },
     { label: "✍️ Retro y Firma P3", cat: "pace", desc: "Entrega, retroalimentación, promedio de parciales y aceptación firmada por estudiantes." }
@@ -3776,7 +3792,10 @@
     { label: "🛑 FIN CLASES LISTAS", cat: "pace", desc: "Actividad Oficial SEMS #08: Fin formal de clases para listas de asistencia." },
     { label: "✍️ Cierre Retro y Firma P3", cat: "exam", desc: "Último día para entrega, retroalimentación de P3, promedio de parciales y firma de aceptación estudiantil (10 al 16 dic)." }
   ],
-  "2026-12-17": [{ label: "🌟 Muestra PEC", cat: "normal", desc: "Actividad Oficial SEMS #09: Presentación Comunitaria de Proyectos Transversales (PEC) y fin del 3er Parcial." }],
+  "2026-12-17": [
+    { label: "🎄 Evento Navideño (TM 08:00–10:40 h)", cat: "normal", desc: "Acuerdo Reunión Docente 02 Dic: TM 07:00–07:50 h 1ª clase · 08:00–10:40 h Evento Navideño, seguido de receso · 11:50 h en adelante retoman últimas clases." },
+    { label: "🌟 Muestra PEC", cat: "normal", desc: "Actividad Oficial SEMS #09: Presentación Comunitaria de Proyectos Transversales (PEC) y fin del 3er Parcial." }
+  ],
   "2026-12-18": [
     { label: "🎄 Festejo Navidad (09:00 h · Rincón del Alma)", cat: "normal", desc: "Festejo de Navidad del personal CEB 5/4 programado promedio 09:00 AM en Restaurant Rincón del Alma Buffet." },
     { label: "🎄 Vacaciones Invierno", cat: "holiday", desc: "Inicia el Receso Vacacional Decembrino de Invierno (18 Dic 2026 al 05 Ene 2027)." }
@@ -4079,6 +4098,7 @@ const WEEK_VIEWS = {
     highlight: "Mié 09 Entrega PEC · Vie 11 Límite PEC TV · Eval P3: 9–15 Dic · SIPINNA 3ros y 5tos",
     days: [
       { name: "Lunes", date: "07 Dic", isToday: false, isHoliday: false, events: [
+        { title: "🎒 Ventana Sorpresa: Revisión de Útiles (07–11 Dic)", sub: "07:00–08:40 h (aviso 07:00 h · 3 grupos aleatorios 1º, 3º y 5º con Momento Pedagógico; resto clase normal).", cat: "meeting", priority: "high", shift: "Ambos turnos", tag: "Sorpresa S15" },
         { title: "🛡️ SIPINNA: M303-M304 (07:00) y V307-V308 (17:00)", sub: "Proyecto Entornos Escolares Seguros + Psicoterapia Padres y Estudiantes (Sala Audiovisual).", cat: "parents", priority: "high", shift: "M303-304 / V307-308", tag: "SIPINNA" },
         { title: "Cierre de Progresiones Bloque III", sub: "Conclusión de contenidos programáticos", cat: "normal", priority: "normal", shift: "Ambos turnos" }
       ] },
@@ -4094,10 +4114,10 @@ const WEEK_VIEWS = {
       { name: "Jueves", date: "10 Dic", isToday: false, isHoliday: false, events: [
         { title: "🛡️ SIPINNA: M501-M502 (07:00) y V509-V508 (17:00)", sub: "Proyecto Entornos Escolares Seguros + Psicoterapia Padres y Estudiantes (Sala Audiovisual).", cat: "parents", priority: "high", shift: "M501-502 / V509-508", tag: "SIPINNA" },
         { title: "📝 Tercera Evaluación Parcial (P3 · Día 2)", sub: "Segunda jornada de evaluación P3", cat: "exam", priority: "high", shift: "Ambos turnos", tag: "Exámenes P3" },
-        { title: "✍️ Inicia Entrega, Retroalimentación y Firma P3", sub: "Calificación P3, promedio de parciales y firma de aceptación en sesión siguiente (10 al 16 Dic)", cat: "pace", priority: "normal", shift: "Ambos turnos", tag: "Firma P3" }
+        { title: "✍️ Inicia Entrega, Retroalimentación y Firma P3", sub: "Calificación P3 al día siguiente y firma de conformidad (va a Global quien repruebe el promedio de los 3 parciales)", cat: "pace", priority: "normal", shift: "Ambos turnos", tag: "Firma P3" }
       ] },
       { name: "Viernes", date: "11 Dic", isToday: false, isHoliday: false, events: [
-        { title: "🔭 Noche de Estrellas (17:00–23:00 h)", sub: "Día Int. de la Discapacidad (CAED / Sembradores de Estrellas): Inaug. 17:10, Charlas, LSM, Cultura Maya, Danza 19:00, Fútbol inclusivo 19:15, Sensorama y Observación nocturna.", cat: "normal", priority: "high", shift: "17:00 a 23:00 h", tag: "CAED / Astronomía" },
+        { title: "🔭 Noche de Estrellas (17:00–23:00 h)", sub: "Salida/suspensión clases TV a las 16:40 h. CAED / Sembradores de Estrellas: Inaug. 17:10, Charlas, LSM, Cultura Maya, Danza 19:00, Fútbol inclusivo 19:15, Sensorama y Observación nocturna.", cat: "normal", priority: "high", shift: "17:00 a 23:00 h", tag: "CAED / Astronomía" },
         { title: "🛡️ SIPINNA: M503-M504 (07:00–08:30 h)", sub: "Proyecto Entornos Escolares Seguros + Psicoterapia Padres y Estudiantes (Sala Audiovisual).", cat: "parents", priority: "high", shift: "☀️ M503-M504", tag: "SIPINNA" },
         { title: "⚠️ Límite Registro Calificaciones PEC (TV)", sub: "Evaluar y capturar 3er Parcial en plataforma PEC (Rúbrica oficial 8 criterios × 0.25 = 2.0 pts).", cat: "pace", priority: "high", shift: "🌙 Turno Vespertino", tag: "Plataforma PEC" },
         { title: "📝 Tercera Evaluación Parcial (P3 · Día 3)", sub: "Tercera jornada de evaluación + retroalimentación y firma de grupos evaluados", cat: "exam", priority: "high", shift: "Ambos turnos", tag: "Exámenes P3" }
@@ -4107,20 +4127,22 @@ const WEEK_VIEWS = {
   "S16": {
     weekNum: "Semana 16",
     range: "14 al 18 de Diciembre de 2026",
-    title: "Cierre P3 (14–15 Dic), Firmas (al 16 Dic), Fin de Listas, Muestra PEC y Festejo",
-    highlight: "Lun 14 cierre SIPINNA y P3 Día 4 · Mar 15 fin P3 · Mié 16 firmas/listas · Jue 17 PEC · Vie 18 Festejo",
+    title: "Cierre P3 (14–15 Dic), Capacitación ABC (14 Dic), Firmas, Muestra PEC y Evento Navideño (17 Dic)",
+    highlight: "Lun 14 ABC Emociones (12:00 h) · Mar 15 fin P3 · Mié 16 firmas/listas · Jue 17 Evento Navideño/PEC · Vie 18 Festejo",
     days: [
       { name: "Lunes", date: "14 Dic", isToday: false, isHoliday: false, events: [
+        { title: "💚 Capacitación «El ABC de las Emociones» (12:00–14:00 h)", sub: "Psicóloga de Enlace Educativo en Sala Audiovisual. Grupos salen a las 11:50 h (se suspende última hora TM).", cat: "meeting", priority: "high", shift: "12:00–14:00 h", tag: "Capacitación" },
         { title: "🛡️ SIPINNA (Cierre): M505-M506 (07:00) y V309-V310 (17:00)", sub: "Cierre Ciclo Entornos Escolares Seguros + Psicoterapia Padres y Estudiantes (Sala Audiovisual).", cat: "parents", priority: "high", shift: "M505-506 / V309-310", tag: "SIPINNA" },
         { title: "📝 Tercera Evaluación Parcial (P3 · Día 4)", sub: "Cuarta jornada de evaluación P3 (corrección oficial 14 en lugar de 12 Dic)", cat: "exam", priority: "high", shift: "Ambos turnos", tag: "Exámenes P3" },
         { title: "✍️ Retroalimentación, Promedio y Firma P3", sub: "Entrega de calificaciones P3, promedio de parciales y aceptación firmada por estudiantes", cat: "pace", priority: "high", shift: "Ambos turnos", tag: "Firma P3" }
       ] },
       { name: "Martes", date: "15 Dic", isToday: false, isHoliday: false, events: [{ title: "📝 Tercera Evaluación Parcial (P3 · Día 5 / Cierre)", sub: "Oficio DE/279: Último día de aplicación de examen 3er parcial", cat: "exam", priority: "high", shift: "Ambos turnos", tag: "Fin P3" }] },
       { name: "Miércoles", date: "16 Dic", isToday: false, isHoliday: false, events: [
-        { title: "✍️ Cierre de Entrega, Retro y Firma de Aceptación P3", sub: "Último día (10 al 16 Dic) para entrega de P3, promedio de parciales y firma de estudiantes", cat: "pace", priority: "high", shift: "Ambos turnos", tag: "Cierre Firmas" },
+        { title: "✍️ Cierre de Entrega, Retro y Firma de Aceptación P3", sub: "Último día (10 al 16 Dic) para entrega de P3, promedio de parciales y firma de conformidad (Global si reprueba promedio)", cat: "pace", priority: "high", shift: "Ambos turnos", tag: "Cierre Firmas" },
         { title: "📋 FIN DE LISTAS DE ASISTENCIA Y CLASES REGULARES", sub: "Actividad SEMS #08: Conclusión formal de clases del Semestre A", cat: "normal", priority: "high", shift: "Plantel CEB 5/4", tag: "Hito SEMS" }
       ]},
       { name: "Jueves", date: "17 Dic", isToday: false, isHoliday: false, events: [
+        { title: "🎄 Evento Navideño CEB 5/4 (TM 08:00–10:40 h)", sub: "TM: 07:00–07:50 h 1ª clase · 08:00–10:40 h Evento Navideño, seguido de receso · 11:50 h en adelante retoman últimas clases.", cat: "normal", priority: "high", shift: "☀️ TM 08:00–10:40", tag: "Navidad" },
         { title: "🌟 MUESTRA INSTITUCIONAL PEC Y FIN 3ER PARCIAL", sub: "Presentación comunitaria de proyectos transversales PEC", cat: "union", priority: "high", shift: "Ambos turnos", tag: "Muestra PEC" }
       ]},
       { name: "Viernes", date: "18 Dic", isToday: false, isHoliday: true, events: [

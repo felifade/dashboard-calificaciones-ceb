@@ -1938,4 +1938,16 @@ CATEGORIES:🎄 EVENTO NAVIDEÑO,MUESTRA PEC,COMUNIDAD ESCOLAR
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-capsulas-sems-tutoria-20261207@ceb54.dgb.edu.mx
+DTSTAMP:20261203T083000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:📸 CEB 5/4 (Tutores V110): Límite Evidencia Difusión Cápsulas SEMS
+DESCRIPTION:Remitir por correo evidencia fotográfica de difusión o actividad con grupo tutorado (V110) de las 2 cápsulas SEMS (16 días de activismo):\n1) Mi sexualidad, mis derechos: https://www.youtube.com/watch?v=U-ix5nItwjY\n2) Salud sexual sin barreras: https://www.youtube.com/watch?v=YAPhQAXksRw&list=PLB7sdZUocojQ&index=33
+LOCATION:Correo Institucional · Tutorías CEB 5/4
+CATEGORIES:🧡 TUTORÍAS,SEMS,EVIDENCIAS
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
 END:VCALENDAR

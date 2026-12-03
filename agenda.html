@@ -2744,7 +2744,7 @@
       </div>
     </section>
 
-    <!-- TAB PANE 5: AUDITORÍA DE CORREOS Y OFICIOS (37) -->
+    <!-- TAB PANE 5: AUDITORÍA DE CORREOS Y OFICIOS (38) -->
 <section class="tab-pane" id="pane-audit">
       <div class="audit-container" id="auditEmailsContainer">
         <!-- Inyectado por JS -->
@@ -3018,6 +3018,16 @@
   <script>
     // Inyección de Datos Extraídos
     const AUDIT_EMAILS = [
+      {
+        id: 38,
+        date: "03 de Diciembre de 2026",
+        sender: "Subsecretaría de Educación Media Superior / Tutorías CEB 5/4",
+        title: "🎬 Tutores: Difusión Cápsulas SEMS Derechos Sexuales (Límite Evidencia: Lun 07 Dic)",
+        req: "Compartir con grupo tutorado (V110) 2 cápsulas SEMS (16 días de activismo): 1) Mi sexualidad, mis derechos (https://www.youtube.com/watch?v=U-ix5nItwjY) y 2) Salud sexual sin barreras (https://www.youtube.com/watch?v=YAPhQAXksRw&list=PLB7sdZUocojQ&index=33). Remitir evidencia fotográfica por correo a más tardar el lunes 7 de diciembre de 2026.",
+        delivery: "Correo institucional · A más tardar Lunes 07 de Diciembre de 2026",
+        status: "Por Difundir (Límite 07 Dic)",
+        ref: "Comunicado Tutores SEMS"
+      },
       {
         id: 37,
         date: "02 de Diciembre de 2026 (Reunión Extraordinaria)",
@@ -3572,6 +3582,7 @@
         events: [
           { date: "07–11 Dic (Sorpresa · 07:00–08:40 h)", text: "🎒 Revisión de Útiles Escolares (aviso docente 07:00 h · 3 grupos aleatorios 1º, 3º y 5º con Momento Pedagógico; resto clase normal y canalización de nerviosos/baño con mochila)", cat: "union", shift: "ALL", ref: "Acuerdo Reunión 02-Dic" },
           { date: "Lun 07–Mar 08 Dic", text: "Cierre de progresiones académicas del Bloque III", cat: "normal", shift: "ALL", ref: "S15 Oficial" },
+          { date: "Lun 07 Dic (Límite)", text: "📸 Entrega por correo de evidencia fotográfica: difusión cápsulas SEMS Derechos Sexuales (Tutores · V110)", cat: "normal", shift: "Tutores", ref: "SEMS / Tutorías" },
           { date: "Mié 09 Dic (08:00–11:40 h)", text: "🌟 DÍA DE ENTREGA FINAL PEC: TM Tianguis Artesanal «Manos que tejen PAZ» (08:00 arreglo, 09:00 inaug., 09:00–11:40 venta [Comisión Felipe], 11:40 limpieza) · TV Entrega digital cortometraje «Raíces que permanecen»", cat: "normal", shift: "ALL", ref: "PEC / PAEC" },
           { date: "Mié 09–Vie 11 Dic", text: "📝 EVALUACIÓN DE 3ER PARCIAL (9, 10, 11, 14 y 15 de Diciembre)", cat: "exam", shift: "ALL", ref: "Oficio DE/279" },
           { date: "Vie 11 Dic (Límite)", text: "⚠️ Límite Registro de Calificaciones PEC (Turno Vespertino): evaluar y capturar en plataforma PEC (Rúbrica 8 criterios × 0.25 = 2.0 pts)", cat: "pace", shift: "TV", ref: "Plataforma PEC" },
@@ -3762,6 +3773,7 @@
     { label: "💚 Cierre ABC Emociones", cat: "normal", desc: "Fecha límite de carga y concentración de evidencias de El ABC de las Emociones en Google Drive institucional." }
   ],
   "2026-12-07": [
+    { label: "📸 Límite Evidencia Cápsulas SEMS", cat: "normal", desc: "Fecha límite para tutores: enviar por correo evidencia fotográfica de difusión con grupo tutorado (V110) de 2 cápsulas SEMS: 'Mi sexualidad, mis derechos' (https://www.youtube.com/watch?v=U-ix5nItwjY) y 'Salud sexual sin barreras' (https://www.youtube.com/watch?v=YAPhQAXksRw&list=PLB7sdZUocojQ&index=33)." },
     { label: "🎒 Ventana Revisión Útiles (S15)", cat: "union", desc: "Semana 15 (7–11 Dic, día sorpresa): aviso docente a las 07:00 h; revisión de 07:00 a 08:40 h en 3 grupos aleatorios (1º, 3º y 5º) con Momento Pedagógico. Resto en clase normal; canalizar nerviosos/baño con mochila." },
     { label: "🛡️ SIPINNA: M303-M304 (07:00) / V307-V308 (17:00)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» en Sala Audiovisual: TM M303-M304 (07:00–08:30 h) · TV V307-V308 (17:00–18:30 h)." }
   ],
@@ -4098,6 +4110,7 @@ const WEEK_VIEWS = {
     highlight: "Mié 09 Entrega PEC · Vie 11 Límite PEC TV · Eval P3: 9–15 Dic · SIPINNA 3ros y 5tos",
     days: [
       { name: "Lunes", date: "07 Dic", isToday: false, isHoliday: false, events: [
+        { title: "📸 Límite Evidencia Cápsulas SEMS (Tutores)", sub: "Enviar por correo evidencia fotográfica de difusión en grupo tutorado (V110) de cápsulas de derechos sexuales SEMS.", cat: "normal", priority: "high", shift: "Tutores (V110)", tag: "Límite Correo" },
         { title: "🎒 Ventana Sorpresa: Revisión de Útiles (07–11 Dic)", sub: "07:00–08:40 h (aviso 07:00 h · 3 grupos aleatorios 1º, 3º y 5º con Momento Pedagógico; resto clase normal).", cat: "meeting", priority: "high", shift: "Ambos turnos", tag: "Sorpresa S15" },
         { title: "🛡️ SIPINNA: M303-M304 (07:00) y V307-V308 (17:00)", sub: "Proyecto Entornos Escolares Seguros + Psicoterapia Padres y Estudiantes (Sala Audiovisual).", cat: "parents", priority: "high", shift: "M303-304 / V307-308", tag: "SIPINNA" },
         { title: "Cierre de Progresiones Bloque III", sub: "Conclusión de contenidos programáticos", cat: "normal", priority: "normal", shift: "Ambos turnos" }

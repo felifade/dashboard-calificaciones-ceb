@@ -1950,4 +1950,52 @@ CATEGORIES:🧡 TUTORÍAS,SEMS,EVIDENCIAS
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-s15-encuestas-docente-20261207@ceb54.dgb.edu.mx
+DTSTAMP:20261207T074600Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:📊 CEB 5/4: Inician Encuestas Desempeño Docente (Lab. Informática) y Obra Teatro TV (13:00–14:00 h)
+DESCRIPTION:Nota Informativa Semana 15:\n- Inicia aplicación de Encuestas al desempeño docente en laboratorios de informática.\n- Obra de teatro y comunicación monólogo (13:00 a 14:00 h TV · 3er semestre TV y grupo 509).
+LOCATION:Laboratorios de Informática / Plantel CEB 5/4
+CATEGORIES:📊 ENCUESTAS,INFORMÁTICA,CULTURA
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-s15-conversatorio-lectura-20261209@ceb54.dgb.edu.mx
+DTSTAMP:20261207T074600Z
+DTSTART:20261209T230000Z
+DTEND:20261210T000000Z
+SUMMARY:📚 CEB 5/4: Conversatorio Clubes de Lectura «Electrocauterización» (17:00 h YouTube)
+DESCRIPTION:Conversatorio de los Clubes de Lectura: 'Electrocauterización. Algo como una llaga' con Anaclara Muro a las 17:00 h.\nTransmisión en vivo: https://www.youtube.com/live/bMTor3CBGqI?si=rHKCIdC5bt3ctdUE
+LOCATION:YouTube Live · Clubes de Lectura
+CATEGORIES:📚 LECTURA,EVENTO CULTURAL
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-s15-ddhh-20261210@ceb54.dgb.edu.mx
+DTSTAMP:20261207T074600Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:⚖️ CEB 5/4: Día Internacional de los Derechos Humanos
+DESCRIPTION:Conmemoración del Día Internacional de los Derechos Humanos (actividades de participación se indicarán por correo).
+LOCATION:Plantel CEB 5/4
+CATEGORIES:⚖️ DERECHOS HUMANOS,EFEMÉRIDE
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-s15-en-linea-admin-20261211@ceb54.dgb.edu.mx
+DTSTAMP:20261207T074600Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:💻 CEB 5/4: Actividades en Línea / 🎉 Día del Personal Administrativo
+DESCRIPTION:Viernes 11 de Diciembre (Nota Informativa Semana 15):\n- Actividades académicas en línea o a distancia según requiera cada docente.\n- Festejo del Día del Personal Administrativo.\n- Noche de Estrellas CAED (17:00–23:00 h).
+LOCATION:En línea / Plantel CEB 5/4
+CATEGORIES:💻 EN LÍNEA,🎉 DÍA ADMINISTRATIVO,SUBDIRECCIÓN ACADÉMICA
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
 END:VCALENDAR

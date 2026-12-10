@@ -1998,4 +1998,16 @@ CATEGORIES:💻 EN LÍNEA,🎉 DÍA ADMINISTRATIVO,SUBDIRECCIÓN ACADÉMICA
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-lista-clubes-talleres-20261211@ceb54.dgb.edu.mx
+DTSTAMP:20261210T154500Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:📋 CEB 5/4: Límite Lista de Participantes Clubes y Talleres
+DESCRIPTION:Fecha límite (viernes 11 de diciembre) para quienes impartieron algún club o taller.\nEnviar al correo de Subdirección Académica o vía WhatsApp al Mtro. Miguel Ángel Cervantes:\n- Grupo\n- Nombre del club o taller\n- Nombre de los estudiantes participantes
+LOCATION:Subdirección Académica / WhatsApp Mtro. Miguel Ángel Cervantes
+CATEGORIES:📋 CLUBES Y TALLERES,SUBDIRECCIÓN ACADÉMICA,LÍMITE
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
 END:VCALENDAR

@@ -2744,7 +2744,7 @@
       </div>
     </section>
 
-    <!-- TAB PANE 5: AUDITORÍA DE CORREOS Y OFICIOS (41) -->
+    <!-- TAB PANE 5: AUDITORÍA DE CORREOS Y OFICIOS (42) -->
 <section class="tab-pane" id="pane-audit">
       <div class="audit-container" id="auditEmailsContainer">
         <!-- Inyectado por JS -->
@@ -3018,6 +3018,16 @@
   <script>
     // Inyección de Datos Extraídos
     const AUDIT_EMAILS = [
+      {
+        id: 42,
+        date: "10 de Diciembre de 2026",
+        sender: "Subdirección Académica / Mtro. Miguel Ángel Cervantes",
+        title: "📋 Límite Entrega Lista de Participantes de Clubes y Talleres (Vie 11 Dic)",
+        req: "A quienes impartieron algún club o taller, enviar a más tardar el viernes 11 de diciembre la lista de estudiantes que participaron activamente (Grupo, Nombre del club o taller, Nombre de los estudiantes participantes) al correo de Subdirección Académica o vía WhatsApp al Mtro. Miguel Ángel Cervantes.",
+        delivery: "Correo Subdirección Académica o WhatsApp (Mtro. Miguel Ángel Cervantes) · Límite: Vie 11 Dic",
+        status: "Pendiente (Límite Vie 11 Dic)",
+        ref: "Aviso Clubes y Talleres"
+      },
       {
         id: 41,
         date: "10 de Diciembre de 2026",
@@ -3618,7 +3628,7 @@
           { date: "Mié 09 Dic (17:00 h)", text: "📚 Conversatorio Clubes de Lectura: «Electrocauterización. Algo como una llaga» con Anaclara Muro (YouTube Live)", cat: "normal", shift: "ALL", ref: "Nota S15" },
           { date: "Mié 09–Vie 11 Dic", text: "📝 EVALUACIÓN DE 3ER PARCIAL (9, 10, 11, 14 y 15 de Diciembre)", cat: "exam", shift: "ALL", ref: "Oficio DE/279" },
           { date: "Jue 10 Dic", text: "⚖️ Día Internacional de los Derechos Humanos (actividades por correo)", cat: "normal", shift: "ALL", ref: "Nota S15" },
-          { date: "Vie 11 Dic", text: "💻 Actividades en línea / a distancia (según docente) · 🎉 Día del Personal Administrativo · ⚠️ Límite Registro PEC (TV)", cat: "union", shift: "ALL", ref: "Nota S15" },
+          { date: "Vie 11 Dic", text: "💻 Actividades en línea / a distancia (según docente) · 🎉 Día del Personal Administrativo · ⚠️ Límite Registro PEC (TV) · 📋 Límite Lista Clubes/Talleres (Subdir. / Mtro. Miguel Ángel Cervantes)", cat: "union", shift: "ALL", ref: "Nota S15 / Aviso" },
           { date: "Vie 11 Dic (17:00–23:00 h)", text: "🔭 Noche de Estrellas — Día Int. de la Discapacidad (Salida/suspensión clases TV 16:40 h · CAED / Sembradores de Estrellas)", cat: "normal", shift: "ALL", ref: "CAED / Dirección" },
           { date: "Jue 10–Mié 16 Dic", text: "✍️ Entrega/retroalimentación P3 al día siguiente, firma de conformidad del estudiante (va a Global quien repruebe el promedio de los 3 parciales)", cat: "pace", shift: "ALL", ref: "Oficio DE/279" }
         ]
@@ -3829,6 +3839,7 @@
     { label: "✍️ Inicia Retro y Firma P3", cat: "pace", desc: "Oficio DE/279: Entrega, retroalimentación de calificación P3 al día siguiente y firma de conformidad (va a Global quien repruebe el promedio de los 3 parciales)." }
   ],
   "2026-12-11": [
+    { label: "📋 Límite Lista Clubes/Talleres", cat: "pace", desc: "A más tardar hoy viernes 11 de diciembre: enviar lista de estudiantes participantes en clubes o talleres (Grupo, Nombre del club/taller, Estudiantes) al correo de Subdirección Académica o vía WhatsApp al Mtro. Miguel Ángel Cervantes." },
     { label: "💻 Actividades en Línea / Día Admin", cat: "union", desc: "Actividades académicas en línea o a distancia según requiera cada docente · Festejo del Día del Personal Administrativo." },
     { label: "🔭 Noche de Estrellas (17:00–23:00 h)", cat: "normal", desc: "Noche de Estrellas (Día Int. de la Discapacidad) — Salida/suspensión clases TV 16:40 h. CAED, CEB 5/4 y Club Sembradores de Estrellas: 17:00 Registro, 17:10 Inauguración (Mtra. Maribel), Charlas inclusión y astronomía, LSM, Cultura Maya (18:45), Danza Maya (19:00), Fútbol inclusivo (19:15), Sensorama y Observación nocturna (19:00–23:00), Sorpresa (21:00)." },
     { label: "🛡️ SIPINNA: M503-M504 (07:00–08:30 h)", cat: "parents", desc: "Ciclo SIPINNA «Entornos Escolares Seguros» en Sala Audiovisual: TM M503-M504 (07:00–08:30 h)." },
@@ -4176,6 +4187,7 @@ const WEEK_VIEWS = {
         { title: "✍️ Inicia Entrega, Retroalimentación y Firma P3", sub: "Calificación P3 al día siguiente y firma de conformidad (va a Global quien repruebe el promedio de los 3 parciales)", cat: "pace", priority: "normal", shift: "Ambos turnos", tag: "Firma P3" }
       ] },
       { name: "Viernes", date: "11 Dic", isToday: false, isHoliday: false, events: [
+        { title: "📋 Límite Lista de Clubes y Talleres", sub: "Enviar Grupo, Nombre del club/taller y Estudiantes participantes a Subdirección Académica o vía WhatsApp al Mtro. Miguel Ángel Cervantes.", cat: "pace", priority: "high", shift: "Docentes Club/Taller", tag: "Límite Hoy" },
         { title: "💻 Trabajo en Línea / 🎉 Día del Personal Administrativo", sub: "Actividades académicas en línea o a distancia según requiera cada docente · Festejo del Personal Administrativo.", cat: "union", priority: "high", shift: "En línea / Admin", tag: "En línea / Admin" },
         { title: "🔭 Noche de Estrellas (17:00–23:00 h)", sub: "Salida/suspensión clases TV a las 16:40 h. CAED / Sembradores de Estrellas: Inaug. 17:10, Charlas, LSM, Cultura Maya, Danza 19:00, Fútbol inclusivo 19:15, Sensorama y Observación nocturna.", cat: "normal", priority: "high", shift: "17:00 a 23:00 h", tag: "CAED / Astronomía" },
         { title: "🛡️ SIPINNA: M503-M504 (07:00–08:30 h)", sub: "Proyecto Entornos Escolares Seguros + Psicoterapia Padres y Estudiantes (Sala Audiovisual).", cat: "parents", priority: "high", shift: "☀️ M503-M504", tag: "SIPINNA" },

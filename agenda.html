@@ -2744,7 +2744,7 @@
       </div>
     </section>
 
-    <!-- TAB PANE 5: AUDITORÍA DE CORREOS Y OFICIOS (40) -->
+    <!-- TAB PANE 5: AUDITORÍA DE CORREOS Y OFICIOS (41) -->
 <section class="tab-pane" id="pane-audit">
       <div class="audit-container" id="auditEmailsContainer">
         <!-- Inyectado por JS -->
@@ -3018,6 +3018,16 @@
   <script>
     // Inyección de Datos Extraídos
     const AUDIT_EMAILS = [
+      {
+        id: 41,
+        date: "10 de Diciembre de 2026",
+        sender: "Enlace Educativo Hidalgo / Dirección CEB 5/4",
+        title: "💚 Jornada Estatal de Sensibilización: «El ABC de las Emociones» (Lun 14 Dic · 11:50 a 13:50 h)",
+        req: "Jornada Estatal de Sensibilización dirigida a Planteles Federales de EMS de Hidalgo en el marco de «El ABC de las Emociones: Salud Mental para las y los Jóvenes». Imparte: Dra. Rosalba del Ángel Zúñiga; dirige: oficina de Enlace Educativo a cargo del Dr. José Nereo Lugo Moreno. Horario: Lunes 14 de diciembre de 11:50 a 13:50 h (tomar previsiones respecto a exámenes P3 y actividades académicas).",
+        delivery: "Plantel CEB 5/4 (Sala Audiovisual) · Lunes 14 de Diciembre (11:50–13:50 h)",
+        status: "Programado (Lun 14 Dic)",
+        ref: "Enlace Educativo / ABC Emociones"
+      },
       {
         id: 40,
         date: "07 de Diciembre de 2026",
@@ -3616,7 +3626,7 @@
       {
         num: "Semana 16", dates: "14 al 18 de Diciembre 2026", title: "📝 Cierre P3, Capacitación ABC (14 Dic), Firmas, Muestra PEC y Evento Navideño (17 Dic)", block: "🔴 Bloque III: Tercer Parcial y Muestra PEC (16 Nov – 17 Dic 2026)", isPast: false,
         events: [
-          { date: "Lun 14 Dic (12:00–14:00 h)", text: "💚 Capacitación Docente «El ABC de las Emociones» (Psicóloga Enlace Educativo · Sala Audiovisual · Grupos salen 11:50 h, se suspende última hora TM)", cat: "union", shift: "ALL", ref: "Enlace Educativo" },
+          { date: "Lun 14 Dic (11:50–13:50 h)", text: "💚 Jornada Estatal de Sensibilización «El ABC de las Emociones: Salud Mental» (Dra. Rosalba del Ángel Zúñiga / Enlace Educativo Dr. José Nereo Lugo Moreno · Sala Audiovisual · Previsión exámenes P3)", cat: "union", shift: "ALL", ref: "Enlace Educativo" },
           { date: "Lun 14 y Mar 15 Dic", text: "📝 Conclusión de Evaluación del 3er Parcial (Días 4 y 5 · 14 y 15 de Diciembre)", cat: "exam", shift: "ALL", ref: "Oficio DE/279" },
           { date: "Lun 14–Mié 16 Dic", text: "✍️ Entrega, retroalimentación P3, promedio de parciales y firma de conformidad (Global solo si reprueba promedio de los 3 parciales)", cat: "pace", shift: "ALL", ref: "Oficio DE/279" },
           { date: "Mié 16 Dic", text: "🛑 FIN DE CLASES PARA LISTAS DE ASISTENCIA (Cierre oficial docente)", cat: "pace", shift: "ALL", ref: "Act. Oficial #08" },
@@ -3826,7 +3836,7 @@
     { label: "📝 Examen P3 (Día 3)", cat: "exam", desc: "Tercera jornada de evaluación del 3er parcial y retroalimentación/firma de sesiones previas." }
   ],
   "2026-12-14": [
-    { label: "💚 Capacitación ABC Emociones (12:00–14:00 h)", cat: "union", desc: "Capacitación docente «El ABC de las Emociones» por psicóloga de Enlace Educativo en Sala Audiovisual (12:00–14:00 h). Grupos salen a las 11:50 h (se suspende última hora TM)." },
+    { label: "💚 Jornada ABC Emociones (11:50–13:50 h)", cat: "union", desc: "Jornada Estatal de Sensibilización «El ABC de las Emociones: Salud Mental para las y los Jóvenes» (Dra. Rosalba del Ángel Zúñiga · Enlace Educativo Dr. José Nereo Lugo Moreno) en Sala Audiovisual de 11:50 a 13:50 h. Tomar previsiones para exámenes P3." },
     { label: "🛡️ SIPINNA: M505-M506 (07:00) / V309-V310 (17:00)", cat: "parents", desc: "Cierre Ciclo SIPINNA «Entornos Escolares Seguros» en Sala Audiovisual: TM M505-M506 (07:00–08:30 h) · TV V309-V310 (17:00–18:30 h)." },
     { label: "📝 Examen P3 (Día 4)", cat: "exam", desc: "Cuarta fecha oficial de evaluación del 3er parcial (9, 10, 11, 14 y 15 de diciembre · Oficio DE/279)." },
     { label: "✍️ Retro y Firma P3", cat: "pace", desc: "Entrega, retroalimentación, promedio de parciales y aceptación firmada por estudiantes." }
@@ -4181,7 +4191,7 @@ const WEEK_VIEWS = {
     highlight: "Lun 14 ABC Emociones (12:00 h) · Mar 15 fin P3 · Mié 16 firmas/listas · Jue 17 Evento Navideño/PEC · Vie 18 Festejo",
     days: [
       { name: "Lunes", date: "14 Dic", isToday: false, isHoliday: false, events: [
-        { title: "💚 Capacitación «El ABC de las Emociones» (12:00–14:00 h)", sub: "Psicóloga de Enlace Educativo en Sala Audiovisual. Grupos salen a las 11:50 h (se suspende última hora TM).", cat: "meeting", priority: "high", shift: "12:00–14:00 h", tag: "Capacitación" },
+        { title: "💚 Jornada Estatal «El ABC de las Emociones» (11:50–13:50 h)", sub: "Imparte Dra. Rosalba del Ángel Zúñiga (Enlace Educativo Dr. José Nereo Lugo Moreno). Tomar previsiones para exámenes P3.", cat: "meeting", priority: "high", shift: "11:50–13:50 h", tag: "Enlace Educativo" },
         { title: "🛡️ SIPINNA (Cierre): M505-M506 (07:00) y V309-V310 (17:00)", sub: "Cierre Ciclo Entornos Escolares Seguros + Psicoterapia Padres y Estudiantes (Sala Audiovisual).", cat: "parents", priority: "high", shift: "M505-506 / V309-310", tag: "SIPINNA" },
         { title: "📝 Tercera Evaluación Parcial (P3 · Día 4)", sub: "Cuarta jornada de evaluación P3 (corrección oficial 14 en lugar de 12 Dic)", cat: "exam", priority: "high", shift: "Ambos turnos", tag: "Exámenes P3" },
         { title: "✍️ Retroalimentación, Promedio y Firma P3", sub: "Entrega de calificaciones P3, promedio de parciales y aceptación firmada por estudiantes", cat: "pace", priority: "high", shift: "Ambos turnos", tag: "Firma P3" }

@@ -1916,13 +1916,13 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ceb54-2627-capacitacion-abc-emociones-20261214@ceb54.dgb.edu.mx
-DTSTAMP:20261202T193000Z
-DTSTART:20261214T180000Z
-DTEND:20261214T200000Z
-SUMMARY:💚 CEB 5/4: Capacitación Docente «El ABC de las Emociones» (12:00–14:00 h)
-DESCRIPTION:Oficina de Enlace Educativo (Psicóloga).\n- Horario: 12:00 a 14:00 h en Sala Audiovisual.\n- Ajuste escolar: Grupos salen a las 11:50 h (se suspende última hora TM para asistencia docente en turno).
+DTSTAMP:20261210T094100Z
+DTSTART:20261214T175000Z
+DTEND:20261214T195000Z
+SUMMARY:💚 CEB 5/4: Jornada Estatal «El ABC de las Emociones» (11:50–13:50 h)
+DESCRIPTION:Jornada Estatal de Sensibilización dirigida a Planteles Federales EMS Hidalgo («El ABC de las Emociones: Salud Mental para las y los Jóvenes»).\n- Imparte: Dra. Rosalba del Ángel Zúñiga.\n- Dirige: Oficina de Enlace Educativo (Dr. José Nereo Lugo Moreno).\n- Horario: 11:50 a 13:50 h. Tomar previsiones para aplicación de exámenes P3 y actividades académicas.
 LOCATION:Sala Audiovisual · CEB 5/4
-CATEGORIES:💚 CAPACITACIÓN DOCENTE,ABC EMOCIONES,ACCIÓN TUTORIAL
+CATEGORIES:💚 CAPACITACIÓN DOCENTE,ABC EMOCIONES,ENLACE EDUCATIVO
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT

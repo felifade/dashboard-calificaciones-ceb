@@ -844,10 +844,12 @@
                 let p2_tot = aplicarReglaRedondeoDGB(c(row[13]));
                 let p3_tot = aplicarReglaRedondeoDGB(c(row[19]));
                 let glo_raw = c(row[21]);
+                let tot_final_raw = c(row[22]); // Columna W (TOTAL / Total Final)
 
                 let partials = [p1_tot, p2_tot, p3_tot].filter(v => v !== null);
                 let prom_sem = partials.length ? aplicarReglaRedondeoDGB(partials.reduce((a,b)=>a+b,0) / partials.length) : null;
-                let val_final = glo_raw !== null ? aplicarReglaRedondeoDGB(glo_raw) : null;
+                let total_final = tot_final_raw !== null ? aplicarReglaRedondeoDGB(tot_final_raw) : null;
+                let val_final = total_final !== null ? total_final : (glo_raw !== null ? aplicarReglaRedondeoDGB(glo_raw) : null);
                 let ref_riesgo = val_final !== null ? val_final : prom_sem;
 
                 parsed.push({
@@ -860,6 +862,8 @@
                     p1: { w1: c(row[3]), w2: c(row[4]), w3: c(row[5]), w4: c(row[6]), extra: c(row[6]), total: p1_tot, faltas: c(row[8]) },
                     p2: { w1: c(row[9]), w2: c(row[10]), w3: c(row[11]), w4: c(row[12]), extra: c(row[12]), total: p2_tot, faltas: c(row[14]) },
                     p3: { w1: c(row[15]), w2: c(row[16]), w3: c(row[17]), w4: c(row[18]), extra: c(row[18]), total: p3_tot, faltas: c(row[20]) },
+                    global_raw: glo_raw,
+                    total_final: total_final,
                     global: val_final,
                     nivel_riesgo: ref_riesgo !== null ? (ref_riesgo < 6.0 ? 'Alto' : (ref_riesgo < 7.0 ? 'Medio' : 'Bajo')) : 'Sin Evaluacion'
                 });
@@ -1403,8 +1407,11 @@
                     let promNum = null;
 
                     if (modoProm === 'con_promedio') {
-                        if (s.global !== null && s.global !== undefined && s.global !== '') {
-                            promNum = Number(s.global);
+                        const valFinal = (s.total_final !== null && s.total_final !== undefined && s.total_final !== '')
+                            ? s.total_final
+                            : s.global;
+                        if (valFinal !== null && valFinal !== undefined && valFinal !== '') {
+                            promNum = Number(valFinal);
                             promDisplay = promNum.toFixed(1).replace(/\.0$/, '');
                         } else if (validP.length === 3) {
                             promNum = calcDgbLocal(validP.reduce((a, b) => a + Number(b), 0) / 3);

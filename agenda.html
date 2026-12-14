@@ -2744,7 +2744,7 @@
       </div>
     </section>
 
-    <!-- TAB PANE 5: AUDITORÍA DE CORREOS Y OFICIOS (43) -->
+    <!-- TAB PANE 5: AUDITORÍA DE CORREOS Y OFICIOS (44) -->
 <section class="tab-pane" id="pane-audit">
       <div class="audit-container" id="auditEmailsContainer">
         <!-- Inyectado por JS -->
@@ -3018,6 +3018,16 @@
   <script>
     // Inyección de Datos Extraídos
     const AUDIT_EMAILS = [
+      {
+        id: 44,
+        date: "14 de Diciembre de 2026",
+        sender: "Subdirección / Dirección CEB 5/4",
+        title: "👨‍👩‍👧‍👦 Conferencia con Tutores y Estudiantes: Grupos 503 y 504 (Mar 15 Dic · 07:00 h)",
+        req: "El martes 15 de diciembre a las 07:00 AM se llevará a cabo conferencia con tutores (madres/padres) y estudiantes de los grupos 503 y 504.",
+        delivery: "Grupos 503 y 504 · Martes 15 de Diciembre (07:00 h)",
+        status: "Programado (Mar 15 Dic)",
+        ref: "Aviso Complementario S16"
+      },
       {
         id: 43,
         date: "14 de Diciembre de 2026",
@@ -3650,6 +3660,7 @@
           { date: "Lun 14 Dic", text: "🤝 Enlace CONAFE en Mpio. Francisco I. Madero (M303, M304 y 4 estudiantes de 5to de docencia · Coord. Mtra. Irma, Mtra. Carmen y Mtro. Yair)", cat: "normal", shift: "TM", ref: "Nota S16" },
           { date: "Lun 14 Dic (11:50–13:50 h)", text: "💚 Capacitación docente «El ABC de las Emociones» (Dra. Rosalba del Ángel Zúñiga / Enlace Educativo Dr. José Nereo Lugo Moreno · Sala Audiovisual · Previsión exámenes P3)", cat: "union", shift: "ALL", ref: "Nota S16 / Enlace" },
           { date: "Lun 14 y Mar 15 Dic", text: "📝 Conclusión de Evaluación del 3er Parcial (Cierre Mar 15 Dic · Oficio DE/279)", cat: "exam", shift: "ALL", ref: "Nota S16 / DE/279" },
+          { date: "Mar 15 Dic (07:00 h)", text: "👨‍👩‍👧‍👦 Conferencia con tutores y estudiantes de los grupos 503 y 504 (07:00 h)", cat: "parents", shift: "TM (503 y 504)", ref: "Aviso S16" },
           { date: "Lun 14–Mié 16 Dic", text: "✍️ Retroalimentación P3, promedio de parciales, firma de aceptación y asignación a Evaluaciones Globales con firmas de enterados", cat: "pace", shift: "ALL", ref: "Nota S16 / DE/279" },
           { date: "Mié 16 Dic", text: "🛑 FIN DE CLASES PARA LISTAS DE ASISTENCIA (Cierre oficial docente)", cat: "pace", shift: "ALL", ref: "Act. Oficial #08" },
           { date: "Jue 17 Dic (07:00–10:00 h)", text: "🎄 Eventos Navideños (07:00–10:00 h) + 🌟 PEC / Muestra de Proyectos Transversales y fin del 3er Parcial", cat: "normal", shift: "ALL", ref: "Nota S16 / Act. #09" },
@@ -3865,7 +3876,10 @@
     { label: "📝 Examen P3 (Día 4)", cat: "exam", desc: "Cuarta fecha oficial de evaluación del 3er parcial (9, 10, 11, 14 y 15 de diciembre · Oficio DE/279)." },
     { label: "✍️ Retro, Firma y Asignación Global", cat: "pace", desc: "Entrega, retroalimentación P3, asignación a estudiantes que presentarán Evaluaciones Globales y firmas de enterados." }
   ],
-  "2026-12-15": [{ label: "📝 Cierre Evaluación P3 (Día 5)", cat: "exam", desc: "Cierre de la evaluación del 3er parcial (9, 10, 11, 14 y 15 de diciembre · Nota S16 / Oficio DE/279)." }],
+  "2026-12-15": [
+    { label: "👨‍👩‍👧‍👦 Conferencia 503 y 504 (07:00 h)", cat: "parents", desc: "Conferencia con tutores y estudiantes de los grupos 503 y 504 a las 07:00 AM." },
+    { label: "📝 Cierre Evaluación P3 (Día 5)", cat: "exam", desc: "Cierre de la evaluación del 3er parcial (9, 10, 11, 14 y 15 de diciembre · Nota S16 / Oficio DE/279)." }
+  ],
   "2026-12-16": [
     { label: "🛑 FIN CLASES LISTAS", cat: "pace", desc: "Actividad Oficial SEMS #08: Fin formal de clases para listas de asistencia." },
     { label: "✍️ Retro P3, Firmas y Asignación Global", cat: "exam", desc: "Retroalimentación del 3er parcial, firma de aceptación por estudiantes, promedio de parciales y asignación de examen global." }
@@ -4222,7 +4236,10 @@ const WEEK_VIEWS = {
         { title: "📝 Tercera Evaluación Parcial (P3 · Día 4)", sub: "Cuarta jornada de evaluación P3 (corrección oficial 14 en lugar de 12 Dic).", cat: "exam", priority: "high", shift: "Ambos turnos", tag: "Exámenes P3" },
         { title: "✍️ Retroalimentación, Promedio, Global y Firmas", sub: "Retroalimentación P3 y asignación a estudiantes que presentarán Evaluaciones Globales, con firmas de enterados.", cat: "pace", priority: "high", shift: "Ambos turnos", tag: "Firma / Global" }
       ] },
-      { name: "Martes", date: "15 Dic", isToday: false, isHoliday: false, events: [{ title: "📝 Cierre de Evaluación del 3er Parcial (P3 · Día 5)", sub: "Nota S16 / Oficio DE/279: Último día de aplicación de evaluación del 3er parcial.", cat: "exam", priority: "high", shift: "Ambos turnos", tag: "Cierre P3" }] },
+      { name: "Martes", date: "15 Dic", isToday: false, isHoliday: false, events: [
+        { title: "👨‍👩‍👧‍👦 Conferencia Tutores y Estudiantes 503 y 504 (07:00 h)", sub: "Conferencia programada a las 07:00 AM con tutores y estudiantes de los grupos 503 y 504.", cat: "parents", priority: "high", shift: "☀️ 503 y 504 · 07:00 h", tag: "Conferencia" },
+        { title: "📝 Cierre de Evaluación del 3er Parcial (P3 · Día 5)", sub: "Nota S16 / Oficio DE/279: Último día de aplicación de evaluación del 3er parcial.", cat: "exam", priority: "high", shift: "Ambos turnos", tag: "Cierre P3" }
+      ] },
       { name: "Miércoles", date: "16 Dic", isToday: false, isHoliday: false, events: [
         { title: "✍️ Retroalimentación P3, Firmas y Asignación Global", sub: "Retroalimentación del 3er parcial, firma de aceptación por estudiantes, promedio de parciales y asignación de examen global.", cat: "pace", priority: "high", shift: "Ambos turnos", tag: "Firmas / Global" },
         { title: "📋 FIN DE LISTAS DE ASISTENCIA Y CLASES REGULARES", sub: "Actividad SEMS #08: Conclusión formal de clases del Semestre A", cat: "normal", priority: "high", shift: "Plantel CEB 5/4", tag: "Hito SEMS" }

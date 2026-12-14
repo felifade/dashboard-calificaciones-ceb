@@ -1345,6 +1345,7 @@
         async function generarListaOficialImprimible() {
             const grpSel = document.getElementById('listaOficialGrupo').value;
             const modo = document.getElementById('listaOficialModo').value;
+            const modoProm = document.getElementById('listaOficialPromedio') ? document.getElementById('listaOficialPromedio').value : 'blanco';
             const btn = document.getElementById('btnGenListaOficial');
 
             const grupos = grpSel === 'TODOS'
@@ -1401,12 +1402,14 @@
                     let promDisplay = '';
                     let promNum = null;
 
-                    if (s.global !== null && s.global !== undefined && s.global !== '') {
-                        promNum = Number(s.global);
-                        promDisplay = promNum.toFixed(1).replace(/\.0$/, '');
-                    } else if (validP.length === 3) {
-                        promNum = calcDgbLocal(validP.reduce((a, b) => a + Number(b), 0) / 3);
-                        promDisplay = promNum !== null ? promNum.toFixed(1).replace(/\.0$/, '') : '';
+                    if (modoProm === 'con_promedio') {
+                        if (s.global !== null && s.global !== undefined && s.global !== '') {
+                            promNum = Number(s.global);
+                            promDisplay = promNum.toFixed(1).replace(/\.0$/, '');
+                        } else if (validP.length === 3) {
+                            promNum = calcDgbLocal(validP.reduce((a, b) => a + Number(b), 0) / 3);
+                            promDisplay = promNum !== null ? promNum.toFixed(1).replace(/\.0$/, '') : '';
+                        }
                     }
 
                     let op1Cell = '';
@@ -1432,7 +1435,7 @@
                         if (fecha) {
                             obsCell = `Firma digital (${escapeHtmlText(fecha.split(' ')[0])})`;
                         }
-                    } else if (validP.length === 3 && promNum !== null && promNum < 7.0) {
+                    } else if (modoProm === 'con_promedio' && validP.length === 3 && promNum !== null && promNum < 7.0) {
                         obsCell = 'Presenta Evaluación final';
                     }
 
@@ -1685,11 +1688,18 @@
                     <option value="TODOS">Todos los grupos (101–111 · 1 página c/u)</option>
                 </select>
             </div>
+            <div style="margin-bottom:10px;">
+                <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:4px; text-transform:uppercase;">Columna Promedio</label>
+                <select id="listaOficialPromedio" style="width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1; font-size:13px; background:#f8fafc;">
+                    <option value="blanco" selected>✍️ En blanco (para anotar a mano al entregar)</option>
+                    <option value="con_promedio">🔢 Con promedio impreso</option>
+                </select>
+            </div>
             <div style="margin-bottom:16px;">
                 <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:4px; text-transform:uppercase;">Formato de firmas</label>
                 <select id="listaOficialModo" style="width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1; font-size:13px; background:#f8fafc;">
+                    <option value="papel" selected>📄 En blanco para firma autógrafa en papel</option>
                     <option value="digital">✍️ Con firmas digitales (incrustar PNG del portal)</option>
-                    <option value="papel">📄 En blanco para firma autógrafa en papel</option>
                 </select>
             </div>
             <div style="display:flex; gap:8px;">

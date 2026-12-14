@@ -2744,7 +2744,7 @@
       </div>
     </section>
 
-    <!-- TAB PANE 5: AUDITORÍA DE CORREOS Y OFICIOS (42) -->
+    <!-- TAB PANE 5: AUDITORÍA DE CORREOS Y OFICIOS (43) -->
 <section class="tab-pane" id="pane-audit">
       <div class="audit-container" id="auditEmailsContainer">
         <!-- Inyectado por JS -->
@@ -3018,6 +3018,16 @@
   <script>
     // Inyección de Datos Extraídos
     const AUDIT_EMAILS = [
+      {
+        id: 43,
+        date: "14 de Diciembre de 2026",
+        sender: "Subdirección (CEB 5/4)",
+        title: "📌 Nota Informativa | Actividades de la Semana (14 al 17 de Diciembre de 2026)",
+        req: "LUN 14: Conferencia con madres y padres de familia (07:00–08:30 h); Enlace CONAFE en Mpio. Francisco I. Madero con grupos M303, M304 y 4 estudiantes de 5to de docencia (coord. Mtra. Irma, Mtra. Carmen y Mtro. Yair); Capacitación docente ABC de las Emociones (11:50–13:50 h en Audiovisual); Continúan evaluaciones y retroalimentación P3, así como asignación a Evaluaciones Globales con firmas de enterados. MAR 15: Cierre de evaluación P3. MIÉ 16: Retroalimentación P3, firma de aceptación, promedio de parciales y asignación de examen global. JUE 17: Eventos Navideños (07:00–10:00 h) y PEC.",
+        delivery: "Personal Escolar · Plantel CEB 5/4",
+        status: "En curso (Semana Activa)",
+        ref: "Nota Informativa Semana 16"
+      },
       {
         id: 42,
         date: "10 de Diciembre de 2026",
@@ -3636,11 +3646,13 @@
       {
         num: "Semana 16", dates: "14 al 18 de Diciembre 2026", title: "📝 Cierre P3, Capacitación ABC (14 Dic), Firmas, Muestra PEC y Evento Navideño (17 Dic)", block: "🔴 Bloque III: Tercer Parcial y Muestra PEC (16 Nov – 17 Dic 2026)", isPast: false,
         events: [
-          { date: "Lun 14 Dic (11:50–13:50 h)", text: "💚 Jornada Estatal de Sensibilización «El ABC de las Emociones: Salud Mental» (Dra. Rosalba del Ángel Zúñiga / Enlace Educativo Dr. José Nereo Lugo Moreno · Sala Audiovisual · Previsión exámenes P3)", cat: "union", shift: "ALL", ref: "Enlace Educativo" },
-          { date: "Lun 14 y Mar 15 Dic", text: "📝 Conclusión de Evaluación del 3er Parcial (Días 4 y 5 · 14 y 15 de Diciembre)", cat: "exam", shift: "ALL", ref: "Oficio DE/279" },
-          { date: "Lun 14–Mié 16 Dic", text: "✍️ Entrega, retroalimentación P3, promedio de parciales y firma de conformidad (Global solo si reprueba promedio de los 3 parciales)", cat: "pace", shift: "ALL", ref: "Oficio DE/279" },
+          { date: "Lun 14 Dic (07:00–08:30 h)", text: "👨‍👩‍👧‍👦 Conferencia con madres y padres de familia (07:00–08:30 h · Cierre SIPINNA M505-M506 / V309-V310 17:00 h)", cat: "parents", shift: "ALL", ref: "Nota S16" },
+          { date: "Lun 14 Dic", text: "🤝 Enlace CONAFE en Mpio. Francisco I. Madero (M303, M304 y 4 estudiantes de 5to de docencia · Coord. Mtra. Irma, Mtra. Carmen y Mtro. Yair)", cat: "normal", shift: "TM", ref: "Nota S16" },
+          { date: "Lun 14 Dic (11:50–13:50 h)", text: "💚 Capacitación docente «El ABC de las Emociones» (Dra. Rosalba del Ángel Zúñiga / Enlace Educativo Dr. José Nereo Lugo Moreno · Sala Audiovisual · Previsión exámenes P3)", cat: "union", shift: "ALL", ref: "Nota S16 / Enlace" },
+          { date: "Lun 14 y Mar 15 Dic", text: "📝 Conclusión de Evaluación del 3er Parcial (Cierre Mar 15 Dic · Oficio DE/279)", cat: "exam", shift: "ALL", ref: "Nota S16 / DE/279" },
+          { date: "Lun 14–Mié 16 Dic", text: "✍️ Retroalimentación P3, promedio de parciales, firma de aceptación y asignación a Evaluaciones Globales con firmas de enterados", cat: "pace", shift: "ALL", ref: "Nota S16 / DE/279" },
           { date: "Mié 16 Dic", text: "🛑 FIN DE CLASES PARA LISTAS DE ASISTENCIA (Cierre oficial docente)", cat: "pace", shift: "ALL", ref: "Act. Oficial #08" },
-          { date: "Jue 17 Dic (TM 08:00–10:40 h)", text: "🎄 Evento Navideño (TM: 07:00–07:50 clase, 08:00–10:40 evento, receso y 11:50 retoman clases) + 🌟 PRESENTACIÓN DE PROYECTOS TRANSVERSALES (PEC) y fin del 3er Parcial", cat: "normal", shift: "ALL", ref: "Act. Oficial #09 / Reunión 02-Dic" },
+          { date: "Jue 17 Dic (07:00–10:00 h)", text: "🎄 Eventos Navideños (07:00–10:00 h) + 🌟 PEC / Muestra de Proyectos Transversales y fin del 3er Parcial", cat: "normal", shift: "ALL", ref: "Nota S16 / Act. #09" },
           { date: "Vie 18 Dic (09:00 AM)", text: "🎄 Festejo de Navidad CEB 5/4 (Restaurant Rincón del Alma Buffet) · Inicia Receso Invernal (18 Dic–05 Ene)", cat: "holiday", shift: "ALL", ref: "Convivencia / SEP" }
         ]
       },
@@ -3847,18 +3859,19 @@
     { label: "📝 Examen P3 (Día 3)", cat: "exam", desc: "Tercera jornada de evaluación del 3er parcial y retroalimentación/firma de sesiones previas." }
   ],
   "2026-12-14": [
-    { label: "💚 Jornada ABC Emociones (11:50–13:50 h)", cat: "union", desc: "Jornada Estatal de Sensibilización «El ABC de las Emociones: Salud Mental para las y los Jóvenes» (Dra. Rosalba del Ángel Zúñiga · Enlace Educativo Dr. José Nereo Lugo Moreno) en Sala Audiovisual de 11:50 a 13:50 h. Tomar previsiones para exámenes P3." },
-    { label: "🛡️ SIPINNA: M505-M506 (07:00) / V309-V310 (17:00)", cat: "parents", desc: "Cierre Ciclo SIPINNA «Entornos Escolares Seguros» en Sala Audiovisual: TM M505-M506 (07:00–08:30 h) · TV V309-V310 (17:00–18:30 h)." },
+    { label: "💚 Jornada ABC Emociones (11:50–13:50 h)", cat: "union", desc: "Capacitación docente «El ABC de las Emociones: Salud Mental para las y los Jóvenes» (Dra. Rosalba del Ángel Zúñiga · Enlace Educativo Dr. José Nereo Lugo Moreno) en Sala Audiovisual de 11:50 a 13:50 h. Tomar previsiones para exámenes P3." },
+    { label: "🤝 Enlace CONAFE (Francisco I. Madero)", cat: "normal", desc: "Enlace CONAFE en el Mpio. Francisco I. Madero con grupos M303, M304 y 4 estudiantes de 5to de docencia, en coordinación con Mtra. Irma, Mtra. Carmen y Mtro. Yair." },
+    { label: "🛡️ Conferencia Padres / SIPINNA (07:00–08:30)", cat: "parents", desc: "Conferencia con madres y padres de familia (07:00–08:30 h · Cierre SIPINNA TM M505-M506) y TV V309-V310 (17:00–18:30 h) en Sala Audiovisual." },
     { label: "📝 Examen P3 (Día 4)", cat: "exam", desc: "Cuarta fecha oficial de evaluación del 3er parcial (9, 10, 11, 14 y 15 de diciembre · Oficio DE/279)." },
-    { label: "✍️ Retro y Firma P3", cat: "pace", desc: "Entrega, retroalimentación, promedio de parciales y aceptación firmada por estudiantes." }
+    { label: "✍️ Retro, Firma y Asignación Global", cat: "pace", desc: "Entrega, retroalimentación P3, asignación a estudiantes que presentarán Evaluaciones Globales y firmas de enterados." }
   ],
-  "2026-12-15": [{ label: "📝 Fin Examen P3 (Día 5)", cat: "exam", desc: "Última fecha de aplicación de evaluación del 3er parcial (9, 10, 11, 14 y 15 de diciembre)." }],
+  "2026-12-15": [{ label: "📝 Cierre Evaluación P3 (Día 5)", cat: "exam", desc: "Cierre de la evaluación del 3er parcial (9, 10, 11, 14 y 15 de diciembre · Nota S16 / Oficio DE/279)." }],
   "2026-12-16": [
     { label: "🛑 FIN CLASES LISTAS", cat: "pace", desc: "Actividad Oficial SEMS #08: Fin formal de clases para listas de asistencia." },
-    { label: "✍️ Cierre Retro y Firma P3", cat: "exam", desc: "Último día para entrega, retroalimentación de P3, promedio de parciales y firma de aceptación estudiantil (10 al 16 dic)." }
+    { label: "✍️ Retro P3, Firmas y Asignación Global", cat: "exam", desc: "Retroalimentación del 3er parcial, firma de aceptación por estudiantes, promedio de parciales y asignación de examen global." }
   ],
   "2026-12-17": [
-    { label: "🎄 Evento Navideño (TM 08:00–10:40 h)", cat: "normal", desc: "Acuerdo Reunión Docente 02 Dic: TM 07:00–07:50 h 1ª clase · 08:00–10:40 h Evento Navideño, seguido de receso · 11:50 h en adelante retoman últimas clases." },
+    { label: "🎄 Eventos Navideños (07:00–10:00 h)", cat: "normal", desc: "Nota Informativa Semana 16: Eventos Navideños de 07:00 a 10:00 h (Acuerdo previo 02 Dic: TM 07:00–07:50 1ª clase, 08:00–10:40 evento, receso y 11:50 retoman clases)." },
     { label: "🌟 Muestra PEC", cat: "normal", desc: "Actividad Oficial SEMS #09: Presentación Comunitaria de Proyectos Transversales (PEC) y fin del 3er Parcial." }
   ],
   "2026-12-18": [
@@ -4200,22 +4213,23 @@ const WEEK_VIEWS = {
     weekNum: "Semana 16",
     range: "14 al 18 de Diciembre de 2026",
     title: "Cierre P3 (14–15 Dic), Capacitación ABC (14 Dic), Firmas, Muestra PEC y Evento Navideño (17 Dic)",
-    highlight: "Lun 14 ABC Emociones (12:00 h) · Mar 15 fin P3 · Mié 16 firmas/listas · Jue 17 Evento Navideño/PEC · Vie 18 Festejo",
+    highlight: "Lun 14 ABC Emociones (11:50–13:50 h) y CONAFE · Mar 15 fin P3 · Mié 16 firmas/global · Jue 17 Navidad (07:00–10:00) y PEC",
     days: [
       { name: "Lunes", date: "14 Dic", isToday: false, isHoliday: false, events: [
-        { title: "💚 Jornada Estatal «El ABC de las Emociones» (11:50–13:50 h)", sub: "Imparte Dra. Rosalba del Ángel Zúñiga (Enlace Educativo Dr. José Nereo Lugo Moreno). Tomar previsiones para exámenes P3.", cat: "meeting", priority: "high", shift: "11:50–13:50 h", tag: "Enlace Educativo" },
-        { title: "🛡️ SIPINNA (Cierre): M505-M506 (07:00) y V309-V310 (17:00)", sub: "Cierre Ciclo Entornos Escolares Seguros + Psicoterapia Padres y Estudiantes (Sala Audiovisual).", cat: "parents", priority: "high", shift: "M505-506 / V309-310", tag: "SIPINNA" },
-        { title: "📝 Tercera Evaluación Parcial (P3 · Día 4)", sub: "Cuarta jornada de evaluación P3 (corrección oficial 14 en lugar de 12 Dic)", cat: "exam", priority: "high", shift: "Ambos turnos", tag: "Exámenes P3" },
-        { title: "✍️ Retroalimentación, Promedio y Firma P3", sub: "Entrega de calificaciones P3, promedio de parciales y aceptación firmada por estudiantes", cat: "pace", priority: "high", shift: "Ambos turnos", tag: "Firma P3" }
+        { title: "💚 Capacitación «El ABC de las Emociones» (11:50–13:50 h)", sub: "Sala Audiovisual · Imparte Dra. Rosalba del Ángel Zúñiga (Enlace Educativo Dr. José Nereo Lugo Moreno). Tomar previsiones para exámenes P3.", cat: "meeting", priority: "high", shift: "11:50–13:50 h", tag: "Audiovisual" },
+        { title: "🤝 Enlace CONAFE (Mpio. Francisco I. Madero)", sub: "Asisten grupos M303, M304 y 4 estudiantes de 5to de docencia, en coordinación con Mtra. Irma, Mtra. Carmen y Mtro. Yair.", cat: "normal", priority: "high", shift: "M303, M304 y 5to", tag: "CONAFE" },
+        { title: "👨‍👩‍👧‍👦 Conferencia Padres / SIPINNA (07:00–08:30 h)", sub: "Conferencia con madres y padres de familia (07:00–08:30 h · TM M505-M506) y TV V309-V310 (17:00 h) en Sala Audiovisual.", cat: "parents", priority: "high", shift: "M505-506 / V309-310", tag: "Padres / SIPINNA" },
+        { title: "📝 Tercera Evaluación Parcial (P3 · Día 4)", sub: "Cuarta jornada de evaluación P3 (corrección oficial 14 en lugar de 12 Dic).", cat: "exam", priority: "high", shift: "Ambos turnos", tag: "Exámenes P3" },
+        { title: "✍️ Retroalimentación, Promedio, Global y Firmas", sub: "Retroalimentación P3 y asignación a estudiantes que presentarán Evaluaciones Globales, con firmas de enterados.", cat: "pace", priority: "high", shift: "Ambos turnos", tag: "Firma / Global" }
       ] },
-      { name: "Martes", date: "15 Dic", isToday: false, isHoliday: false, events: [{ title: "📝 Tercera Evaluación Parcial (P3 · Día 5 / Cierre)", sub: "Oficio DE/279: Último día de aplicación de examen 3er parcial", cat: "exam", priority: "high", shift: "Ambos turnos", tag: "Fin P3" }] },
+      { name: "Martes", date: "15 Dic", isToday: false, isHoliday: false, events: [{ title: "📝 Cierre de Evaluación del 3er Parcial (P3 · Día 5)", sub: "Nota S16 / Oficio DE/279: Último día de aplicación de evaluación del 3er parcial.", cat: "exam", priority: "high", shift: "Ambos turnos", tag: "Cierre P3" }] },
       { name: "Miércoles", date: "16 Dic", isToday: false, isHoliday: false, events: [
-        { title: "✍️ Cierre de Entrega, Retro y Firma de Aceptación P3", sub: "Último día (10 al 16 Dic) para entrega de P3, promedio de parciales y firma de conformidad (Global si reprueba promedio)", cat: "pace", priority: "high", shift: "Ambos turnos", tag: "Cierre Firmas" },
+        { title: "✍️ Retroalimentación P3, Firmas y Asignación Global", sub: "Retroalimentación del 3er parcial, firma de aceptación por estudiantes, promedio de parciales y asignación de examen global.", cat: "pace", priority: "high", shift: "Ambos turnos", tag: "Firmas / Global" },
         { title: "📋 FIN DE LISTAS DE ASISTENCIA Y CLASES REGULARES", sub: "Actividad SEMS #08: Conclusión formal de clases del Semestre A", cat: "normal", priority: "high", shift: "Plantel CEB 5/4", tag: "Hito SEMS" }
       ]},
       { name: "Jueves", date: "17 Dic", isToday: false, isHoliday: false, events: [
-        { title: "🎄 Evento Navideño CEB 5/4 (TM 08:00–10:40 h)", sub: "TM: 07:00–07:50 h 1ª clase · 08:00–10:40 h Evento Navideño, seguido de receso · 11:50 h en adelante retoman últimas clases.", cat: "normal", priority: "high", shift: "☀️ TM 08:00–10:40", tag: "Navidad" },
-        { title: "🌟 MUESTRA INSTITUCIONAL PEC Y FIN 3ER PARCIAL", sub: "Presentación comunitaria de proyectos transversales PEC", cat: "union", priority: "high", shift: "Ambos turnos", tag: "Muestra PEC" }
+        { title: "🎄 Eventos Navideños CEB 5/4 (07:00–10:00 h)", sub: "Nota Informativa Semana 16: Eventos Navideños de 07:00 a 10:00 h (Acuerdo previo 02 Dic: TM 07:00–07:50 1ª clase, 08:00–10:40 evento, receso y 11:50 retoman clases).", cat: "normal", priority: "high", shift: "07:00–10:00 h", tag: "Navidad" },
+        { title: "🌟 PEC / MUESTRA INSTITUCIONAL Y FIN 3ER PARCIAL", sub: "Presentación comunitaria de proyectos transversales PEC", cat: "union", priority: "high", shift: "Ambos turnos", tag: "Muestra PEC" }
       ]},
       { name: "Viernes", date: "18 Dic", isToday: false, isHoliday: true, events: [
         { title: "🎄 Festejo de Navidad CEB 5/4 (09:00 AM)", sub: "Restaurant Rincón del Alma Buffet (promedio 09:00 AM).", cat: "normal", priority: "high", shift: "Personal Escolar", tag: "Festejo Navidad" },

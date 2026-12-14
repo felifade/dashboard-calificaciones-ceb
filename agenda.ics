@@ -1931,8 +1931,8 @@ UID:ceb54-2627-evento-navideno-20261217@ceb54.dgb.edu.mx
 DTSTAMP:20261202T193000Z
 DTSTART:20261217T140000Z
 DTEND:20261217T164000Z
-SUMMARY:🎄 CEB 5/4: Evento Navideño (TM 08:00–10:40 h) + Muestra PEC
-DESCRIPTION:Acuerdo Reunión Docente (02 Dic) — Horario Turno Matutino:\n- 07:00–07:50 h: 1ª sesión de clase.\n- 08:00–10:40 h: Evento Navideño, seguido de receso.\n- 11:50 h en adelante: Se retoman últimas clases.\n- Coincide con Muestra Institucional PEC (Actividad Oficial SEMS #09).
+SUMMARY:🎄 CEB 5/4: Eventos Navideños (07:00–10:00 h) + PEC
+DESCRIPTION:Nota Informativa Semana 16: Eventos Navideños de 07:00 a 10:00 h + PEC.\nAcuerdo previo Reunión Docente (02 Dic) — Horario TM:\n- 07:00–07:50 h: 1ª sesión de clase.\n- 08:00–10:40 h: Evento Navideño, seguido de receso.\n- 11:50 h en adelante: Se retoman últimas clases.\n- Coincide con Muestra Institucional PEC (Actividad Oficial SEMS #09).
 LOCATION:Plantel CEB 5/4
 CATEGORIES:🎄 EVENTO NAVIDEÑO,MUESTRA PEC,COMUNIDAD ESCOLAR
 STATUS:CONFIRMED
@@ -2007,6 +2007,18 @@ SUMMARY:📋 CEB 5/4: Límite Lista de Participantes Clubes y Talleres
 DESCRIPTION:Fecha límite (viernes 11 de diciembre) para quienes impartieron algún club o taller.\nEnviar al correo de Subdirección Académica o vía WhatsApp al Mtro. Miguel Ángel Cervantes:\n- Grupo\n- Nombre del club o taller\n- Nombre de los estudiantes participantes
 LOCATION:Subdirección Académica / WhatsApp Mtro. Miguel Ángel Cervantes
 CATEGORIES:📋 CLUBES Y TALLERES,SUBDIRECCIÓN ACADÉMICA,LÍMITE
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ceb54-2627-conafe-francisco-madero-20261214@ceb54.dgb.edu.mx
+DTSTAMP:20261214T135500Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:🤝 CEB 5/4: Enlace CONAFE (Mpio. Francisco I. Madero)
+DESCRIPTION:Nota Informativa Semana 16 (Lunes 14 de diciembre):\nEnlace CONAFE en el Mpio. Francisco I. Madero con los grupos M303 y M304 y 4 estudiantes de 5to de docencia, en coordinación con la Mtra. Irma, la Mtra. Carmen y el Mtro. Yair.
+LOCATION:Mpio. Francisco I. Madero, Hgo.
+CATEGORIES:🤝 ENLACE CONAFE,COMUNIDAD ESCOLAR
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
